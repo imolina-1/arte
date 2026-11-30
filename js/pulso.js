@@ -72,7 +72,7 @@ var CSS = ".pu{margin:22px 0 10px}.pu-h{display:flex;align-items:baseline;justif
   ".pu-t.hard .nm i{background:#d94a3a;opacity:.4}.pu-t.best .nm i{background:#2fb36b;opacity:.4}.pu-t .v{text-align:right;font-weight:700;font-variant-numeric:tabular-nums}.pu-t.no .v{color:var(--muted);font-weight:500}" +
   ".pu-k{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px;font-size:.78rem;color:var(--muted)}.pu-k b{color:var(--ink)}.pu-k .tg{margin-left:auto}" +
   ".pu-off{all:unset;cursor:pointer;font-size:.72rem;text-decoration:underline;text-underline-offset:2px;opacity:.75}.pu-off:hover,.pu-off:focus-visible{opacity:1}.pu-err{padding:14px;color:var(--muted)}" +
-  ".pu-tick{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:14px 0;padding:10px 14px;border:1px solid var(--line);background:var(--surface);border-radius:999px;font-size:.88rem;color:var(--ink);text-decoration:none;max-width:fit-content}" +
+  ".pu-tick{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:14px 0;padding:10px 14px;border:1px solid var(--line);background:var(--surface);border-radius:22px;font-size:.88rem;color:var(--ink);text-decoration:none;max-width:100%;box-sizing:border-box}" +
   ".pu-tick:hover{border-color:var(--ink)}.pu-tick b{font-variant-numeric:tabular-nums}.pu-tick .go{color:var(--muted);font-size:.8rem}" +
   "@media(prefers-reduced-motion:reduce){.pu-live i{animation:none}.pu-goal i{transition:none}}";
 function css() { if (document.getElementById("pu-css")) return; var s = document.createElement("style"); s.id = "pu-css"; s.textContent = CSS; document.head.appendChild(s); }

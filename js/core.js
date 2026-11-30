@@ -279,10 +279,17 @@ A.heroInit = function () {
 };
 A.start = function () {
   document.querySelectorAll(".pauy").forEach(function (e) { e.textContent = A.pauYear(); });
-  if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js").catch(function () {});
+  if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js").then(function () {
+    /* completa la copia sin conexión unos segundos después, sin competir con la primera carga (y no con datos móviles limitados) */
+    var c = navigator.connection || {};
+    if (c.saveData || /(^|-)2g$/.test(c.effectiveType || "")) return;
+    setTimeout(function () { navigator.serviceWorker.ready.then(function (r) { if (r.active) r.active.postMessage("warm"); }).catch(function () {}); }, 10000);
+  }).catch(function () {});
   ["init"].forEach(function () { (A.inits || []).forEach(function (f) { f(); }); });
   A.heroInit();
   A.route();
+  A.ready = true;
+  var fb = document.getElementById("fb"); if (fb) fb.remove();
 };
 A.inits = A.inits || [];
 })();

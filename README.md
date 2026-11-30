@@ -23,8 +23,8 @@ Práctica interactiva para la PAU de Historia del Arte (Comunidad de Madrid, mod
 | Ficha de artista (`#a-<id>`) | 3 (estudio) | Retrato, fechas, posición en la línea del tiempo, semblanza, obras, términos, contemporáneos y anterior/siguiente del tema |
 | Una semblanza, una nota | 3 (1 punto) | Escribes la semblanza de un artista y obtienes la nota sobre 1 punto con el reparto época 0,30 · características 0,35 · obras 0,35 |
 | Para hoy (portada) | todo el temario | Sesión diaria adaptativa de unos 10 minutos: artista del día, cinco fichas, ocho tarjetas y refuerzo del tema más débil; al completarla, +25 XP y un sobre |
-| Álbum de artistas (`#album`) | motivación | 138 cromos coleccionables; un sobre de tres cada 30 XP y uno de regalo al día; rarezas ★ ★★ ★★★ |
-| Clasificación (`#clasificacion`) | motivación | Ranking anónimo (total, semana, racha, cromos); solo se publican cifras |
+| Álbum de artistas (`#album`) | motivación | 138 cromos coleccionables; un sobre de tres cada 30 XP y uno de regalo al día; rarezas ★ ★★ ★★★. Con 5 sobres o más se pueden abrir de golpe: salen también tres cromos, pero con muchas más probabilidades de raras y legendarias. Las épocas completas se marcan |
+| Clasificación (`#clasif`) | motivación | Ranking anónimo (total, semana, racha, cromos) con podio; solo se publican cifras. Al subir de rango aparece un aviso y se puede compartir el perfil como imagen |
 
 Incluye una página de créditos, autoría y derechos (`#acerca`), enlazada desde el pie.
 
@@ -80,3 +80,8 @@ Titulares en Bricolage Grotesque (variable, ancho 75-100 %, `fonts/bricolage-lat
 ## Buscador y línea del tiempo (v20)
 
 `js/buscar.js` es el buscador general (botón de la cabecera, Ctrl K): secciones, artistas, obras y términos. `js/tiempo.js` dibuja la línea del tiempo de las obras del dossier a partir de `data/tiempo.js` (`window.ARTE_TL = {"o-id": [año, etiqueta|0]}`): varias obras por año, panel con ficha, «Vivían ese año» y «Más de este tema». Para añadir una obra, apunta su año en ese fichero.
+
+
+## Imágenes
+
+Todas las imágenes están en WebP (obras y fichas a 1280 px como máximo, retratos a 900 px, miniaturas a 360 px). Si se añade una nueva, conviene convertirla igual y subir `VERSION` en `sw.js`.

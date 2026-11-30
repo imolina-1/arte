@@ -198,7 +198,7 @@ function initP1() {
 
 /* ---------- Tests de términos ---------- */
 var tst = { mode: "img2term", cur: null, last: null };
-function tdone(key, id, ok) { A.stat(tst.mode, ok); A.setBox(key, ok); A.track("test/" + tst.mode + "/" + (ok ? "acierto" : "fallo") + "/" + id, "Test " + tst.mode + (ok ? " acertado" : " fallado")); tStat(); }
+function tdone(key, id, ok) { tst.streak = ok ? (tst.streak || 0) + 1 : 0; if (ok && tst.streak % 10 === 0 && A.fx) A.fx.confetti(document.body); A.stat(tst.mode, ok); A.setBox(key, ok); A.track("test/" + tst.mode + "/" + (ok ? "acierto" : "fallo") + "/" + id, "Test " + tst.mode + (ok ? " acertado" : " fallado")); tStat(); }
 var MODES = [["img2term", "Imagen → término"], ["term2img", "Término → imagen"], ["def2term", "Definición → término"]];
 function dedupeNames(list, avoid) {
   var seen = {}; (avoid || []).forEach(function (n) { seen[norm(n)] = 1; });
@@ -220,7 +220,7 @@ function buildModes() {
 }
 function tStat() {
   var s = A.getStat(tst.mode), el = $("tStats");
-  el.innerHTML = s.n ? '<span class="ts-n"><b>' + s.ok + "</b>/" + s.n + '</span><i class="ts-bar"><u style="width:' + Math.round(100 * s.ok / s.n) + '%"></u></i>' : "";
+  el.innerHTML = s.n ? '<span class="ts-n"><b>' + s.ok + "</b>/" + s.n + '</span><i class="ts-bar"><u style="width:' + Math.round(100 * s.ok / s.n) + '%"></u></i>' + (tst.streak >= 2 ? '<span class="ts-st" title="Aciertos seguidos">🔥 ×' + tst.streak + "</span>" : "") : "";
   el.setAttribute("aria-label", s.ok + " aciertos de " + s.n);
 }
 function blank(def, name) {
@@ -253,7 +253,7 @@ function nextQ() {
         var others = ok.filter(function (i) { return i !== corr.id; });
         $("qFb").innerHTML = '<div class="fb' + (good ? "" : " bad") + '"><p><strong>' + esc(corr.t) + "</strong> (" + esc(A.temaLabel(corr.tema)) + "). " + esc(corr.def) + '</p><p class="small">' + caption(e) + (e.obra ? " · " + esc(e.cab) : ' · <a href="#semblanzas?id=' + e.id + '">ver semblanza</a>') + "</p>" +
           (others.length ? '<p class="rel"><strong>También en esta obra:</strong> ' + A.termChips(others, 12) + "</p>" : "") + '</div><button class="btn" type="button" id="qNext">Siguiente <kbd>↵</kbd></button>';
-        $("qNext").onclick = nextQ; $("qNext").focus({ preventScroll: true });
+        $("qNext").onclick = nextQ; $("qNext").focus({ preventScroll: true }); $("qNext").scrollIntoView({ block: "nearest", behavior: "smooth" });
       };
       oc.appendChild(b);
     });
@@ -280,7 +280,7 @@ function nextQ() {
           if (t.img.indexOf(ee.id) >= 0) x.classList.add("right"); else if (x === b) x.classList.add("wrong");
         });
         $("qFb").innerHTML = '<div class="fb' + (ok ? "" : " bad") + '"><p><strong>' + esc(t.t) + "</strong> se aplica a: " + t.img.map(function (i) { return esc(sById[i].pie); }).join("; ") + ".</p>" + (t.obras.length ? "<div>" + cartelas(t.obras) + "</div>" : "") + '</div><button class="btn" type="button" id="qNext">Siguiente <kbd>↵</kbd></button>';
-        $("qNext").onclick = nextQ; $("qNext").focus({ preventScroll: true });
+        $("qNext").onclick = nextQ; $("qNext").focus({ preventScroll: true }); $("qNext").scrollIntoView({ block: "nearest", behavior: "smooth" });
       };
       oc.appendChild(b);
     });
@@ -299,7 +299,7 @@ function nextQ() {
         oc.querySelectorAll(".opt").forEach(function (x) { if (x.textContent === c.t) x.classList.add("right"); else if (x === b) x.classList.add("wrong"); });
         $("qFb").innerHTML = '<div class="fb' + (ok ? "" : " bad") + '"><p><strong>' + esc(c.t) + ".</strong> " + esc(c.def) + "</p>" + (c.obras.length ? "<div>" + cartelas(c.obras) + "</div>" : "") +
           (c.img.length ? '<p class="small">Se ve en: ' + c.img.map(function (i) { var o = sById[i]; return o.obra ? esc(o.pie) : semOf(i); }).filter(Boolean).slice(0, 6).join(", ") + ".</p>" : "") + '</div><button class="btn" type="button" id="qNext">Siguiente <kbd>↵</kbd></button>';
-        $("qNext").onclick = nextQ; $("qNext").focus({ preventScroll: true });
+        $("qNext").onclick = nextQ; $("qNext").focus({ preventScroll: true }); $("qNext").scrollIntoView({ block: "nearest", behavior: "smooth" });
       };
       oc.appendChild(b);
     });

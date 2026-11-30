@@ -12,6 +12,8 @@
 <meta property="og:title" content="Historia del Arte · PAU">
 <meta property="og:description" content="Semblanzas, glosario y pruebas con imágenes · 2.º de Bachillerato · PAU">
 <meta property="og:image" content="icon-512.png">
+<link rel="preload" as="font" type="font/woff2" href="fonts/bricolage-latin-wdth-normal.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="fonts/inter-latin-standard-normal.woff2" crossorigin>
 <link rel="stylesheet" href="css/style.css">
 <link rel="stylesheet" href="css/juego.css">
 <link rel="stylesheet" href="css/identidad.css">
@@ -93,7 +95,7 @@
         <div class="counts" id="counts"></div>
       </div>
       <figure class="hero-art" id="heroArt">
-        <button type="button" class="frame zoomable" id="heroFrame" aria-label="Ampliar la obra"><img id="heroImg" alt="" decoding="async"></button>
+        <button type="button" class="frame zoomable" id="heroFrame" aria-label="Ampliar la obra"><img id="heroImg" alt="" decoding="async" fetchpriority="high"></button>
         <figcaption><span id="heroCap"></span> <button type="button" class="linkbtn" id="heroNext">Otra obra ↻</button></figcaption>
       </figure>
     </div>
@@ -405,5 +407,20 @@
 <script defer src="js/juego.js"></script>
 <script defer src="js/buscar.js"></script>
 <script defer src="js/start.js"></script>
+<script>
+/* Si la web no llega a arrancar (red bloqueada o a medias), se ofrecen salidas en lugar de una página vacía */
+setTimeout(function () {
+  if (window.ARTE && ARTE.ready) return;
+  var m = document.getElementById("main"); if (!m) return;
+  var d = document.createElement("div"); d.id = "fb";
+  d.innerHTML = '<section class="jg-card" style="margin:40px auto;max-width:560px"><h2>La web no ha terminado de cargar</h2><p>Suele deberse a una conexión lenta o a un bloqueo del operador. Prueba una de estas salidas.</p><div class="row" style="gap:10px;flex-wrap:wrap"><button class="btn" id="fbR" type="button">Recargar</button><a class="btn ghost" href="https://imolina-1.github.io/arte/">Abrir la copia alternativa</a><button class="btn ghost" id="fbC" type="button">Borrar copia guardada y reiniciar</button></div></section>';
+  m.insertBefore(d, m.firstChild);
+  document.getElementById("fbR").onclick = function () { location.reload(); };
+  document.getElementById("fbC").onclick = function () {
+    var done = function () { location.reload(); };
+    Promise.all([navigator.serviceWorker ? navigator.serviceWorker.getRegistrations().then(function (rs) { return Promise.all(rs.map(function (r) { return r.unregister(); })); }) : 0, window.caches ? caches.keys().then(function (ks) { return Promise.all(ks.map(function (k) { return caches.delete(k); })); }) : 0]).then(done, done);
+  };
+}, 9000);
+</script>
 </body>
 </html>

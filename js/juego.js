@@ -28,7 +28,8 @@ function prune() {
   var n = dayNum(), keep = function (o, days) { Object.keys(o).forEach(function (k) { var p = k.split("-"); if (p.length === 3 && n - Math.floor(Date.UTC(+p[0], +p[1] - 1, +p[2]) / 864e5) > days) delete o[k]; }); };
   keep(G.act, 400); keep(G.sec, 400); keep(G.snap, 400); keep(G.day, 60); keep(G.vis, 60);
 }
-function save() { try { G.snap[todayKey()] = G.xp; prune(); A.store("arte_g", G); } catch (e) {} }
+var rkT = 0;
+function save() { try { G.snap[todayKey()] = G.xp; prune(); A.store("arte_g", G); } catch (e) {} clearTimeout(rkT); rkT = setTimeout(function () { try { rankUp(); } catch (e) {} }, 600); }
 function addXP(n) { G.xp += n; }
 function act(n) { var k = todayKey(); G.act[k] = (G.act[k] || 0) + (n || 1); }
 function dayRec() { var k = todayKey(); return G.day[k] || (G.day[k] = { n: 0, ok: 0, rep: 0, fic: 0, tm: {} }); }
@@ -38,9 +39,43 @@ function streak() {
 }
 var RANKS = [[0, "Visitante"], [100, "Aprendiz de taller"], [300, "Copista"], [700, "Discípulo"], [1400, "Oficial de taller"], [2500, "Maestro de taller"], [4000, "Académico"], [6500, "Mecenas"]];
 function rankInfo() {
-  var r = RANKS[0], nx = null;
-  for (var i = 0; i < RANKS.length; i++) if (G.xp >= RANKS[i][0]) { r = RANKS[i]; nx = RANKS[i + 1] || null; }
-  return { name: r[1], from: r[0], next: nx };
+  var r = RANKS[0], nx = null, ix = 0;
+  for (var i = 0; i < RANKS.length; i++) if (G.xp >= RANKS[i][0]) { r = RANKS[i]; nx = RANKS[i + 1] || null; ix = i; }
+  return { name: r[1], from: r[0], next: nx, i: ix };
+}
+var RK_IC = ["🎟️", "✏️", "🖌️", "📐", "🎨", "🗿", "🏛️", "👑"];
+/* efectos: cuenta animada y confeti (se omiten con «reducir movimiento») */
+function reduced() { return window.matchMedia && matchMedia("(prefers-reduced-motion:reduce)").matches; }
+function fxCount(el, to) {
+  if (!el || !to || reduced()) return; var t0 = performance.now(), D = Math.min(900, 300 + to * 12); el.textContent = "0";
+  (function f(t) { var k = Math.min(1, (t - t0) / D); el.textContent = Math.round(to * (1 - Math.pow(1 - k, 3))); if (k < 1 && el.isConnected) requestAnimationFrame(f); })(t0);
+}
+function fxConfetti(host) {
+  if (!host || reduced()) return; var fixed = host === document.body;
+  var W = fixed ? innerWidth : (host.clientWidth || innerWidth), H = fixed ? innerHeight : (host.clientHeight || innerHeight), dpr = Math.min(2, window.devicePixelRatio || 1), cv = document.createElement("canvas");
+  cv.width = W * dpr; cv.height = H * dpr; cv.setAttribute("aria-hidden", "true");
+  cv.style.cssText = "position:" + (fixed ? "fixed" : "absolute") + ";left:0;top:0;width:100%;height:100%;pointer-events:none;z-index:99";
+  host.appendChild(cv); var x = cv.getContext("2d"); x.scale(dpr, dpr);
+  var col = ["#b8f03a", "#6d28d9", "#17121f", "#ebddf8", "#d9a653"], P = [], i;
+  for (i = 0; i < 90; i++) { var a = (Math.random() - 0.5) * Math.PI * 0.9 - Math.PI / 2, v = 7 + Math.random() * 9; P.push({ x: W / 2 + (Math.random() - 0.5) * W * 0.3, y: H * (fixed ? 0.7 : 0.55), vx: Math.cos(a) * v, vy: Math.sin(a) * v, r: 3 + Math.random() * 4, c: col[i % col.length], rot: Math.random() * 6, vr: (Math.random() - 0.5) * 0.4 }); }
+  var t0 = performance.now(), T = 2200;
+  (function f(t) { var e = t - t0; x.clearRect(0, 0, W, H);
+    P.forEach(function (p) { p.vy += 0.28; p.vx *= 0.992; p.x += p.vx; p.y += p.vy; p.rot += p.vr; x.save(); x.translate(p.x, p.y); x.rotate(p.rot); x.globalAlpha = Math.max(0, 1 - e / T); x.fillStyle = p.c; x.fillRect(-p.r, -p.r / 2, p.r * 2, p.r); x.restore(); });
+    if (e < T && cv.isConnected) requestAnimationFrame(f); else cv.remove(); })(t0);
+}
+A.fx = { count: fxCount, confetti: fxConfetti };
+/* subida de rango: se avisa una sola vez por rango (la primera lectura solo anota el rango actual) */
+function rankUp() {
+  var r = rankInfo(); if (G.rk == null) { G.rk = r.i; A.store("arte_g", G); return; } if (r.i <= G.rk) return;
+  var prev = RANKS[G.rk][1]; G.rk = r.i; A.store("arte_g", G); rkShow(r, prev);
+}
+function rkShow(r, prev) {
+  var d = $("rku"); if (!d) { d = document.createElement("dialog"); d.id = "rku"; d.className = "rku"; d.setAttribute("aria-label", "Nuevo rango"); document.body.appendChild(d); }
+  d.innerHTML = '<div class="rkw"><div class="rkr" aria-hidden="true"><span>' + RK_IC[r.i] + '</span></div><p class="rke">Nuevo rango</p><h2>' + esc(r.name) + "</h2>" + (prev ? '<p class="rkf">' + esc(prev) + ' <span aria-hidden="true">→</span> <b>' + esc(r.name) + "</b></p>" : "") + '<p class="jg-note">' + nf(G.xp) + " XP" + (r.next ? " · faltan " + nf(r.next[0] - G.xp) + " para «" + esc(r.next[1]) + "»" : " · rango máximo") + '</p><div class="row" style="justify-content:center;gap:10px"><button class="btn" id="rkok" type="button">Seguir</button><button class="btn ghost" type="button" data-sharep>Compartir</button></div></div>';
+  d.onclose = function () { if (A.route.last === "inicio") renderHoy(); };
+  $("rkok").onclick = function () { close(d); };
+  if (d.showModal) { if (!d.open) d.showModal(); } else d.setAttribute("open", "");
+  $("rkok").focus({ preventScroll: true }); fxConfetti(d); try { navigator.vibrate && navigator.vibrate(40); } catch (e) {}
 }
 function minTot() { var s = 0; Object.keys(G.sec).forEach(function (k) { s += G.sec[k]; }); return Math.round(s / 60); }
 
@@ -132,7 +167,7 @@ function hoyCheck() {
   var S = hoyState(), k = todayKey();
   if (S.done.every(Boolean) && G.hoy.paid !== k) {
     G.hoy.paid = k; G.hoy.n = (G.hoy.n || 0) + 1; if (window.PULSO) PULSO.add("hy"); addXP(HOY_XP); G.album.bonus++;
-    toast("Sesión de hoy completa: +" + HOY_XP + " XP y un sobre de regalo");
+    toast("Sesión de hoy completa: +" + HOY_XP + " XP y un sobre de regalo"); fxConfetti(document.body);
   }
 }
 function renderHoy() {
@@ -189,7 +224,7 @@ function statsHTML() {
   }).join("");
   var nx = r.next ? Math.min(100, Math.round(100 * (G.xp - r.from) / (r.next[0] - r.from))) : 100;
   return '<section class="jg-stats" aria-label="Tu actividad"><h3 class="fi-s">Tu actividad</h3>' +
-    '<div class="jg-rank"><div><small>Rango</small><b>' + esc(r.name) + '</b><span class="jg-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + nx + '"><i style="width:' + nx + '%"></i></span><em>' + (r.next ? nf(r.next[0] - G.xp) + " XP para «" + esc(r.next[1]) + "»" : "Rango máximo") + "</em></div></div>" +
+    '<div class="jg-rank"><div><small>Rango</small><b>' + esc(r.name) + '</b><span class="jg-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + nx + '"><i style="width:' + nx + '%"></i></span><em>' + (r.next ? nf(r.next[0] - G.xp) + " XP para «" + esc(r.next[1]) + "»" : "Rango máximo") + '</em></div><button class="btn ghost jg-sm" type="button" data-sharep>Compartir mi perfil</button></div>' +
     '<div class="jg-s4"><div><b>' + nf(G.xp) + "</b><span>puntos de experiencia</span></div><div><b>" + s + "</b><span>" + (s === 1 ? "día seguido" : "días seguidos") + "</span></div><div><b>" + fmtMin(minTot()) + "</b><span>de estudio · " + fmtMin(wk) + " esta semana</span></div><div><b>" + days + "</b><span>días con actividad</span></div></div>" +
     '<div class="jg-two"><div class="jg-card"><h4>Calendario de actividad</h4><div class="jg-hm" role="img" aria-label="Calendario de las últimas 20 semanas">' + cells + '</div><p class="jg-note">Cada casilla es un día; cuanto más oscura, más minutos de estudio. De lunes a domingo.</p></div>' +
     '<div class="jg-card"><h4>Evolución de la experiencia</h4>' + xpc + "</div></div>" +
@@ -241,18 +276,27 @@ function cromo(e, o) {
     '<span class="stg">' + st.map(function (x) { return "<span><b>" + x[1] + "</b>" + x[0] + "</span>"; }).join("") + "</span>" +
     '<span class="mv">' + esc(d.mov) + '</span><span class="sh"></span></span></' + T + ">";
 }
-function alOpen() {
-  var a = G.album, out = [];
-  for (var k = 0; k < 3; k++) {
-    var roll = Math.random(), want = roll < 0.10 ? 3 : (roll < 0.38 ? 2 : 1);
+/* Cada apertura da siempre 3 cromos. Abrir 5 sobres de golpe los gasta y también da 3, pero con probabilidades mejoradas:
+   40 % legendaria, 45 % rara, 15 % común, con al menos 1 legendaria y 2 raras o mejores (un sobre suelto: 10 / 28 / 62 %). */
+var PK_N = 3, PK_LOTE = 5, PK_MIN = 2;
+function alOpen(np) {
+  np = np || 1; var lote = np >= PK_LOTE, a = G.album, out = [], wants = [], pl = lote ? 0.40 : 0.10, pr = lote ? 0.85 : 0.38;
+  for (var q = 0; q < PK_N; q++) { var rl = Math.random(); wants.push(rl < pl ? 3 : (rl < pr ? 2 : 1)); }
+  if (lote) {
+    if (wants.indexOf(3) < 0) wants[wants.indexOf(Math.min.apply(null, wants))] = 3;
+    var hi = wants.filter(function (w) { return w > 1; }).length;
+    for (var j = 0; j < PK_N && hi < PK_MIN; j++) if (wants[j] === 1) { wants[j] = 2; hi++; }
+    wants.sort(function (x, y) { return x - y; });
+  }
+  wants.forEach(function (want) {
     var ok = function (e) { return !out.some(function (o) { return o.e.id === e.id; }); };
     var cand = CARDS.filter(function (e) { return rar(e) === want && ok(e); }); if (!cand.length) cand = CARDS.filter(ok);
     var un = cand.filter(function (e) { return !a.own[e.id]; }), from = (un.length && Math.random() < 0.85) ? un : cand;
     out.push({ e: from[Math.floor(Math.random() * from.length)] });
-  }
+  });
   out.forEach(function (o) { if (a.own[o.e.id]) { o.isNew = false; addXP(2); } else { o.isNew = true; a.own[o.e.id] = Date.now(); } });
-  a.opened++; act(); save();
-  if (window.PULSO) { PULSO.add("pk"); var nw = out.filter(function (o) { return o.isNew; }), lg = nw.filter(function (o) { return rar(o.e) === 3; }).length; if (nw.length) PULSO.add("nw", nw.length); if (lg) PULSO.add("lg", lg); }
+  out.lote = lote; a.opened += np; act(); save();
+  if (window.PULSO) { PULSO.add("pk", np); var nw = out.filter(function (o) { return o.isNew; }), lg = nw.filter(function (o) { return rar(o.e) === 3; }).length; if (nw.length) PULSO.add("nw", nw.length); if (lg) PULSO.add("lg", lg); }
   return out;
 }
 var PK = null;
@@ -268,18 +312,18 @@ function pkEnsure() {
 }
 initTilt();
 function close(d) { if (d.close) d.close(); else d.removeAttribute("open"); }
-function pkShow() { var d = pkEnsure(); if (d.showModal) { if (!d.open) d.showModal(); } else d.setAttribute("open", ""); pkSealed(); }
+function pkShow(np) { var d = pkEnsure(); if (d.showModal) { if (!d.open) d.showModal(); } else d.setAttribute("open", ""); pkSealed(); if (np > 1 && alPacks() >= np) pkTear(np); }
 function pkSealed() {
   var n = alPacks(), a = G.album; $("pkfb").textContent = ""; $("pkb").removeAttribute("data-best");
   $("pkb").innerHTML = n > 0
-    ? '<div class="pkh"><span>Sobre nº ' + (a.opened + 1) + "</span><small>" + n + (n === 1 ? " sobre" : " sobres") + ' por abrir</small></div><button class="sobre" id="pkgo" type="button" aria-label="Abrir el sobre"><span class="sb"><span class="flap"></span><span class="sl"><i class="dots"></i><i class="band"></i><b>ARTE</b><em>Álbum de artistas</em><u>★ ★ ★</u></span></span></button><p class="pkn">Toca el sobre para abrirlo.</p>'
+    ? '<div class="pkh"><span>Sobre nº ' + (a.opened + 1) + "</span><small>" + n + (n === 1 ? " sobre" : " sobres") + ' por abrir</small></div><button class="sobre" id="pkgo" type="button" aria-label="Abrir el sobre"><span class="sb"><span class="flap"></span><span class="sl"><i class="dots"></i><i class="band"></i><b>ARTE</b><em>Álbum de artistas</em><u>★ ★ ★</u></span></span></button><p class="pkn">Toca el sobre para abrirlo (' + PK_N + ' cromos).</p>' + (n >= PK_LOTE ? '<div class="row pkact" style="margin-top:14px;justify-content:center"><button class="btn ghost" id="pk5" type="button">Abrir ' + PK_LOTE + " de golpe (" + PK_N + ' cromos mejorados)</button></div><p class="pkn" style="margin-top:8px">Gastas ' + PK_LOTE + " sobres y salen " + PK_N + " cromos, con muchas más probabilidades de raras y legendarias: al menos 1 legendaria y " + PK_MIN + " raras o mejores.</p>" : "")
     : '<div class="pkh"><span>No te quedan sobres</span><small>' + alCount() + " de " + CARDS.length + ' cromos</small></div><p class="pkn">Ganas un sobre por cada ' + AL_XP + ' puntos de experiencia: tests, fichas, repaso y simulacros. Y cada día hay uno de regalo.</p><div class="row pkact" style="margin-top:18px;justify-content:center"><button class="btn" id="pkclose" type="button">Volver al álbum</button></div>';
-  var g = $("pkgo"); if (g) { g.onclick = pkTear; g.focus({ preventScroll: true }); }
+  var g = $("pkgo"); if (g) { g.onclick = function () { pkTear(1); }; g.focus({ preventScroll: true }); } var g5 = $("pk5"); if (g5) g5.onclick = function () { pkTear(PK_LOTE); };
   var c = $("pkclose"); if (c) c.onclick = function () { close($("pk")); };
 }
-function pkTear() {
-  var sb = $("pkgo"); if (!sb || sb.classList.contains("tear")) return;
-  var res = alOpen(); sb.classList.add("tear"); sb.disabled = true;
+function pkTear(np) {
+  var sb = $("pkgo"); if (!sb || sb.classList.contains("tear") || alPacks() < (np || 1)) return;
+  var res = alOpen(np || 1); sb.classList.add("tear"); sb.disabled = true; var b5 = $("pk5"); if (b5) b5.disabled = true;
   var quick = window.matchMedia && matchMedia("(prefers-reduced-motion:reduce)").matches;
   setTimeout(function () { pkDeal(res); }, quick ? 60 : 900);
 }
@@ -337,7 +381,7 @@ function initTilt() {
 function pkDeal(res) {
   PK = { res: res, n: 0 };
   $("pkb").setAttribute("data-best", Math.max.apply(null, res.map(function (r) { return rar(r.e); })));
-  $("pkb").innerHTML = '<div class="pkrow">' + res.map(function (r, i) {
+  $("pkb").innerHTML = '<div class="pkrow' + (res.lote ? " boost" : "") + '">' + res.map(function (r, i) {
     return '<div class="pkc g' + rar(r.e) + '" style="--i:' + i + '"><div class="fl" data-i="' + i + '" role="button" tabindex="0" aria-label="Voltear el cromo ' + (i + 1) + '"><div class="in"><div class="face back"><div class="cback"><b>A</b><i class="dots"></i><em>ARTE</em></div></div><div class="face front">' + cromo(r.e, { owned: 1, tag: "div" }) + "</div></div></div>" + (r.isNew ? '<span class="nw">¡Nuevo!</span>' : '<span class="nw rp">Repetido · +2 XP</span>') + "</div>";
   }).join("") + '</div><div class="row pkact" style="justify-content:center"><button class="btn ghost" id="pkall" type="button">Voltear todos</button></div>';
   function flip(el) {
@@ -355,8 +399,8 @@ function pkDeal(res) {
 function pkDone() {
   if (!PK) return; var nw = PK.res.filter(function (r) { return r.isNew; }).length, dup = 3 - nw, n = alPacks();
   $("pkfb").innerHTML = (nw ? "<b>" + nw + (nw === 1 ? " cromo nuevo" : " cromos nuevos") + "</b>" : "Ninguno nuevo esta vez") + (dup ? " · " + dup + (dup === 1 ? " repetido" : " repetidos") : "") + ". Llevas " + alCount() + " de " + CARDS.length + ".";
-  $("pkb").querySelector(".pkact").innerHTML = (n > 0 ? '<button class="btn" id="pknext" type="button">Abrir otro sobre (' + n + ')</button>' : "") + '<button class="btn ghost" id="pkend" type="button">Ver el álbum</button>';
-  var x = $("pknext"); if (x) { x.onclick = pkSealed; x.focus({ preventScroll: true }); }
+  $("pkb").querySelector(".pkact").innerHTML = (n > 0 ? '<button class="btn" id="pknext" type="button">Abrir otro sobre (' + n + ')</button>' : "") + (n >= PK_LOTE ? '<button class="btn ghost" id="pknext5" type="button">Abrir ' + PK_LOTE + " de golpe</button>" : "") + '<button class="btn ghost" id="pkend" type="button">Ver el álbum</button>';
+  var x = $("pknext"); if (x) { x.onclick = pkSealed; x.focus({ preventScroll: true }); } var x5 = $("pknext5"); if (x5) x5.onclick = function () { pkSealed(); pkTear(PK_LOTE); };
   $("pkend").onclick = function () { close($("pk")); };
 }
 var ALF = { e: "", r: "" };
@@ -369,21 +413,78 @@ function renderAlbum() {
   var temas = {}; L.forEach(function (e) { (temas[e.tema] = temas[e.tema] || []).push(e); });
   var groups = Object.keys(temas).map(Number).sort(function (x, y) { return x - y; }).map(function (tn) {
     var all = CARDS.filter(function (e) { return e.tema === tn; }), got = all.filter(function (e) { return own[e.id]; }).length;
-    return '<div class="al-t"><h3>' + esc(A.temaLabel(tn)) + '</h3><span class="k' + (got === all.length ? " full" : "") + '">' + got + " / " + all.length + (got === all.length ? " · completo" : "") + '</span></div><div class="al-grid">' + temas[tn].sort(function (x, y) { return ALN[x.id] - ALN[y.id]; }).map(function (e) { return cromo(e, { owned: !!own[e.id] }); }).join("") + "</div>";
+    return '<div class="al-t' + (got === all.length ? " done" : "") + '"><h3>' + esc(A.temaLabel(tn)) + '</h3><span class="k' + (got === all.length ? " full" : "") + '">' + (got === all.length ? "✓ Completo · " + all.length : got + " / " + all.length) + '</span></div><div class="al-grid">' + temas[tn].sort(function (x, y) { return ALN[x.id] - ALN[y.id]; }).map(function (e) { return cromo(e, { owned: !!own[e.id] }); }).join("") + "</div>";
   }).join("");
   V.innerHTML = '<h2 id="h-al">Álbum de artistas</h2><p class="lead">Los ' + tot + ' artistas del dossier, en cromos.</p>' +
     '<div class="jg-card al-sum"><div class="al1"><div class="big">' + k + "<small>/ " + tot + ' cromos</small></div><div class="jg-bar" role="progressbar" aria-valuemin="0" aria-valuemax="' + tot + '" aria-valuenow="' + k + '"><i style="width:' + (k / tot * 100).toFixed(1) + '%"></i></div>' +
     '<div class="rars"><span><b>' + c1[0] + "/" + c1[1] + '</b> ★ comunes</span><span><b>' + c2[0] + "/" + c2[1] + '</b> ★★ raras</span><span><b>' + c3[0] + "/" + c3[1] + "</b> ★★★ legendarias</span></div></div>" +
-    '<div class="al2"><h4>' + n + (n === 1 ? " sobre" : " sobres") + ' por abrir</h4><p>Uno cada ' + AL_XP + ' XP, más uno de regalo cada día.</p><div class="row"><button class="btn" id="alopen" type="button"' + (n ? "" : " disabled") + '>Abrir un sobre</button>' + (canDaily ? '<button class="btn ghost" id="aldaily" type="button">Sobre del día</button>' : '<span class="jg-note">Hoy ya has cogido el de regalo.</span>') + "</div></div></div>" +
+    '<div class="al2"><h4>' + n + (n === 1 ? " sobre" : " sobres") + ' por abrir</h4><p>Uno cada ' + AL_XP + ' XP, más uno de regalo cada día.</p><div class="row"><button class="btn" id="alopen" type="button"' + (n ? "" : " disabled") + '>Abrir un sobre</button>' + (n >= PK_LOTE ? '<button class="btn ghost" id="alopen5" type="button">Abrir ' + PK_LOTE + " de golpe</button>" : "") + (canDaily ? '<button class="btn ghost" id="aldaily" type="button">Sobre del día</button>' : '<span class="jg-note">Hoy ya has cogido el de regalo.</span>') + "</div></div></div>" +
     '<div class="al-f"><label>Mostrar<select id="ale"><option value="">Todos</option><option value="si">Conseguidos</option><option value="no">Por descubrir</option></select></label><label>Rareza<select id="alr"><option value="">Todas</option><option value="1">★ Común</option><option value="2">★★ Rara</option><option value="3">★★★ Legendaria</option></select></label><span class="jg-note">' + L.length + " cromos a la vista</span></div>" +
     (groups || '<p class="lead">Ningún cromo con esos filtros.</p>') +
     '<p class="jg-note al-leg"><b>Cómo se reparten las rarezas.</b> ★★★ legendaria: los grandes maestros del temario. ★★ rara: figuras decisivas de cada época. ★ común: el resto del dossier. Los cromos siguen el orden cronológico.</p><p class="jg-note al-leg"><b>Qué dice cada carta.</b> Los seis datos salen del dossier: OBR (obras citadas), TEM (tema), SIG (siglo), VID (años de vida), DIS (disciplinas) y CIU (ciudades donde trabajó). La nota grande es solo de juego: depende de la rareza, de las obras citadas y de lo extensa que es la semblanza. Toca un cromo volteado para verlo en grande.</p>';
   $("ale").value = ALF.e; $("alr").value = ALF.r;
   ["ale", "alr"].forEach(function (i) { $(i).onchange = function () { ALF.e = $("ale").value; ALF.r = $("alr").value; renderAlbum(); }; });
-  $("alopen").onclick = pkShow;
+  $("alopen").onclick = function () { pkShow(); }; var o5 = $("alopen5"); if (o5) o5.onclick = function () { pkShow(PK_LOTE); };
   var dd = $("aldaily"); if (dd) dd.onclick = function () { if (G.album.day === t) return; G.album.day = t; G.album.bonus++; save(); toast("Sobre del día añadido"); renderAlbum(); };
   [].slice.call(V.querySelectorAll(".cro")).forEach(function (b) { b.onclick = function () { var id = b.dataset.id; if (G.album.own[id]) location.hash = "#a-" + id; else toast("Aún no tienes ese cromo. Gana sobres estudiando."); }; });
 }
+
+/* ---------- compartir mi perfil como imagen (rango, racha, álbum y legendarias) ---------- */
+function loadImg(src) { return new Promise(function (res) { if (!src) return res(null); var i = new Image(); i.crossOrigin = "anonymous"; i.onload = function () { res(i); }; i.onerror = function () { res(null); }; i.src = src; }); }
+function rrect(x, a, b, w, h, r) { x.beginPath(); x.moveTo(a + r, b); x.arcTo(a + w, b, a + w, b + h, r); x.arcTo(a + w, b + h, a, b + h, r); x.arcTo(a, b + h, a, b, r); x.arcTo(a, b, a + w, b, r); x.closePath(); }
+function wrapTxt(x, t, maxW, maxL) { var ws = String(t).split(" "), L = [], l = ""; ws.forEach(function (w) { var q = l ? l + " " + w : w; if (x.measureText(q).width > maxW && l) { L.push(l); l = w; } else l = q; }); if (l) L.push(l); if (L.length > maxL) { L.length = maxL; L[maxL - 1] = L[maxL - 1].replace(/\s*\S*$/, "") + "…"; } return L; }
+async function perfilCanvas() {
+  try { await Promise.all([document.fonts.load('700 60px "Bricolage Grotesque"'), document.fonts.load('700 30px Inter'), document.fonts.load('600 30px Inter')]); } catch (e) {}
+  var W = 1080, H = 1350, r = rankInfo(), a = G.album, own = a.own, tot = CARDS.length, got = alCount();
+  var legAll = CARDS.filter(function (e) { return own[e.id] && rar(e) === 3; }), leg = legAll.slice().sort(function (p, q) { return own[q.id] - own[p.id]; }).slice(0, 4);
+  var cv = document.createElement("canvas"); cv.width = W; cv.height = H; var x = cv.getContext("2d");
+  var bg = x.createLinearGradient(0, 0, 0, H); bg.addColorStop(0, "#2a1450"); bg.addColorStop(1, "#0e0818"); x.fillStyle = bg; rrect(x, 0, 0, W, H, 56); x.fill();
+  var lm = "#b8f03a", vi = "#a78bfa";
+  x.strokeStyle = lm; x.lineWidth = 10; rrect(x, 10, 10, W - 20, H - 20, 50); x.stroke(); x.globalAlpha = 0.4; x.lineWidth = 2; rrect(x, 34, 34, W - 68, H - 68, 36); x.stroke(); x.globalAlpha = 1;
+  var sp = function (px) { if ("letterSpacing" in x) x.letterSpacing = px + "px"; };
+  x.textAlign = "center"; x.textBaseline = "alphabetic";
+  x.font = '600 26px Inter, system-ui, sans-serif'; x.fillStyle = vi; sp(6); x.fillText("HISTORIA DEL ARTE · PAU", W / 2, 104); sp(0);
+  var cx = W / 2, cy = 270, rg = x.createRadialGradient(cx - 30, cy - 30, 10, cx, cy, 120); rg.addColorStop(0, "#3b1c70"); rg.addColorStop(1, "#140a26");
+  x.shadowColor = "rgba(184,240,58,.55)"; x.shadowBlur = 50; x.fillStyle = rg; x.beginPath(); x.arc(cx, cy, 118, 0, 7); x.fill(); x.shadowBlur = 0;
+  x.strokeStyle = lm; x.lineWidth = 8; x.beginPath(); x.arc(cx, cy, 118, 0, 7); x.stroke();
+  x.font = '110px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif'; x.fillStyle = "#fff"; x.fillText(RK_IC[r.i], cx, cy + 38);
+  var fs = 112, nm = r.name; x.font = "700 " + fs + 'px "Bricolage Grotesque", Inter, sans-serif'; while (x.measureText(nm).width > W - 160 && fs > 54) { fs -= 4; x.font = "700 " + fs + 'px "Bricolage Grotesque", Inter, sans-serif'; }
+  x.fillStyle = "#fff"; x.fillText(nm, cx, 500);
+  x.font = '700 30px Inter, system-ui, sans-serif'; x.fillStyle = lm; sp(4); x.fillText(nf(G.xp) + " XP", cx, 552); sp(0);
+  [[String(streak()), "días seguidos"], [got + " / " + tot, "cromos"], [String(G.hoy.n || 0), "sesiones"]].forEach(function (c, i) {
+    var px = W / 2 + (i - 1) * 300; x.font = '700 66px Inter, system-ui, sans-serif'; x.fillStyle = "#fff"; x.fillText(c[0], px, 690); x.font = '600 22px Inter, system-ui, sans-serif'; x.fillStyle = vi; sp(3); x.fillText(c[1].toUpperCase(), px, 730); sp(0);
+  });
+  var bx = 120, bw = W - 240, by = 790; x.fillStyle = "rgba(255,255,255,.12)"; rrect(x, bx, by, bw, 16, 8); x.fill(); x.fillStyle = lm; rrect(x, bx, by, Math.max(16, bw * got / Math.max(1, tot)), 16, 8); x.fill();
+  x.font = '700 24px Inter, system-ui, sans-serif'; x.fillStyle = lm; sp(5); x.fillText(legAll.length ? "★★★ MIS LEGENDARIAS · " + legAll.length : "★★★ LEGENDARIAS", cx, 886); sp(0);
+  var cw = 216, chh = 290, gap = 24, x0 = (W - (4 * cw + 3 * gap)) / 2, y0 = 920;
+  for (var i = 0; i < 4; i++) {
+    var e = leg[i], ax = x0 + i * (cw + gap);
+    x.save(); rrect(x, ax, y0, cw, chh, 18); x.clip();
+    if (e) {
+      var im = await loadImg(e.ret || e.img);
+      if (im) { var sc = Math.max(cw / im.width, chh / im.height), w = im.width * sc, h = im.height * sc; x.drawImage(im, ax + (cw - w) / 2, y0, w, h); }
+      else { x.fillStyle = "#2a1450"; x.fillRect(ax, y0, cw, chh); x.fillStyle = lm; x.font = '700 90px "Bricolage Grotesque", Inter, sans-serif'; x.fillText(e.nombre.replace(/[^A-ZÁÉÍÓÚÑ]/g, "").slice(0, 2) || "A", ax + cw / 2, y0 + chh / 2 + 26); }
+      var sh = x.createLinearGradient(0, y0 + chh * 0.55, 0, y0 + chh); sh.addColorStop(0, "rgba(0,0,0,0)"); sh.addColorStop(1, "rgba(8,4,16,.92)"); x.fillStyle = sh; x.fillRect(ax, y0 + chh * 0.45, cw, chh * 0.55);
+      x.fillStyle = "#fff"; x.font = '700 25px "Bricolage Grotesque", Inter, sans-serif'; var L = wrapTxt(x, e.nombre, cw - 24, 2); L.forEach(function (t, k) { x.fillText(t, ax + cw / 2, y0 + chh - 16 - (L.length - 1 - k) * 28); });
+    } else { x.fillStyle = "rgba(255,255,255,.05)"; x.fillRect(ax, y0, cw, chh); x.fillStyle = "rgba(184,240,58,.35)"; x.font = '700 44px Inter, system-ui, sans-serif'; x.fillText("★", ax + cw / 2, y0 + chh / 2 + 14); }
+    x.restore(); x.strokeStyle = e ? lm : "rgba(184,240,58,.3)"; x.lineWidth = e ? 5 : 2; if (!e) x.setLineDash([8, 8]); rrect(x, ax, y0, cw, chh, 18); x.stroke(); x.setLineDash([]);
+  }
+  x.font = '600 24px Inter, system-ui, sans-serif'; x.fillStyle = vi; sp(5); x.fillText("ARTEPAU.PAGES.DEV", W / 2, H - 62); sp(0);
+  return cv;
+}
+async function compartirPerfil(btn) {
+  if (btn) { btn.disabled = true; btn.dataset.t = btn.textContent; btn.textContent = "Preparando…"; }
+  try {
+    var cv = await perfilCanvas(), r = rankInfo(), blob = await new Promise(function (res) { cv.toBlob(res, "image/png"); }); if (!blob) throw 0;
+    var f = new File([blob], "mi-perfil-arte.png", { type: "image/png" });
+    if (navigator.canShare && navigator.canShare({ files: [f] })) { try { await navigator.share({ files: [f], title: "Historia del Arte · PAU", text: "Soy " + r.name + " en Historia del Arte · PAU" }); return; } catch (e) { if (e && e.name === "AbortError") return; } }
+    var a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = f.name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(a.href); }, 5000);
+    toast("Perfil guardado como imagen");
+  } catch (e) { toast("No se ha podido crear la imagen."); }
+  finally { if (btn) { btn.disabled = false; btn.textContent = btn.dataset.t || "Compartir mi perfil"; } }
+}
+A.perfilCanvas = perfilCanvas;
+document.addEventListener("click", function (e) { var b = e.target.closest && e.target.closest("[data-sharep]"); if (b) { e.preventDefault(); compartirPerfil(b); } });
 A.hooks.album = renderAlbum;
 
 /* ============================================================
@@ -392,23 +493,30 @@ A.hooks.album = renderAlbum;
 var LBS = { d: null, tab: "xpT", busy: false, err: "", t: 0 };
 function lbId() { if (!G.lb.id) { var a = new Uint8Array(12); (window.crypto || {}).getRandomValues ? crypto.getRandomValues(a) : a.forEach(function (_, i) { a[i] = Math.floor(Math.random() * 256); }); G.lb.id = [].slice.call(a).map(function (x) { return x.toString(16).padStart(2, "0"); }).join(""); save(); } return G.lb.id; }
 function lbPayload() { return { id: lbId(), xp: G.xp, streak: streak(), cards: alCount(), badges: G.hoy.n || 0, mins: minTot() }; }
+var LB_CK = "arte_lbcache";
+function lbCacheGet() { try { var o = JSON.parse(localStorage.getItem(LB_CK) || "null"); return o && o.d && o.t ? o : null; } catch (e) { return null; } }
+function lbCacheSet(d) { try { localStorage.setItem(LB_CK, JSON.stringify({ t: Date.now(), d: d })); } catch (e) {} }
+function lbAgo(t) { var m = Math.max(1, Math.round((Date.now() - t) / 6e4)); return m < 60 ? m + " min" : (m < 1440 ? Math.round(m / 60) + " h" : Math.round(m / 1440) + " d"); }
 function lbCall(method, q, body, hdr) {
-  var c = window.AbortController ? new AbortController() : null, to = setTimeout(function () { c && c.abort(); }, 9000);
+  var c = window.AbortController ? new AbortController() : null, to = setTimeout(function () { c && c.abort(); }, 8000);
   var h = Object.assign(body ? { "content-type": "application/json" } : {}, hdr || {});
   return fetch(LB_URL + (q || ""), { method: method, signal: c ? c.signal : undefined, headers: h, body: body ? JSON.stringify(body) : undefined })
     .then(function (r) { return r.json().catch(function () { return null; }); })
     .then(function (j) { return j || { ok: false, error: "Respuesta no válida del servidor." }; })
-    .catch(function () { return { ok: false, error: "No se pudo conectar. Comprueba tu conexión." }; })
+    .catch(function () { return { ok: false, net: true, error: "No se pudo conectar con el servidor de la clasificación. A veces tu operador lo bloquea los días de partido; el resto de la web sigue funcionando." }; })
     .then(function (j) { clearTimeout(to); return j; });
 }
 function lbLoad() {
-  LBS.busy = true; LBS.err = ""; if (A.route.last === "clasif") renderClasif();
-  return lbCall("GET", G.lb.on ? "&id=" + G.lb.id : "").then(function (j) {
-    LBS.busy = false; if (j.ok) { LBS.d = j; LBS.t = Date.now(); } else LBS.err = j.error || "Error";
+  LBS.busy = true; LBS.err = "";
+  if (!LBS.d) { var cc = lbCacheGet(); if (cc) { LBS.d = cc.d; LBS.stale = cc.t; } }
+  if (A.route.last === "clasif") renderClasif();
+  var q = G.lb.on ? "&id=" + G.lb.id : "";
+  return lbCall("GET", q).then(function (j) { return !j.ok && j.net ? lbCall("GET", q) : j; }).then(function (j) {
+    LBS.busy = false; if (j.ok) { LBS.d = j; LBS.t = Date.now(); LBS.stale = 0; lbCacheSet(j); } else LBS.err = j.error || "Error";
     if (A.route.last === "clasif") renderClasif();
   });
 }
-function lbPush() { if (!G.lb.on) return Promise.resolve(null); return lbCall("POST", "", lbPayload()).then(function (j) { if (j.ok) { LBS.d = j; LBS.t = Date.now(); } return j; }); }
+function lbPush() { if (!G.lb.on) return Promise.resolve(null); return lbCall("POST", "", lbPayload()).then(function (j) { if (j.ok) { LBS.d = j; LBS.t = Date.now(); LBS.stale = 0; lbCacheSet(j); } return j; }); }
 function weekLabel(w) { return new Date((w * 7 - 3) * 864e5).toLocaleDateString("es-ES", { day: "numeric", month: "long", timeZone: "UTC" }); }
 function lbRow(r, i, tab, me, mx) {
   var mine = !!(me && r.xp === me.xp && r.streak === me.streak && r.cards === me.cards && r.mins === me.mins && r.wxp === me.wxp);
@@ -416,6 +524,11 @@ function lbRow(r, i, tab, me, mx) {
   var main = { xpT: nf(r.xp) + " XP", wk: "+" + nf(r.wxp) + " esta semana", streak: r.streak + (r.streak === 1 ? " día" : " días"), cards: r.cards + " cromos" }[tab];
   var sub = { xpT: "racha " + r.streak + " · " + r.cards + " cromos", wk: nf(r.xp) + " XP en total", streak: nf(r.xp) + " XP", cards: nf(r.xp) + " XP" }[tab];
   return '<li class="lbr' + (mine ? " me" : "") + (i < 3 ? " top" : "") + '"><span class="lbn">' + (i + 1) + '</span><span class="lba"><span class="jg-bar" aria-hidden="true"><i style="width:' + (mx ? Math.max(3, Math.round(100 * v / mx)) : 3) + '%"></i></span><small>' + (mine ? "<b>Tú</b> · " : "") + sub + '</small></span><span class="lbv">' + main + "</span></li>";
+}
+function lbPodium(list, tab, me) {
+  var val = function (r) { return { xpT: nf(r.xp) + " XP", wk: "+" + nf(r.wxp) + " XP", streak: r.streak + (r.streak === 1 ? " día" : " días"), cards: r.cards + " cromos" }[tab]; };
+  var mine = function (r) { return !!(me && r.xp === me.xp && r.streak === me.streak && r.cards === me.cards && r.mins === me.mins && r.wxp === me.wxp); };
+  return '<div class="podio" role="list" aria-label="Los tres primeros">' + [1, 0, 2].map(function (i) { var r = list[i], m = mine(r); return '<div class="pd p' + (i + 1) + (m ? " me" : "") + '" role="listitem"><span class="pdm" aria-hidden="true">' + ["🥇", "🥈", "🥉"][i] + "</span><b>" + val(r) + "</b><small>" + (m ? "Tú" : (i + 1) + ".º puesto") + '</small><span class="pdb"><i>' + (i + 1) + "</i></span></div>"; }).join("") + "</div>";
 }
 function renderClasif() {
   var V = $("v-clasif"); if (!V) return;
@@ -426,13 +539,12 @@ function renderClasif() {
   var mx = Math.max.apply(null, [1].concat(list.map(val)));
   V.innerHTML = '<h2 id="h-cl">Clasificación</h2><div id="pulso"></div>' +
     (on ? '<div class="jg-card cl-me"><div><small>Estás en el ranking</small><h3>' + (me ? "Puesto " + me.rank : "…") + "</h3><p>" + (me ? "De " + d.n + " participantes · " + nf(me.xp) + " XP · +" + nf(me.wxp) + " esta semana" : (LBS.busy ? "Sincronizando…" : "Aún sin sincronizar")) + '</p></div><div class="row"><button class="btn" id="lbup" type="button">Actualizar mis puntos</button><button class="btn ghost" id="lbout" type="button">Salir del ranking</button></div></div>'
-      : '<div class="jg-card cl-join"><h3>Ranking opcional</h3><p>Las cifras de la clase y tu posición se cuentan solas. El ranking con puestos es opcional: si entras, se publican tus puntos (XP), tu racha y tus cromos con un identificador aleatorio, sin nombre ni alias. Puedes salir cuando quieras y tu fila se borra.</p><div class="row"><button class="btn" id="lbjoin" type="button">Entrar en el ranking</button><span class="jg-note" id="lbmsg" role="alert"></span></div></div>') +
-    (LBS.err && !d ? '<p class="jg-warn">' + esc(LBS.err) + ' <button class="btn ghost jg-sm" id="lbretry" type="button">Reintentar</button></p>' : "") +
+      : '<div class="jg-card cl-join"><h3>Ranking opcional</h3><p>El ranking con puestos es opcional: si entras, se publican tus puntos (XP), tu racha y tus cromos con un identificador aleatorio, sin nombre ni alias. Puedes salir cuando quieras y tu fila se borra.</p><div class="row"><button class="btn" id="lbjoin" type="button">Entrar en el ranking</button><span class="jg-note" id="lbmsg" role="alert"></span></div></div>') +
+    (LBS.err && (!d || LBS.stale) ? '<p class="jg-warn">' + esc(LBS.err) + (d ? " Se muestran los últimos datos guardados (hace " + lbAgo(LBS.stale) + ")." : "") + ' <button class="btn ghost jg-sm" id="lbretry" type="button">Reintentar</button></p>' : "") +
     (d ? '<div class="jg-s4" style="margin-top:16px"><div><b>' + d.n + "</b><span>participantes</span></div><div><b>" + nf(d.xp) + "</b><span>XP entre todos</span></div><div><b>" + Math.round(d.mins / 60) + " h</b><span>de estudio sumadas</span></div><div><b>" + weekLabel(d.week) + "</b><span>inicio de la semana</span></div></div>" : "") +
     '<div class="cl-f"><div class="jg-seg" role="tablist" aria-label="Clasificación">' + tabs.map(function (t) { return '<button type="button" role="tab" data-lt="' + t[0] + '" aria-current="' + (tab === t[0]) + '">' + t[1] + "</button>"; }).join("") + '</div><button class="btn ghost jg-sm" id="lbrf" type="button">' + (LBS.busy ? "Cargando…" : "↻ Refrescar") + "</button></div>" +
     (me && rk ? '<p class="jg-note">Tu puesto en esta lista: <b>' + rk + "</b>.</p>" : "") +
-    (list.length ? '<ol class="lbk">' + list.map(function (r, i) { return lbRow(r, i, tab, me, mx); }).join("") + "</ol>" : '<p class="jg-note" style="margin-top:18px">' + (LBS.busy ? "Cargando…" : (d ? "Todavía no hay nadie en esta lista." : "")) + "</p>") +
-    '<p class="jg-note">Los puntos se calculan en tu dispositivo; el servidor limita las subidas anormales y el profesor puede retirar filas con cifras imposibles. Se actualiza cuando estudias y cuando pulsas «Actualizar».</p>' +
+    (list.length ? (list.length >= 3 ? lbPodium(list, tab, me) : "") + (list.length !== 3 ? '<ol class="lbk"' + (list.length > 3 ? ' start="4"' : "") + ">" + list.slice(list.length >= 3 ? 3 : 0).map(function (r, i) { return lbRow(r, i + (list.length >= 3 ? 3 : 0), tab, me, mx); }).join("") + "</ol>" : "") : '<p class="jg-note" style="margin-top:18px">' + (LBS.busy ? "Cargando…" : (d ? "Todavía no hay nadie en esta lista." : "")) + "</p>") +
     '<details class="cl-mod"><summary>Moderación (profesor)</summary><div class="row" style="align-items:flex-end"><label>Clave<input id="mdt" type="password" autocomplete="off"></label><button class="btn ghost jg-sm" id="mdgo" type="button">Cargar filas</button><button class="btn ghost jg-sm" id="mdall" type="button">Vaciar clasificación</button></div><div id="mdl"></div></details>';
   if (window.PULSO) PULSO.render($("pulso"));
   [].slice.call(V.querySelectorAll("[data-lt]")).forEach(function (b) { b.onclick = function () { LBS.tab = b.dataset.lt; renderClasif(); }; });

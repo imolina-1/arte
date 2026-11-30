@@ -280,3 +280,26 @@ html.vt::view-transition-group(topbar){animation-duration:0s}
 :root[data-theme="dark"] .ix .hcard:hover p{color:var(--muted)}
 :root[data-theme="dark"] .ix .hcard:hover .k{color:var(--gold-ink)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .ix .hcard:hover{background:var(--paper2);color:var(--ink)}:root:not([data-theme="light"]) .ix .hcard:hover p{color:var(--muted)}:root:not([data-theme="light"]) .ix .hcard:hover .k{color:var(--gold-ink)}}
+
+/* móvil: primero el título y los accesos, luego la obra (en la portada el test queda a un toque) */
+@media (max-width:860px){.hero{gap:22px}.hero-art{order:0;margin:0 6px 4px}.hero h2{margin-bottom:14px}.hero .lead{margin-bottom:16px}}
+/* móvil: el test cabe en pantalla (cabecera compacta, obra más baja, opciones a la vista) */
+@media (max-width:640px){
+  #v-test h2,#v-fichas h2{font-size:clamp(1.5rem,6.4vw,1.9rem);line-height:1.05;margin:2px 0 10px}
+  #v-test .modes{gap:6px;margin-bottom:8px}#v-test .modes .chip{padding:6px 12px;font-size:.84rem}
+  #v-test .row,#v-fichas .row{margin-bottom:8px!important;gap:8px}
+  #tArea .card,#v-fichas .card{padding:12px}
+  #tArea .card .frame img,#v-fichas .card .frame img{max-height:27vh}
+  #tArea .opt,#fichas .opt,#v-fichas .opt{padding:10px 12px}
+  #tArea .opts,#v-fichas .opts{gap:8px}
+}
+@media (max-width:640px){
+  #v-test h2{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);margin:0}
+  #v-test .modes{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:2px -2px 8px;padding:2px 2px 4px}
+  #v-test .modes::-webkit-scrollbar{display:none}
+  #v-test .modes .chip{flex:0 0 auto}
+  #tArea .card .frame,#v-fichas .card .frame{padding:4px}
+  #tArea .card .frame img,#v-fichas .card .frame img{max-height:25vh}
+  #tArea .q-ask{margin:0 0 8px}
+}
+@media (max-width:640px){#v-test{margin-top:-16px}}

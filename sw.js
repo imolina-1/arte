@@ -1,40 +1,30 @@
-// Funciona sin conexión: guarda la página, los datos y las imágenes.
-// Cambia VERSION cada vez que se actualicen los datos (data/*.js) o la web.
-const VERSION = "historia-arte-v35";
-const CORE = ["./", "index.html", "css/style.css", "css/juego.css", "css/identidad.css", "js/tiempo.js", "js/buscar.js", "js/pulso.js", "data/tiempo.js", "fonts/bricolage-latin-wdth-normal.woff2", "js/core.js", "js/semblanzas.js", "js/glosario.js", "js/extra.js", "js/mas.js", "js/juego.js", "data/mapa.js", "js/start.js", "data/semblanzas.js", "data/glosario.js", "data/obras.js", "fonts/fraunces-latin-wght-normal.woff2", "fonts/fraunces-latin-wght-italic.woff2", "fonts/inter-latin-standard-normal.woff2", "fonts/spectral-latin-400-normal.woff2", "fonts/spectral-latin-600-normal.woff2", "fonts/spectral-latin-400-italic.woff2", "manifest.webmanifest", "icon-192.png", "icon-512.png"];
+/* Funciona sin conexión. Cambia VERSION cada vez que se publique una versión nueva de la web o de los datos. */
+const VERSION = "historia-arte-v36";
+/* Instalación ligera: solo la página. El resto se guarda a medida que se usa y, pasados unos segundos, la web pide "warm" para completar la copia sin competir con la primera carga. */
+const CORE = ["./", "index.html"];
+const LATE = ["css/style.css", "css/juego.css", "css/identidad.css", "js/core.js", "js/semblanzas.js", "js/glosario.js", "js/extra.js", "js/tiempo.js", "js/mas.js", "js/juego.js", "js/buscar.js", "js/pulso.js", "js/start.js", "data/semblanzas.js", "data/glosario.js", "data/obras.js", "data/mapa.js", "data/tiempo.js", "fonts/bricolage-latin-wdth-normal.woff2", "fonts/fraunces-latin-wght-normal.woff2", "fonts/fraunces-latin-wght-italic.woff2", "fonts/inter-latin-standard-normal.woff2", "fonts/spectral-latin-400-normal.woff2", "fonts/spectral-latin-600-normal.woff2", "fonts/spectral-latin-400-italic.woff2", "manifest.webmanifest", "icon-192.png", "icon-512.png"];
 
-self.addEventListener("install", (e) => {
-  e.waitUntil(caches.open(VERSION).then((c) => c.addAll(CORE)).then(() => self.skipWaiting()));
+self.addEventListener("message", e => {
+  if (e.data === "warm") e.waitUntil(caches.open(VERSION).then(c => Promise.all(LATE.map(u => c.match(u).then(h => h || c.add(u)).catch(() => {})))));
 });
-
-self.addEventListener("activate", (e) => {
-  e.waitUntil(
-    caches.keys().then((keys) => Promise.all(keys.filter((k) => k !== VERSION).map((k) => caches.delete(k))))
-      .then(() => self.clients.claim())
-  );
+self.addEventListener("install", e => {
+  e.waitUntil(caches.open(VERSION).then(c => Promise.all(CORE.map(u => c.add(u).catch(() => {})))).then(() => self.skipWaiting()));
 });
-
-self.addEventListener("fetch", (e) => {
-  const req = e.request;
-  if (req.method !== "GET") return;
-  const url = new URL(req.url);
-  if (url.origin !== location.origin) return; // recursos externos (estadísticas): sin caché propia
-  const isPage = req.mode === "navigate" || url.pathname.endsWith(".html") || url.pathname.endsWith(".json") || url.pathname.endsWith(".js") || url.pathname.endsWith(".css");
-  if (isPage) {
-    // Página y datos: primero la red (para recibir actualizaciones), si falla, la copia guardada.
-    e.respondWith(
-      fetch(req).then((res) => {
-        if (res.ok) { const copy = res.clone(); caches.open(VERSION).then((c) => c.put(req, copy)); }
-        return res;
-      }).catch(() => caches.match(req).then((r) => r || caches.match("index.html")))
-    );
-  } else {
-    // Imágenes e iconos: primero la copia guardada.
-    e.respondWith(
-      caches.match(req).then((r) => r || fetch(req).then((res) => {
-        if (res.ok) { const copy = res.clone(); caches.open(VERSION).then((c) => c.put(req, copy)); }
-        return res;
-      }))
-    );
+self.addEventListener("activate", e => {
+  e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== VERSION).map(k => caches.delete(k)))).then(() => self.clients.claim()));
+});
+self.addEventListener("fetch", e => {
+  const r = e.request, u = new URL(r.url);
+  if (r.method !== "GET" || u.origin !== location.origin || u.pathname.startsWith("/api/") || u.searchParams.has("d")) return;
+  /* imágenes, tipografías e iconos: primero la copia guardada */
+  if (/\.(webp|jpe?g|png|woff2|svg)$/i.test(u.pathname)) {
+    e.respondWith(caches.match(r).then(h => h || fetch(r).then(res => { if (res.ok) { const c = res.clone(); caches.open(VERSION).then(ch => ch.put(r, c)); } return res; })));
+    return;
   }
+  /* página, estilos, programas y datos: red primero, pero sin esperar eternamente. Si la red tarda más de 2,5 s (bloqueo, mala cobertura) se sirve la copia guardada y la red sigue actualizando la caché. */
+  e.respondWith(caches.match(r, { ignoreSearch: true }).then(hit => {
+    const net = fetch(r).then(res => { if (res.ok) { const c = res.clone(); caches.open(VERSION).then(ch => ch.put(r, c)); } return res; });
+    if (!hit) return net.catch(() => r.mode === "navigate" ? caches.match("index.html") : Response.error());
+    return Promise.race([net, new Promise(ok => setTimeout(() => ok(hit), 2500))]).catch(() => hit);
+  }));
 });
