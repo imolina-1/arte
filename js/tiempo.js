@@ -136,7 +136,7 @@ function openEv(i) {
   A.pre(o.img); if (e.sib) e.sib.forEach(function (x) { A.pre(x.o.th); });
   var keep = e.sib && wasSib === e.u;
   pn.classList.add("on"); sc.classList.add("on"); pn.scrollTop = 0; wasSib = e.sib ? e.u : null;
-  var cb = pn.querySelector('.sb [aria-current]'); if (cb) cb.scrollIntoView({ block: "nearest", inline: "center" });
+  var cb = pn.querySelector('.sb [aria-current]'); if (cb) { var sbx = cb.parentNode; sbx.scrollLeft = cb.offsetLeft - (sbx.clientWidth - cb.offsetWidth) / 2; }
   var x = keep && cb ? cb : pn.querySelector(".x"); if (x) x.focus({ preventScroll: true });
 }
 function closePn() { pn.classList.remove("on"); sc.classList.remove("on"); openI = -1; }
@@ -148,6 +148,7 @@ function bind() {
     var b = ev.target.closest("[data-e]"); if (b) openEv(+b.dataset.e);
   });
   sc.addEventListener("click", closePn);
+  root.addEventListener("scroll", function () { if (root.scrollLeft || root.scrollTop) { root.scrollLeft = 0; root.scrollTop = 0; } });
   stage.addEventListener("click", function (ev) { var b = ev.target.closest("button[data-e]"); if (b && !moved) openEv(+b.dataset.e); });
   var acc = 0, lastW = 0;
   root.addEventListener("wheel", function (ev) {
