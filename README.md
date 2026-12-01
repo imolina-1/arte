@@ -8,6 +8,7 @@ Práctica interactiva para la PAU de Historia del Arte (Comunidad de Madrid, mod
 
 | Sección | Pregunta de la PAU | Qué hace |
 |---|---|---|
+| Temas | 2 (estudio y práctica) | 75 fichas de estilo y disciplina (arquitectura, escultura, pintura y estilos generales) con características, artistas, obras y términos. Tres modos: estudio, tarjetas con repetición espaciada y simulacro (eliges un tema de dos y escribes características y artistas/obras, con corrección orientativa por palabras clave) |
 | Glosario | 1 (estudio) | 740 términos de T1-T18, con buscador, índice alfabético, imágenes y semblanzas relacionadas |
 | Simulacro de términos | 1 (2 puntos) | Cuatro imágenes, un término y su definición por imagen, con cronómetro de 18 minutos |
 | Test con imágenes | 1 (práctica) | Imagen → término, término → imagen y definición → término |
@@ -35,9 +36,10 @@ Funciona sin conexión y se puede instalar en el móvil (aplicación web progres
 | Archivo | Para qué sirve |
 |---|---|
 | `index.html` | La página |
-| `css/style.css`, `js/*.js` | Diseño y programación (`core.js`: utilidades y rutas; `semblanzas.js`: pregunta 3; `glosario.js`: pregunta 1; `extra.js`: línea del tiempo, repaso y ficha de artista; `mas.js`: progreso, comparador, esquemas, mapa y portada) |
+| `css/style.css`, `js/*.js` | Diseño y programación (`core.js`: utilidades y rutas; `semblanzas.js`: pregunta 3; `temas.js`: pregunta 2; `glosario.js`: pregunta 1; `extra.js`: línea del tiempo, repaso y ficha de artista; `mas.js`: progreso, comparador, esquemas, mapa y portada) |
 | `data/semblanzas.js` | Las semblanzas, con los términos del glosario enlazados a cada una |
 | `data/mapa.js` | Fondo cartográfico (Natural Earth, dominio público) y coordenadas de los lugares; se regenera con `geo/run.sh` |
+| `data/temas.js` | Las 75 fichas de la pregunta 2: puntos de características con palabras clave para la corrección, obras, artistas y términos del glosario |
 | `data/glosario.js` | Los términos, con sus obras, semblanzas e imágenes enlazadas |
 | `img/ret/` | Retratos de 122 artistas, tomados de tus presentaciones (se ven en «Semblanzas» y en la corrección del simulacro; los tests siguen usando la obra) |
 | `data/obras.js` | 439 obras (T1-T16 de tus presentaciones; T17 con cuatro de ellas y ocho fotografías de Wikimedia Commons), con los términos que ilustra cada una |

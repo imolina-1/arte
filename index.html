@@ -45,6 +45,15 @@
       </div>
     </div>
     <div class="dd">
+      <button class="nl dd-b" type="button" aria-expanded="false" aria-controls="m-temas">Temas<svg class="chev" viewBox="0 0 12 12" width="10" height="10" aria-hidden="true"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <div class="dd-p" id="m-temas">
+        <p class="dd-h">Pregunta 2</p>
+        <a href="#temas" data-view="temas"><b>Estudio por tema</b><span>Características de cada estilo: arquitectura, escultura y pintura</span></a>
+        <a href="#temas?m=sim" data-view="temas"><b>Simulacro</b><span>Eliges un tema de dos y lo escribes</span></a>
+        <a href="#temas?m=tar" data-view="temas"><b>Tarjetas</b><span>Repaso con repetición espaciada</span></a>
+      </div>
+    </div>
+    <div class="dd">
       <button class="nl dd-b" type="button" aria-expanded="false" aria-controls="m-artistas">Artistas<svg class="chev" viewBox="0 0 12 12" width="10" height="10" aria-hidden="true"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
       <div class="dd-p" id="m-artistas">
         <p class="dd-h">Pregunta 3</p>
@@ -109,6 +118,14 @@
         <a class="hcard" href="#test" data-art="o-mezquita-interior"><div class="hc-img"></div><div class="hc-body"><div class="k">Práctica</div><h3>Test con imágenes</h3><p>Ves la imagen y dices qué es, o al revés. Por tema o por evaluación.</p></div></a>
       </div>
     </section>
+    <section class="ix" aria-label="Temas">
+      <div class="ix-h"><h3>Temas</h3><p>Pregunta 2 · 2 puntos</p></div>
+      <div class="cards">
+        <a class="hcard" href="#temas" data-art="andrea-palladio"><div class="hc-img"></div><div class="hc-body"><div class="k">75 fichas</div><h3>Características por tema</h3><p>Arquitectura, escultura y pintura de cada estilo, con sus artistas, obras y términos.</p></div></a>
+        <a class="hcard" href="#temas?m=sim" data-art="claude-monet"><div class="hc-img"></div><div class="hc-body"><div class="k">Elige uno de dos</div><h3>Simulacro de la pregunta 2</h3><p>Dos temas, eliges uno y escribes características, artistas y obras.</p></div></a>
+        <a class="hcard" href="#temas?m=tar" data-art="gregorio-fernandez"><div class="hc-img"></div><div class="hc-body"><div class="k">Repetición espaciada</div><h3>Tarjetas de temas</h3><p>Lo que fallas vuelve antes.</p></div></a>
+      </div>
+    </section>
     <section class="ix" aria-label="Artistas">
       <div class="ix-h"><h3>Artistas</h3><p>Pregunta 3 · 3 puntos</p></div>
       <div class="cards">
@@ -133,6 +150,19 @@
       <div class="mosaic" id="mosaic"></div>
     </section>
     <p class="disclaimer">Las correcciones son orientativas: buscan época, términos y obras, no valoran la redacción.</p>
+  </section>
+
+  <!-- TEMAS (pregunta 2) -->
+  <section id="v-temas" class="hidden" aria-labelledby="h-t2">
+    <p class="eyebrow">Pregunta 2 · 2 puntos</p>
+    <h2 id="h-t2">Temas: características generales</h2>
+    <p class="lead" id="t2Sub"></p>
+    <div class="t2-tabs" id="t2Tabs" role="group" aria-label="Modo"><button type="button" data-m="est" aria-pressed="true">Estudiar</button><button type="button" data-m="tar" aria-pressed="false">Tarjetas</button><button type="button" data-m="sim" aria-pressed="false">Simulacro</button></div>
+    <div class="filters">
+      <label class="sr" for="t2Tema">Tema</label><select id="t2Tema"></select>
+      <label class="sr" for="t2Disc">Disciplina</label><select id="t2Disc"><option value="all">Todas las disciplinas</option><option value="A">Arquitectura</option><option value="E">Escultura</option><option value="P">Pintura</option><option value="G">General</option></select>
+    </div>
+    <div id="t2Box"></div>
   </section>
 
   <!-- UN ARTISTA -->
@@ -396,11 +426,13 @@
 <script defer src="data/semblanzas.js"></script>
 <script defer src="data/glosario.js"></script>
 <script defer src="data/obras.js"></script>
+<script defer src="data/temas.js"></script>
 <script defer src="data/mapa.js"></script>
 <script defer src="data/tiempo.js"></script>
 <script defer src="js/core.js"></script>
 <script defer src="js/semblanzas.js"></script>
 <script defer src="js/glosario.js"></script>
+<script defer src="js/temas.js"></script>
 <script defer src="js/extra.js"></script>
 <script defer src="js/tiempo.js"></script>
 <script defer src="js/mas.js"></script>
