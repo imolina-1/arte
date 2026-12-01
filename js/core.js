@@ -117,6 +117,33 @@ A.imgs.forEach(function (e) {                      // la relación obra-término
 });
 A.termsOfImg = {};
 A.GLOS.forEach(function (t) { t.img.forEach(function (sid) { (A.termsOfImg[sid] = A.termsOfImg[sid] || []).push(t.id); }); });
+/* ---------- ambigüedad: dos opciones que podrían darse por buenas a la vez ---------- */
+A.base = function (s) { return A.norm(String(s || "").replace(/\([^)]*\)/g, " ")); };
+A.toks = function (s) { return A.base(s).split(" ").filter(function (w) { return w.length > 2 && ["del", "las", "los", "con", "por", "una", "uno", "van", "von", "dos"].indexOf(w) < 0; }); };
+/* términos: uno contiene al otro («Arco» y «Arco apuntado»), o comparten la palabra final («Cúpula» y «Semicúpula») */
+A.clash = function (a, b) {
+  if (!a || !b) return false; if (a === b) return true;
+  var x = A.toks(a.t || a), y = A.toks(b.t || b); if (!x.length || !y.length) return false;
+  var sub = function (p, q) { return p.every(function (w) { return q.indexOf(w) >= 0; }); };
+  if (sub(x, y) || sub(y, x)) return true;
+  var ex = A.toks(String(a.t || a).replace(/.*\(([^)]*)\).*/, "$1")), ey = A.toks(String(b.t || b).replace(/.*\(([^)]*)\).*/, "$1"));
+  if ((a.t || a).indexOf("(") >= 0 && sub(ex, y)) return true; if ((b.t || b).indexOf("(") >= 0 && sub(ey, x)) return true;
+  var lx = x[x.length - 1], ly = y[y.length - 1];
+  return lx.length >= 5 && ly.length >= 5 && x.length === 1 && y.length === 1 && (lx.slice(-Math.min(lx.length, ly.length)) === ly.slice(-Math.min(lx.length, ly.length)) && Math.min(lx.length, ly.length) >= 5);
+};
+/* obras: la misma obra con otra vista o con otro matiz en el pie ("Partenón de Atenas" y "Partenón de Atenas (fachada)") */
+A.sameWork = function (a, b) {
+  var x = A.base(a.pie), y = A.base(b.pie); if (!x || !y) return false;
+  return x === y || x.indexOf(y) === 0 || y.indexOf(x) === 0 || (a.obra && b.obra && a.obra === b.obra);
+};
+/* artistas: comparten un apellido o nombre largo («Hardouin-Mansart» y «Mansart») */
+A.nameClash = function (a, b) {
+  var x = A.toks(a), y = A.toks(b); return x.some(function (w) { return w.length >= 5 && y.indexOf(w) >= 0; });
+};
+A.weightedTerm = function (ids) {                  // prefiere términos concretos (pocas imágenes) a los genéricos («Columna»)
+  var w = ids.map(function (i) { return 1 / Math.max(1, A.GLOS[i].img.length); }), tot = w.reduce(function (a, b) { return a + b; }, 0), r = Math.random() * tot, k = 0;
+  for (; k < ids.length - 1; k++) { r -= w[k]; if (r <= 0) break; } return ids[k];
+};
 A.temasImg = []; A.imgs.forEach(function (e) { if (A.temasImg.indexOf(e.tema) < 0) A.temasImg.push(e.tema); });
 A.temasImg.sort(function (a, b) { return a - b; });
 A.temasImgText = (function () {

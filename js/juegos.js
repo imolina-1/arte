@@ -16,16 +16,18 @@ function best() { return store("jg_best") || {}; }
 function setBest(k, s) { var b = best(); if (s > (b[k] || 0)) { b[k] = s; store("jg_best", b); } }
 
 /* ---------- generadores de preguntas ---------- */
-function distract(list, good, key, n, nearTema) {
-  var seen = {}; seen[key(good)] = 1;
+function distract(list, good, key, n, nearTema, clash) {
+  var seen = {}; seen[key(good)] = 1; clash = clash || function () { return false; };
   var near = A.shuffle(list.filter(function (e) { return e !== good && Math.abs((+e.tema || 0) - (+good.tema || 0)) <= (nearTema || 1); })), out = [];
-  near.concat(A.shuffle(list.slice())).forEach(function (e) { var k = key(e); if (out.length < n && !seen[k]) { seen[k] = 1; out.push(e); } });
+  near.concat(A.shuffle(list.slice())).forEach(function (e) {
+    var k = key(e); if (out.length >= n || seen[k] || clash(good, e) || out.some(function (o) { return clash(o, e); })) return; seen[k] = 1; out.push(e);
+  });
   return out;
 }
 function qDetalle() {
   var pool = A.imgs.filter(function (e) { return e.pie && e.img && e.u !== false; }), e = pick(pool);
-  var opts = A.shuffle([e].concat(distract(pool, e, function (x) { return x.pie; }, 3, 1)));
-  var zoom = 240 + Math.floor(Math.random() * 60), px = 18 + Math.floor(Math.random() * 64), py = 18 + Math.floor(Math.random() * 64);
+  var opts = A.shuffle([e].concat(distract(pool, e, function (x) { return x.pie; }, 3, 1, A.sameWork)));
+  var zoom = 170 + Math.floor(Math.random() * 60), px = 25 + Math.floor(Math.random() * 50), py = 25 + Math.floor(Math.random() * 50);
   return {
     tag: "Detalle de obra", prompt: "¿De qué obra es este detalle?", key: e.id, kind: "detalle",
     media: '<div class="jg-crop" role="img" aria-label="Recorte ampliado de una obra" style="background-image:url(\'' + e.img + '\');background-size:' + zoom + '%;background-position:' + px + '% ' + py + '%"></div>',
@@ -48,7 +50,7 @@ function snippet(e) {
 }
 function qQuien() {
   var pool = A.SEMB.filter(function (e) { return !e.compl && e.texto; }), e = pick(pool);
-  var opts = A.shuffle([e].concat(distract(pool, e, function (x) { return x.id; }, 3, 0)));
+  var opts = A.shuffle([e].concat(distract(pool, e, function (x) { return x.id; }, 3, 0, function (a, b) { return A.nameClash(a.nombre || "", b.nombre || ""); })));
   var seg = (e.cab || "").split(" · "), style = seg[seg.length - 1];
   return {
     tag: "¿Quién soy?", prompt: "Esta semblanza no lleva nombre. ¿De quién es?", key: e.id, kind: "quien",
@@ -74,7 +76,7 @@ function qEstilo() {
     return x === e || !x.c.some(function (c) { return c[1].some(function (k) { return kw.indexOf(norm(k)) >= 0; }); });
   });
   if (pool.length < 4) pool = T;
-  var opts = A.shuffle([e].concat(distract(pool, e, function (x) { return x.t; }, 3, 3)));
+  var opts = A.shuffle([e].concat(distract(pool, e, function (x) { return x.t; }, 3, 3, function (a, b) { return A.clash(a.t, b.t); })));
   return {
     tag: "Estilo", prompt: "¿A qué estilo corresponde esta característica?", key: "t2:" + e.id, kind: "estilo",
     media: '<blockquote class="jg-txt">' + esc(p[0].split(" @@ ")[0]) + "</blockquote>",

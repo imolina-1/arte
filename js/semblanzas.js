@@ -186,8 +186,10 @@ function nextFic() {
   $("ficEmpty").innerHTML = ""; document.querySelector("#v-fichas .card").classList.remove("hidden");
   var e = A.weightedPick(p, function (x) { return x.id; }, fic.cur);
   fic.cur = e;
-  var near = DATA.filter(function (x) { return x !== e && !x.compl && Math.abs(x.tema - e.tema) <= 1; });
-  if (near.length < 3) near = DATA.filter(function (x) { return x !== e; });
+  /* un autor que cita esta misma obra en su semblanza (o comparte apellido con el correcto) también podría darse por bueno: no sale de distractor */
+  var pb = A.base(e.pie || ""), could = function (x) { return (pb.length >= 5 && A.norm(x.obras || "").indexOf(pb) >= 0) || A.nameClash(x.nombre, e.nombre); };
+  var near = DATA.filter(function (x) { return x !== e && !x.compl && Math.abs(x.tema - e.tema) <= 1 && !could(x); });
+  if (near.length < 3) near = DATA.filter(function (x) { return x !== e && !could(x); });
   var opts = shuffle(shuffle(near).slice(0, 3).concat([e]));
   var img = $("ficImg"); img.src = e.img; img.alt = "Obra para identificar"; img.dataset.zoom = ""; img.dataset.full = e.img; img.dataset.cap = "";
   var box = $("ficOpts"); box.innerHTML = "";

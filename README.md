@@ -108,3 +108,5 @@ Todas las imágenes están en WebP (obras y fichas a 1280 px como máximo, retra
 ## Ambigüedad en tests y juegos
 
 Un término se da por válido en una imagen si está enlazado en cualquiera de los dos sentidos (`img` del término o `terms` de la imagen; `core.js` los hace simétricos). Los distractores nunca incluyen un término ni una imagen que el glosario relacione con esa obra por nombre. Si hay varias respuestas válidas, todas se marcan en verde y la explicación es de la que eligió el alumno.
+
+En el móvil el menú es un desplegable por grupos (Estudiar, Practicar, Juegos); al abrirlo se despliega el grupo de la página actual. Las opciones de los tests y juegos evitan términos, obras y artistas que se confundan entre sí (`A.clash`, `A.sameWork`, `A.nameClash` en `core.js`).
