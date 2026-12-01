@@ -38,7 +38,7 @@ El menú tiene cinco entradas: **Inicio · Estudiar · Practicar · Juegos · Mi
 | Sección | Qué hace |
 |---|---|
 | Juegos (`#juegos`) | Cuatro partidas rápidas: detalle de obra, ¿Quién soy?, ordena la cronología y ¿de qué estilo es? Suman XP |
-| Álbum (`#album`) | 138 cromos coleccionables; un sobre de tres cada 30 XP y uno de regalo al día; rarezas ★ ★★ ★★★. Con 5 sobres o más se pueden abrir de golpe y mejoran las probabilidades |
+| Álbum (`#album`) | 138 cromos coleccionables; un sobre de tres cada 30 XP y uno de regalo al día; rarezas ★ ★★ ★★★. Con 5 sobres o más se pueden abrir de golpe y mejoran las probabilidades. Cada cromo repetido da polvo (5/20/60 según rareza). Tres pestañas: Colección, Pase de batalla (25 niveles por temporada, uno cada 40 XP; premios de polvo, sobres y cromos a elegir; temporadas bimestrales hasta mayo) y Forja (gastar polvo en elegir un cromo, uno al azar o un sobre; también se puede forjar pulsando una casilla gris) |
 | Clasificación (`#clasif`) | Ranking anónimo (total, semana, racha, cromos) con podio; solo se publican cifras. Al subir de rango aparece un aviso y se puede compartir el perfil como imagen |
 
 **Otros:** Mi progreso (resumen por tema y copia de seguridad: exportar e importar el progreso), Para hoy (sesión diaria de unos 10 minutos en la portada) y búsqueda (Ctrl+K).
@@ -103,3 +103,8 @@ Titulares en Bricolage Grotesque (variable, ancho 75-100 %, `fonts/bricolage-lat
 ## Imágenes
 
 Todas las imágenes están en WebP (obras y fichas a 1280 px como máximo, retratos a 900 px, miniaturas a 360 px). Si se añade una nueva, conviene convertirla igual y subir `VERSION` en `sw.js`.
+
+
+## Ambigüedad en tests y juegos
+
+Un término se da por válido en una imagen si está enlazado en cualquiera de los dos sentidos (`img` del término o `terms` de la imagen; `core.js` los hace simétricos). Los distractores nunca incluyen un término ni una imagen que el glosario relacione con esa obra por nombre. Si hay varias respuestas válidas, todas se marcan en verde y la explicación es de la que eligió el alumno.

@@ -112,6 +112,11 @@ A.termsOfImg = {};
 A.GLOS.forEach(function (t) { t.img.forEach(function (sid) { (A.termsOfImg[sid] = A.termsOfImg[sid] || []).push(t.id); }); });
 A.imgs = A.SEMB.concat(A.OBRAS).filter(function (e) { return e.ok; });          // imagen con términos del glosario enlazados
 A.imgsAll = A.SEMB.filter(function (e) { return e.u; });          // toda imagen de obra utilizable (fichas)
+A.imgs.forEach(function (e) {                      // la relación obra-término es simétrica: lo que declara la imagen también cuenta en el término
+  (e.terms || []).forEach(function (id) { var t = A.GLOS[id]; if (t && t.img.indexOf(e.id) < 0) t.img.push(e.id); });
+});
+A.termsOfImg = {};
+A.GLOS.forEach(function (t) { t.img.forEach(function (sid) { (A.termsOfImg[sid] = A.termsOfImg[sid] || []).push(t.id); }); });
 A.temasImg = []; A.imgs.forEach(function (e) { if (A.temasImg.indexOf(e.tema) < 0) A.temasImg.push(e.tema); });
 A.temasImg.sort(function (a, b) { return a - b; });
 A.temasImgText = (function () {

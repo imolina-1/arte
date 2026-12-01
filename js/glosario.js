@@ -232,6 +232,11 @@ function blank(def, name) {
   });
   return out;
 }
+/* Un término "se relaciona" con una imagen si cita la obra por su nombre: no se usa como distractor aunque no esté enlazado a esa imagen */
+function related(t, e) {
+  var p = norm(e.pie || ""); if (!p) return false;
+  return (t.obras || []).some(function (o) { var n = norm(o); return n.length >= 5 && (p.indexOf(n) >= 0 || n.indexOf(p) >= 0); });
+}
 function caption(e) { return esc(e.pie) + (e.nombre ? " · " + esc(e.nombre) : ""); }
 function nextQ() {
   var v = $("tTema").value, box = $("tArea"); tst.cur = null;
@@ -241,17 +246,17 @@ function nextQ() {
     var e = A.weightedPick(imgs, function (x) { return "m1:" + x.id; }, tst.last); tst.last = e;
     var ok = A.termsOfImg[e.id], corr = GLOS[pick(ok)];
     var avoid = ok.map(function (i) { return GLOS[i].t; });
-    var dis = nearTerms(e.tema, function (t) { return t.img.length >= 1 && t.img.length <= 4 && ok.indexOf(t.id) < 0; }, 3, avoid);
+    var dis = nearTerms(e.tema, function (t) { return t.img.length >= 1 && t.img.length <= 4 && ok.indexOf(t.id) < 0 && !related(t, e); }, 3, avoid);
     var opts = shuffle(dis.concat([corr]));
     box.innerHTML = '<div class="card"><div class="frame"><img id="qImg" src="' + e.img + '" data-zoom data-full="' + e.img + '" data-cap="" alt="Obra: elige el término que se aplica"></div><div><p class="q-ask">¿Qué término se aplica a esta obra?</p><div class="opts" id="qOpts"></div><div id="qFb"></div></div></div>';
     var oc = $("qOpts");
     opts.forEach(function (t) {
-      var b = document.createElement("button"); b.type = "button"; b.className = "opt"; b.textContent = t.t;
+      var b = document.createElement("button"); b.type = "button"; b.className = "opt"; b.textContent = t.t; b.dataset.id = t.id;
       b.onclick = function () {
         if (oc.dataset.done) return; oc.dataset.done = "1"; var good = ok.indexOf(t.id) >= 0; tdone("m1:" + e.id, e.id, good);
-        oc.querySelectorAll(".opt").forEach(function (x) { if (x.textContent === corr.t) x.classList.add("right"); else if (x === b) x.classList.add("wrong"); });
-        var others = ok.filter(function (i) { return i !== corr.id; });
-        $("qFb").innerHTML = '<div class="fb' + (good ? "" : " bad") + '"><p><strong>' + esc(corr.t) + "</strong> (" + esc(A.temaLabel(corr.tema)) + "). " + esc(corr.def) + '</p><p class="small">' + caption(e) + (e.obra ? " · " + esc(e.cab) : ' · <a href="#semblanzas?id=' + e.id + '">ver semblanza</a>') + "</p>" +
+        oc.querySelectorAll(".opt").forEach(function (x) { if (ok.indexOf(+x.dataset.id) >= 0) x.classList.add("right"); else if (x === b) x.classList.add("wrong"); });
+        var shown = good ? t : corr, others = ok.filter(function (i) { return i !== shown.id; });
+        $("qFb").innerHTML = '<div class="fb' + (good ? "" : " bad") + '"><p><strong>' + esc(shown.t) + "</strong> (" + esc(A.temaLabel(shown.tema)) + "). " + esc(shown.def) + '</p><p class="small">' + caption(e) + (e.obra ? " · " + esc(e.cab) : ' · <a href="#semblanzas?id=' + e.id + '">ver semblanza</a>') + "</p>" +
           (others.length ? '<p class="rel"><strong>También en esta obra:</strong> ' + A.termChips(others, 12) + "</p>" : "") + '</div><button class="btn" type="button" id="qNext">Siguiente <kbd>↵</kbd></button>';
         $("qNext").onclick = nextQ; $("qNext").focus({ preventScroll: true }); $("qNext").scrollIntoView({ block: "nearest", behavior: "smooth" });
       };
@@ -262,11 +267,11 @@ function nextQ() {
     if (!terms.length) { box.innerHTML = A.noImgMsg; return; }
     var t = A.weightedPick(terms, function (x) { return "m2:" + x.id; }, tst.last); tst.last = t;
     var good = sById[pick(t.img)];
-    var bad = shuffle(A.imgs.filter(function (e) { return t.img.indexOf(e.id) < 0 && e.id !== good.id && Math.abs(e.tema - t.tema) <= 1; }));
+    var bad = shuffle(A.imgs.filter(function (e) { return t.img.indexOf(e.id) < 0 && e.id !== good.id && !related(t, e) && Math.abs(e.tema - t.tema) <= 1; }));
     var seenAuthor = {}; seenAuthor[good.nombre || good.id] = 1;
     var dis = [];
     bad.forEach(function (e) { var k = e.nombre || e.id; if (dis.length < 3 && !seenAuthor[k]) { seenAuthor[k] = 1; dis.push(e); } });
-    if (dis.length < 3) shuffle(A.imgs.filter(function (e) { return t.img.indexOf(e.id) < 0 && dis.indexOf(e) < 0; })).forEach(function (e) { var k = e.nombre || e.id; if (dis.length < 3 && !seenAuthor[k]) { seenAuthor[k] = 1; dis.push(e); } });
+    if (dis.length < 3) shuffle(A.imgs.filter(function (e) { return t.img.indexOf(e.id) < 0 && !related(t, e) && dis.indexOf(e) < 0; })).forEach(function (e) { var k = e.nombre || e.id; if (dis.length < 3 && !seenAuthor[k]) { seenAuthor[k] = 1; dis.push(e); } });
     var opts = shuffle(dis.concat([good]));
     box.innerHTML = '<p class="q-ask">¿En qué obra se aplica este término?</p><div class="q-term">' + esc(t.t) + ' <span class="small">' + esc(A.temaLabel(t.tema)) + '</span></div><p class="q-def">' + esc(t.def) + '</p><div class="imgopts" id="qOpts"></div><div id="qFb"></div>';
     var oc = $("qOpts");

@@ -69,7 +69,11 @@ function qOrden() {
 }
 function qEstilo() {
   var T = window.ARTE_TEMAS || [], e = pick(T), p = pick(e.c);
-  var same = T.filter(function (x) { return x.d === e.d; }), pool = same.length >= 5 ? same : T;
+  var kw = p[1].map(norm), same = T.filter(function (x) { return x.d === e.d; }), pool = same.length >= 5 ? same : T;
+  pool = pool.filter(function (x) {                  // un estilo que comparte palabras clave con la característica también podría ser válido: se descarta
+    return x === e || !x.c.some(function (c) { return c[1].some(function (k) { return kw.indexOf(norm(k)) >= 0; }); });
+  });
+  if (pool.length < 4) pool = T;
   var opts = A.shuffle([e].concat(distract(pool, e, function (x) { return x.t; }, 3, 3)));
   return {
     tag: "Estilo", prompt: "¿A qué estilo corresponde esta característica?", key: "t2:" + e.id, kind: "estilo",

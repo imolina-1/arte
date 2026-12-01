@@ -378,3 +378,37 @@ dialog{overscroll-behavior:contain}
 @media (max-width:899px){.dd-p{border:0!important;box-shadow:none!important}}
 .pg-copy{margin-top:34px;padding-top:18px;border-top:2px solid var(--ink)}.pg-copy label.btn{cursor:pointer;display:inline-flex;align-items:center}
 @media (max-width:860px){#v-test .card .frame img,#v-fichas .card .frame img{max-height:min(56vh,480px)}}
+
+/* ===== v40 · menú móvil: hoja de azulejos con el estilo cartel ===== */
+@media (max-width:899px){
+  .site-nav{position:absolute;left:0;right:0;top:100%;display:none;grid-template-columns:1fr 1fr;gap:10px;align-content:start;
+    height:calc(100vh - 64px);height:calc(100dvh - 64px);padding:16px 16px calc(96px + env(safe-area-inset-bottom));margin:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;
+    background:var(--paper);border:0;border-top:2px solid var(--ink);box-shadow:none}
+  .nav-open .site-nav{display:grid;animation:navin .16s ease-out}
+  @keyframes navin{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+  @media(prefers-reduced-motion:reduce){.nav-open .site-nav{animation:none}}
+  /* Inicio y Mi progreso: dos azulejos de tinta arriba */
+  .site-nav>a.nl{order:0;display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:52px;padding:0 14px;border:2px solid var(--ink);border-radius:8px;background:var(--ink);color:var(--paper);font:800 1.05rem var(--display);font-stretch:85%;letter-spacing:-.01em;text-decoration:none;box-shadow:3px 3px 0 var(--hl)}
+  .site-nav>a.nl:after{content:"→";display:block!important;position:static;height:auto;background:none;font:700 1rem var(--ui);color:var(--hl)}
+  .site-nav>a.nl[aria-current="page"]{background:var(--hl);color:var(--hl-ink);box-shadow:3px 3px 0 var(--ink)}
+  .site-nav>a.nl[aria-current="page"]:after{color:var(--hl-ink)}
+  .site-nav>a.nl:active{transform:translate(2px,2px);box-shadow:none}
+  .site-nav>a.nl[href="#progreso"]{order:1}
+  .site-nav>.dd{order:2;grid-column:1/-1;display:block;margin-top:10px}
+  /* título de grupo: etiqueta de rotulador */
+  .dd-b{display:inline-block;width:auto;padding:6px 10px 5px;margin:0 0 12px;border:0;border-radius:0;background:var(--hl)!important;color:var(--hl-ink);font:800 .78rem/1 var(--ui);letter-spacing:.08em;text-transform:uppercase;transform:rotate(-1.6deg);pointer-events:none}
+  .dd-p,.dd-wide .dd-p{display:grid!important;grid-template-columns:1fr 1fr;gap:10px;position:static;min-width:0;padding:0;border:0!important;box-shadow:none!important;background:none;animation:none}
+  .dd-p .dd-h{display:block;grid-column:1/-1;margin:6px 0 -2px;font:700 .66rem var(--ui);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+  .dd-p .dd-h:first-child{margin-top:0}
+  .dd-p a{position:relative;display:flex;flex-direction:column;justify-content:flex-start;gap:4px;min-height:84px;padding:12px 12px 11px;border:2px solid var(--ink);border-radius:8px;background:var(--surface);box-shadow:3px 3px 0 var(--ink);text-decoration:none;color:var(--ink);transition:transform .08s,box-shadow .08s}
+  .dd-p a:hover{background:var(--surface)}
+  .dd-p a:active{transform:translate(3px,3px);box-shadow:none}
+  .dd-p a b{font:800 1rem/1.1 var(--display);font-stretch:85%;letter-spacing:-.01em}
+  .dd-p a span{display:block;margin:0;font:500 .74rem/1.3 var(--ui);color:var(--muted)}
+  .dd-p a[aria-current="page"]{background:var(--hl);color:var(--hl-ink)}
+  .dd-p a[aria-current="page"] span{color:var(--hl-ink);opacity:.8}
+  /* un título largo ocupa los dos huecos si queda solo en la fila */
+  .dd-p a.full{grid-column:1/-1;min-height:0}
+  body.nav-open{overflow:hidden}
+}
+@media(max-width:340px){.dd-p,.dd-wide .dd-p,.site-nav{grid-template-columns:1fr}.site-nav>.dd{grid-column:auto}}

@@ -6,6 +6,10 @@
 var A = window.ARTE, esc = A.esc, $ = A.$;
 var LB_URL = "https://historiapau.pages.dev/api/lb?b=arte";
 var AL_XP = 30, HOY_N = 8, HOY_XP = 25, HOY_FIC = 5, HOY_TEMA = 5;
+/* polvo: cada cromo repetido da polvo según su rareza; se gasta en la forja */
+var DUST = { 1: 5, 2: 20, 3: 60 }, COST = { 1: 30, 2: 100, 3: 300 }, FORJA = { elegir: COST, azar: { 1: 20, 2: 70, 3: 200 }, sobre: 80 };
+var PASS_XP = 40, PASS_N = 25, RARN = ["", "común", "rara", "legendaria"], MESES = "enero febrero marzo abril mayo junio julio agosto septiembre octubre noviembre diciembre".split(" ");
+var SEASONS = [{ id: 1, ini: "2026-11-30", fin: "2027-01-31" }, { id: 2, ini: "2027-02-01", fin: "2027-03-31" }, { id: 3, ini: "2027-04-01", fin: "2027-05-31" }];
 
 /* ---------- tiempo ---------- */
 function dayNum(t) { var d = new Date(t || Date.now()); return Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 864e5); }
@@ -21,7 +25,8 @@ var G = (function () {
   ["act", "sec", "bt", "snap", "day", "vis", "hoy", "lb"].forEach(function (k) { if (!g[k] || typeof g[k] !== "object") g[k] = {}; });
   var a = g.album; if (!a || typeof a !== "object") a = g.album = {};
   if (!a.own || typeof a.own !== "object") a.own = {};
-  a.opened = +a.opened || 0; a.bonus = a.bonus == null ? 1 : +a.bonus; a.day = a.day || "";
+  a.opened = +a.opened || 0; a.bonus = a.bonus == null ? 1 : +a.bonus; a.day = a.day || ""; a.dust = +a.dust || 0;
+  if (!a.pass || typeof a.pass !== "object") a.pass = {}; if (!a.pass.c || typeof a.pass.c !== "object") a.pass.c = {}; if (!Array.isArray(a.pass.pend)) a.pass.pend = [];
   return g;
 })();
 function prune() {
@@ -190,7 +195,12 @@ function renderHoy() {
   if (window.PULSO) PULSO.ticker($("pulsoH"));
 }
 var _inicio = A.hooks.inicio;
-A.hooks.inicio = function (p) { if (_inicio) _inicio(p); renderHoy(); };
+function renderPzs() {
+  var h = $("hoySec"); if (!h) return; var el = $("pzx");
+  if (!el) { el = document.createElement("div"); el.id = "pzx"; h.parentNode.insertBefore(el, h.nextSibling); }
+  el.innerHTML = passStrip(); bindPzs(el);
+}
+A.hooks.inicio = function (p) { if (_inicio) _inicio(p); renderHoy(); renderPzs(); };
 
 /* ============================================================
    ESTADÍSTICAS (dentro de «Mi progreso»)
@@ -294,7 +304,7 @@ function alOpen(np) {
     var un = cand.filter(function (e) { return !a.own[e.id]; }), from = (un.length && Math.random() < 0.85) ? un : cand;
     out.push({ e: from[Math.floor(Math.random() * from.length)] });
   });
-  out.forEach(function (o) { if (a.own[o.e.id]) { o.isNew = false; addXP(2); } else { o.isNew = true; a.own[o.e.id] = Date.now(); } });
+  out.forEach(function (o) { if (a.own[o.e.id]) { o.isNew = false; o.dust = DUST[rar(o.e)]; a.dust += o.dust; } else { o.isNew = true; o.dust = 0; a.own[o.e.id] = Date.now(); } });
   out.lote = lote; a.opened += np; act(); save();
   if (window.PULSO) { PULSO.add("pk", np); var nw = out.filter(function (o) { return o.isNew; }), lg = nw.filter(function (o) { return rar(o.e) === 3; }).length; if (nw.length) PULSO.add("nw", nw.length); if (lg) PULSO.add("lg", lg); }
   return out;
@@ -307,7 +317,7 @@ function pkEnsure() {
   document.body.appendChild(d);
   d.addEventListener("click", function (e) { if (e.target === d || e.target.id === "pkx") close(d); });
   d.addEventListener("cancel", function (e) { var z = d.querySelector(".pkzoom"); if (z) { e.preventDefault(); z.remove(); } });
-  d.addEventListener("close", function () { PK = null; if (A.route.last === "album") renderAlbum(); else if (A.route.last === "inicio") renderHoy(); });
+  d.addEventListener("close", function () { PK = null; ALD.v = null; ALD.act = 0; [].slice.call(d.querySelectorAll(".dfx")).forEach(function (x) { x.remove(); }); if (A.route.last === "album") renderAlbum(); else if (A.route.last === "inicio") { renderHoy(); renderPzs(); } });
   return d;
 }
 initTilt();
@@ -317,7 +327,7 @@ function pkSealed() {
   var n = alPacks(), a = G.album; $("pkfb").textContent = ""; $("pkb").removeAttribute("data-best");
   $("pkb").innerHTML = n > 0
     ? '<div class="pkh"><span>Sobre nº ' + (a.opened + 1) + "</span><small>" + n + (n === 1 ? " sobre" : " sobres") + ' por abrir</small></div><button class="sobre" id="pkgo" type="button" aria-label="Abrir el sobre"><span class="sb"><span class="flap"></span><span class="sl"><i class="dots"></i><i class="band"></i><b>ARTE</b><em>Álbum de artistas</em><u>★ ★ ★</u></span></span></button><p class="pkn">Toca el sobre para abrirlo (' + PK_N + ' cromos).</p>' + (n >= PK_LOTE ? '<div class="row pkact" style="margin-top:14px;justify-content:center"><button class="btn ghost" id="pk5" type="button">Abrir ' + PK_LOTE + " de golpe (" + PK_N + ' cromos mejorados)</button></div><p class="pkn" style="margin-top:8px">Gastas ' + PK_LOTE + " sobres y salen " + PK_N + " cromos, con muchas más probabilidades de raras y legendarias: al menos 1 legendaria y " + PK_MIN + " raras o mejores.</p>" : "")
-    : '<div class="pkh"><span>No te quedan sobres</span><small>' + alCount() + " de " + CARDS.length + ' cromos</small></div><p class="pkn">Ganas un sobre por cada ' + AL_XP + ' puntos de experiencia: tests, fichas, repaso y simulacros. Y cada día hay uno de regalo.</p><div class="row pkact" style="margin-top:18px;justify-content:center"><button class="btn" id="pkclose" type="button">Volver al álbum</button></div>';
+    : '<div class="pkh"><span>No te quedan sobres</span><small>' + alCount() + " de " + CARDS.length + ' cromos</small></div><p class="pkn">Ganas un sobre por cada ' + AL_XP + ' puntos de experiencia: tests, fichas, repaso y simulacros. Cada día hay uno de regalo, y el pase de batalla da más.</p><div class="row pkact" style="margin-top:18px;justify-content:center"><button class="btn" id="pkclose" type="button">Volver al álbum</button></div>';
   var g = $("pkgo"); if (g) { g.onclick = function () { pkTear(1); }; g.focus({ preventScroll: true }); } var g5 = $("pk5"); if (g5) g5.onclick = function () { pkTear(PK_LOTE); };
   var c = $("pkclose"); if (c) c.onclick = function () { close($("pk")); };
 }
@@ -325,7 +335,7 @@ function pkTear(np) {
   var sb = $("pkgo"); if (!sb || sb.classList.contains("tear") || alPacks() < (np || 1)) return;
   var res = alOpen(np || 1); sb.classList.add("tear"); sb.disabled = true; var b5 = $("pk5"); if (b5) b5.disabled = true;
   var quick = window.matchMedia && matchMedia("(prefers-reduced-motion:reduce)").matches;
-  setTimeout(function () { pkDeal(res); }, quick ? 60 : 900);
+  Promise.all([new Promise(function (ok) { setTimeout(ok, quick ? 60 : 900); }), pkWarm(res)]).then(function () { if ($("pk").open) pkDeal(res); });
 }
 /* ---------- efectos: cuenta de la nota, chispas y ampliación ---------- */
 function countUp(pc, ms) {
@@ -379,16 +389,18 @@ function initTilt() {
   document.addEventListener("pointerleave", function () { cancelAnimationFrame(raf); reset(); }, true);
 }
 function pkDeal(res) {
-  PK = { res: res, n: 0 };
+  var gd0 = res.reduce(function (t, r) { return t + (r.dust || 0); }, 0);
+  PK = { res: res, n: 0, pend: res.filter(function (r) { return r.dust > 0; }).length }; ALD.act = 0; ALD.v = gd0 > 0 ? G.album.dust - gd0 : null;
   $("pkb").setAttribute("data-best", Math.max.apply(null, res.map(function (r) { return rar(r.e); })));
-  $("pkb").innerHTML = '<div class="pkrow' + (res.lote ? " boost" : "") + '">' + res.map(function (r, i) {
-    return '<div class="pkc g' + rar(r.e) + '" style="--i:' + i + '"><div class="fl" data-i="' + i + '" role="button" tabindex="0" aria-label="Voltear el cromo ' + (i + 1) + '"><div class="in"><div class="face back"><div class="cback"><b>A</b><i class="dots"></i><em>ARTE</em></div></div><div class="face front">' + cromo(r.e, { owned: 1, tag: "div" }) + "</div></div></div>" + (r.isNew ? '<span class="nw">¡Nuevo!</span>' : '<span class="nw rp">Repetido · +2 XP</span>') + "</div>";
-  }).join("") + '</div><div class="row pkact" style="justify-content:center"><button class="btn ghost" id="pkall" type="button">Voltear todos</button></div>';
+  $("pkb").innerHTML = '<div class="pkstage">' + (gd0 > 0 ? '<div class="pkdust" id="pkdust" aria-hidden="true">✦ <b data-dust>' + ALD.v + '</b> polvo</div>' : "") + '<div class="pkrow' + (res.lote ? " boost" : "") + (res.length === 1 ? " one" : "") + '">' + res.map(function (r, i) {
+    return '<div class="pkc g' + rar(r.e) + '" style="--i:' + i + '"><div class="fl" data-i="' + i + '" role="button" tabindex="0" aria-label="Voltear el cromo ' + (i + 1) + '"><div class="in"><div class="face back"><div class="cback"><b>A</b><i class="dots"></i><em>ARTE</em></div></div><div class="face front">' + cromo(r.e, { owned: 1, tag: "div" }) + "</div></div></div>" + (r.isNew ? '<span class="nw">¡Nuevo!</span>' : '<span class="nw rp">Repetido · +' + r.dust + " ✦</span>") + "</div>";
+  }).join("") + '</div></div><div class="row pkact" style="justify-content:center"><button class="btn ghost" id="pkall" type="button">Voltear todos</button></div>';
   function flip(el) {
     if (el.classList.contains("on")) return; el.classList.add("on"); el.setAttribute("aria-label", "Ver grande"); PK.n++;
     var r = PK.res[+el.dataset.i], rr = rar(r.e), pc = el.parentNode;
     $("pkfb").textContent = "★".repeat(rr) + " " + RN[rr].charAt(0).toUpperCase() + RN[rr].slice(1) + ": " + r.e.nombre + ".";
     var quick = window.matchMedia && matchMedia("(prefers-reduced-motion:reduce)").matches;
+    if (r.dust) setTimeout(function () { if (!PK || !pc.isConnected) return; dustFx(el, r.dust, function () { if (PK) PK.pend--; }); }, [0, 560, 950, 1400][rr]);
     if (quick) { countUp(pc, 0); } else setTimeout(function () { countUp(pc, 750); burst(pc, rr); }, [0, 560, 740, 1150][rr]);
     if (PK.n >= 3) setTimeout(pkDone, quick ? 650 : 1400 + (rar(PK.res[PK.res.length - 1].e) === 3 ? 600 : 0));
   }
@@ -397,36 +409,257 @@ function pkDeal(res) {
   var f = $("pkb").querySelector(".fl"); if (f) f.focus({ preventScroll: true });
 }
 function pkDone() {
-  if (!PK) return; var nw = PK.res.filter(function (r) { return r.isNew; }).length, dup = 3 - nw, n = alPacks();
-  $("pkfb").innerHTML = (nw ? "<b>" + nw + (nw === 1 ? " cromo nuevo" : " cromos nuevos") + "</b>" : "Ninguno nuevo esta vez") + (dup ? " · " + dup + (dup === 1 ? " repetido" : " repetidos") : "") + ". Llevas " + alCount() + " de " + CARDS.length + ".";
+  if (!PK) return; var nw = PK.res.filter(function (r) { return r.isNew; }).length, gd = PK.res.reduce(function (t, r) { return t + (r.dust || 0); }, 0), n = alPacks();
+  $("pkfb").innerHTML = (nw ? "<b>" + nw + (nw === 1 ? " cromo nuevo" : " cromos nuevos") + "</b>" : "Ninguno nuevo esta vez") + (gd ? " · +" + gd + " de polvo" : "") + ". Llevas " + alCount() + " de " + CARDS.length + ".";
   $("pkb").querySelector(".pkact").innerHTML = (n > 0 ? '<button class="btn" id="pknext" type="button">Abrir otro sobre (' + n + ')</button>' : "") + (n >= PK_LOTE ? '<button class="btn ghost" id="pknext5" type="button">Abrir ' + PK_LOTE + " de golpe</button>" : "") + '<button class="btn ghost" id="pkend" type="button">Ver el álbum</button>';
   var x = $("pknext"); if (x) { x.onclick = pkSealed; x.focus({ preventScroll: true }); } var x5 = $("pknext5"); if (x5) x5.onclick = function () { pkSealed(); pkTear(PK_LOTE); };
   $("pkend").onclick = function () { close($("pk")); };
 }
-var ALF = { e: "", r: "" };
+/* ---------- polvo: forja y pase de batalla ---------- */
+var ALD = { v: null, act: 0 };
+function alMiss(r) { return CARDS.filter(function (e) { return rar(e) === r && !G.album.own[e.id]; }); }
+function alGrant(e) { if (G.album.own[e.id]) return false; G.album.own[e.id] = Date.now(); act(); if (window.PULSO) { PULSO.add("nw", 1); if (rar(e) === 3) PULSO.add("lg", 1); } return true; }
+function dustSet(v) { [].slice.call(document.querySelectorAll("[data-dust]")).forEach(function (e) { e.textContent = v; }); }
+function dustFx(from, n, done) {
+  if (!(n > 0)) { if (done) done(); return; }
+  var pk = $("pk"), pkO = pk && pk.open, host = pkO ? pk : document.body, red = reduced();
+  var tg = pkO ? $("pkdust") : [].slice.call(document.querySelectorAll("[data-dust]")).filter(function (e) { return e.getClientRects().length; })[0];
+  function fin() { ALD.act--; if (done) done(); if (ALD.act > 0 || (PK && PK.pend > 0)) return; ALD.v = null; dustSet(G.album.dust); }
+  ALD.act++; if (ALD.v == null) ALD.v = G.album.dust - n; dustSet(ALD.v);
+  var fr = from && from.getBoundingClientRect ? from.getBoundingClientRect() : null, sx = fr ? fr.left + fr.width / 2 : (from && from.x) || innerWidth / 2, sy = fr ? fr.top + fr.height / 2 : (from && from.y) || innerHeight / 2;
+  var lab = document.createElement("div"); lab.className = "dplus"; lab.textContent = "+" + n + " ✦"; lab.style.left = sx + "px"; lab.style.top = (fr ? fr.top + 14 : sy) + "px";
+  var ov = host.querySelector(":scope>.dfx"); if (!ov) { ov = document.createElement("div"); ov.className = "dfx"; host.appendChild(ov); }
+  ov.appendChild(lab); lab.addEventListener("animationend", function () { lab.remove(); });
+  if (red || !tg || !lab.animate) { setTimeout(function () { ALD.v += n; dustSet(ALD.v); fin(); }, 500); return; }
+  var tr = tg.getBoundingClientRect(), tx = Math.min(innerWidth - 12, Math.max(12, tr.left + tr.width / 2)), ty = Math.min(innerHeight - 12, Math.max(12, tr.top + tr.height / 2));
+  var m = Math.min(14, Math.max(4, Math.round(n / 4))), base = Math.floor(n / m), left = m;
+  for (var i = 0; i < m; i++) (function (i) {
+    var e = document.createElement("i"); e.className = "dm"; ov.appendChild(e);
+    var ang = Math.random() * Math.PI * 2, rad = 24 + Math.random() * 44, bx = sx + Math.cos(ang) * rad, by = sy + Math.sin(ang) * rad - 18, share = i === m - 1 ? n - base * (m - 1) : base;
+    var an = e.animate([{ transform: "translate(" + sx + "px," + sy + "px) scale(.3)", opacity: 0 }, { transform: "translate(" + bx + "px," + by + "px) scale(1)", opacity: 1, offset: 0.3 }, { transform: "translate(" + tx + "px," + ty + "px) scale(.55)", opacity: 0.95 }], { duration: 820 + Math.random() * 340, delay: 260 + i * 55, easing: "cubic-bezier(.55,.05,.35,1)", fill: "both" });
+    an.onfinish = function () {
+      e.remove(); ALD.v += share; dustSet(ALD.v);
+      try { tg.animate([{ transform: "scale(1)" }, { transform: "scale(1.18)" }, { transform: "scale(1)" }], { duration: 220 }); } catch (x) {}
+      if (--left === 0) setTimeout(fin, 120);
+    };
+  })(i);
+}
+/* ventana de confirmación y selector de cromos */
+function alConfirm(h, html, ok, cb) {
+  var dl = $("alcf"); if (!dl) { dl = document.createElement("dialog"); dl.id = "alcf"; dl.className = "alcf"; document.body.appendChild(dl); }
+  dl.innerHTML = '<form method="dialog"><h3>' + h + "</h3>" + html + '<div class="row"><button class="btn" value="ok" id="alcok">' + ok + '</button><button class="btn ghost" value="no">Cancelar</button></div></form>';
+  dl.onclose = function () { if (dl.returnValue === "ok") cb(); };
+  dl.returnValue = ""; dl.showModal(); $("alcok").focus();
+}
+function alPicker(o) {
+  var pool = alMiss(o.r).sort(function (x, y) { return ALN[x.id] - ALN[y.id]; }); if (!pool.length) { toast("Ya tienes todos los cromos de esa rareza"); return; }
+  var dl = $("alpk"); if (!dl) { dl = document.createElement("dialog"); dl.id = "alpk"; dl.className = "alpk"; document.body.appendChild(dl); }
+  var tema = "";
+  function paint() {
+    var L = pool.filter(function (e) { return !tema || String(e.tema) === tema; }), ts = [];
+    pool.forEach(function (e) { if (ts.indexOf(e.tema) < 0) ts.push(e.tema); }); ts.sort(function (a, b) { return a - b; });
+    dl.innerHTML = '<div class="alpkh"><div><span class="alpke">' + "★".repeat(o.r) + " " + RARN[o.r] + "</span><h3>" + esc(o.title) + "</h3><p>" + esc(o.sub) + '</p></div><button class="pkpx2" type="button" data-x aria-label="Cerrar">✕</button></div>' +
+      '<label class="alpkf"><span>Tema</span><select id="alpkc"><option value="">Todos (' + pool.length + ")</option>" + ts.map(function (t) { return '<option value="' + t + '"' + (tema === String(t) ? " selected" : "") + ">" + esc(A.temaLabel(t).split(". ")[0]) + " (" + pool.filter(function (e) { return e.tema === t; }).length + ")</option>"; }).join("") + "</select></label>" +
+      '<div class="al-grid alpkg">' + L.map(function (e) { return cromo(e, { owned: true }); }).join("") + "</div>";
+    $("alpkc").onchange = function (ev) { tema = ev.target.value; paint(); };
+    dl.querySelector("[data-x]").onclick = function () { dl.close(); };
+    [].slice.call(dl.querySelectorAll(".cro")).forEach(function (b) {
+      b.onclick = function () {
+        var e = A.sById[b.dataset.id]; if (!e) return; dl.close();
+        alConfirm(esc(o.btn || "Elegir"), '<p class="alcn"><b>' + esc(e.nombre) + "</b><span>" + "★".repeat(rar(e)) + " " + RARN[rar(e)] + '</span></p><p class="jg-note">' + o.ask + "</p>", o.btn || "Elegir", function () { o.onPick(e); });
+      };
+    });
+  }
+  paint(); dl.showModal();
+}
+/* decodifica los retratos antes de repartir: el giro no se frena cargando imágenes */
+function pkWarm(res) {
+  return Promise.all(res.map(function (r) { return new Promise(function (ok) { var u = r.e.rth || r.e.th || r.e.img; if (!u) { ok(); return; } var im = new Image(); im.src = u; (im.decode ? im.decode() : Promise.reject()).then(ok, ok); setTimeout(ok, 2200); }); }));
+}
+/* forja: un crisol breve y el cromo se revela con el mismo giro que los sobres */
+function alReveal(cards) {
+  var res = cards.map(function (e) { return { e: e, isNew: true, dust: 0 }; }); res.lote = false;
+  var pk = pkEnsure(); if (!pk.open) pk.showModal();
+  var q = reduced(), html = '<div class="crisol" aria-hidden="true"><i class="cg"></i>';
+  for (var i = 0; i < 12; i++) html += '<i class="cm" style="--a:' + (i * 30) + "deg;--d:" + ((i % 4) * 0.09) + 's"></i>';
+  $("pkb").innerHTML = html + '<i class="cf"></i></div><p class="pkn" style="margin-top:30px">Forjando…</p>'; $("pkfb").textContent = "";
+  Promise.all([new Promise(function (ok) { setTimeout(ok, q ? 60 : 1300); }), pkWarm(res)]).then(function () { if (pk.open) pkDeal(res); });
+}
+function craftOne(e, c) { var b = G.album; if (b.own[e.id] || b.dust < c) return; b.dust -= c; alGrant(e); b.crafted = (b.crafted || 0) + 1; save(); alReveal([e]); }
+/* canje desde una casilla gris del álbum */
+function alCraftAsk(e) {
+  var a = G.album, r = rar(e), c = COST[r];
+  if (a.dust < c) { toast("Te faltan " + (c - a.dust) + " de polvo"); return; }
+  alConfirm("Forjar con polvo", "<p><b>" + esc(e.nombre) + "</b> · " + "★".repeat(r) + " " + RARN[r] + '</p><p class="jg-note">' + c + " ✦ · te quedan " + (a.dust - c) + "</p>", "Forjar", function () { craftOne(e, c); });
+}
+function forjaElegir(r) {
+  var a = G.album, c = FORJA.elegir[r]; if (a.dust < c) { toast("Te faltan " + (c - a.dust) + " de polvo"); return; }
+  alPicker({ title: "Forjar un cromo " + RARN[r], sub: c + " ✦ · tienes " + a.dust, r: r, btn: "Forjar", ask: c + " ✦ · te quedan " + (a.dust - c), onPick: function (e) { craftOne(e, c); } });
+}
+function forjaAzar(r) {
+  var a = G.album, c = FORJA.azar[r], pool = alMiss(r); if (!pool.length) { toast("Ya los tienes todos"); return; } if (a.dust < c) { toast("Te faltan " + (c - a.dust) + " de polvo"); return; }
+  alConfirm("Forja al azar", "<p><b>Un cromo " + RARN[r] + '</b> que no tengas</p><p class="jg-note">' + c + " ✦ · te quedan " + (a.dust - c) + "</p>", "Forjar", function () { var pl = alMiss(r); if (!pl.length) return; craftOne(pl[Math.floor(Math.random() * pl.length)], c); });
+}
+function forjaSobre() {
+  var a = G.album, c = FORJA.sobre; if (a.dust < c) { toast("Te faltan " + (c - a.dust) + " de polvo"); return; }
+  alConfirm("Forjar un sobre", "<p><b>Un sobre</b> de " + PK_N + ' cromos</p><p class="jg-note">' + c + " ✦ · te quedan " + (a.dust - c) + "</p>", "Forjar", function () { var b = G.album; if (b.dust < c) return; b.dust -= c; b.bonus++; b.crafted = (b.crafted || 0) + 1; save(); toast("Sobre forjado"); renderAlbum(); });
+}
+/* temporadas del pase: cada una empieza de cero; sobres cada pocos niveles y cromos a elegir en el 8, 15, 22 y 25 */
+var PASS = (function () { var t = [], S = { 3: 1, 6: 1, 10: 2, 13: 1, 17: 1, 20: 2 }, P = { 8: 2, 15: 2, 22: 3, 25: 3 }; for (var n = 1; n <= PASS_N; n++) t.push(P[n] ? { n: n, k: "pick", r: P[n] } : S[n] ? { n: n, k: "pack", q: S[n] } : { n: n, k: "dust", q: 10 + 5 * Math.floor((n - 1) / 7) }); return t; })();
+function pDate(s, end) { var p = s.split("-").map(Number); return end ? new Date(p[0], p[1] - 1, p[2], 23, 59, 59) : new Date(p[0], p[1] - 1, p[2]); }
+function pFmt(s) { var p = s.split("-").map(Number); return p[2] + " " + MESES[p[1] - 1].slice(0, 3); }
+function passPhase() {
+  var now = Date.now(), i; for (i = 0; i < SEASONS.length; i++) if (now >= pDate(SEASONS[i].ini) && now <= pDate(SEASONS[i].fin, 1)) return { k: "on", S: SEASONS[i] };
+  for (i = 0; i < SEASONS.length; i++) if (now < pDate(SEASONS[i].ini)) return { k: "before", S: SEASONS[i] };
+  return { k: "after", S: SEASONS[SEASONS.length - 1] };
+}
+function passDays(S) { return Math.max(1, Math.ceil((pDate(S.fin, 1) - Date.now()) / 864e5)); }
+function passFrac(S) { return Math.min(1, Math.max(0, (Date.now() - pDate(S.ini)) / (pDate(S.fin, 1) - pDate(S.ini)))); }
+function passLbl(t) { return t.k === "dust" ? t.q + " de polvo" : t.k === "pack" ? t.q + (t.q === 1 ? " sobre" : " sobres") : RARN[t.r].charAt(0).toUpperCase() + RARN[t.r].slice(1) + " a elegir"; }
+/* al cambiar de temporada se entregan solos los premios que quedaron sin reclamar (los cromos a elegir quedan pendientes) */
+function passSync() {
+  try {
+    var ph = passPhase(); if (ph.k !== "on") return null; var S = ph.S, a = G.album, p = a.pass, x = G.xp;
+    if (p.s !== S.id) {
+      if (p.s) {
+        var l = Math.min(PASS_N, Math.max(0, Math.floor(((p.last || p.x0 || 0) - (p.x0 || 0)) / PASS_XP))), d = 0, sb = 0, pk = 0;
+        PASS.forEach(function (t) { if (t.n > l || p.c[t.n]) return; if (t.k === "pick") { p.pend.push(t.r); pk++; } else if (t.k === "dust") d += t.q; else sb += t.q; });
+        a.dust += d; a.bonus += sb;
+        var bits = [d ? d + " de polvo" : "", sb ? sb + (sb === 1 ? " sobre" : " sobres") : "", pk ? pk + (pk === 1 ? " cromo" : " cromos") + " a elegir" : ""].filter(Boolean);
+        p.note = bits.length ? "Los premios que dejaste sin reclamar te los hemos entregado: " + bits.join(", ") + "." : "";
+      }
+      p.s = S.id; p.x0 = x; p.c = {}; p.seen = 0; save();
+    }
+    p.last = x; return S;
+  } catch (e) { return null; }
+}
+function passXP() { return Math.max(0, G.xp - (G.album.pass.x0 || 0)); }
+function passLvl() { return passSync() ? Math.min(PASS_N, Math.floor(passXP() / PASS_XP)) : 0; }
+function passRdy() { try { var l = passLvl(), p = G.album.pass; return PASS.filter(function (t) { return t.n <= l && !p.c[t.n]; }).length + p.pend.length; } catch (e) { return 0; } }
+function passPick(r, done) {
+  if (!alMiss(r).length) { done(false); return; }
+  alPicker({ title: "Cromo " + RARN[r] + " a elegir", sub: "Premio del pase", r: r, ask: "Premio del pase", onPick: function (e) { if (G.album.own[e.id]) return; alGrant(e); done(true); save(); alReveal([e]); } });
+}
+function passClaim(n, src) {
+  var a = G.album, t = PASS[n - 1], p = a.pass; if (!t || passLvl() < n || p.c[n]) return;
+  if (t.k === "pick") {
+    if (!alMiss(t.r).length) { p.c[n] = Date.now(); a.dust += COST[t.r]; save(); toast("Ya los tienes todos: " + COST[t.r] + " de polvo"); renderAlbum(); return; }
+    passPick(t.r, function (ok) { if (ok) p.c[n] = Date.now(); }); return;
+  }
+  var r = src && src.getBoundingClientRect ? src.getBoundingClientRect() : null, pt = r ? { x: r.left + r.width / 2, y: r.top + r.height * 0.35 } : null;
+  p.c[n] = Date.now();
+  if (t.k === "dust") { a.dust += t.q; save(); ALD.v = a.dust - t.q; renderAlbum(); dustFx(pt, t.q); }
+  else { a.bonus += t.q; save(); renderAlbum(); var e = document.querySelector('.pz-t[data-n="' + n + '"] .pz-c'); if (e) { e.classList.add("pop"); setTimeout(function () { e.classList.remove("pop"); }, 800); } toast("+" + t.q + (t.q === 1 ? " sobre" : " sobres")); }
+}
+function passPend(i) { var a = G.album, r = a.pass.pend[i]; if (!r) return; passPick(r, function (ok) { if (ok) a.pass.pend.splice(i, 1); }); }
+function passClaimAll() {
+  var a = G.album, p = a.pass, l = passLvl(), d = 0, sb = 0, picks = 0;
+  PASS.forEach(function (t) { if (t.n > l || p.c[t.n]) return; if (t.k === "pick") { picks++; return; } p.c[t.n] = Date.now(); if (t.k === "dust") d += t.q; else sb += t.q; });
+  a.dust += d; a.bonus += sb; save(); ALD.v = d ? a.dust - d : null; renderAlbum();
+  if (sb) toast("+" + sb + (sb === 1 ? " sobre" : " sobres") + (d ? " y " + d + " de polvo" : ""));
+  if (d) { var g = document.querySelector(".alds"), r = g && g.getBoundingClientRect(); dustFx(r ? { x: innerWidth / 2, y: r.bottom + 160 } : null, d); }
+  else if (picks && !sb) toast("Te queda un cromo por elegir");
+}
+/* aviso de temporada nueva (una vez por temporada) */
+function passIntro() {
+  try {
+    var ph = passPhase(); if (ph.k !== "on") return; var S = passSync(), p = G.album.pass; if (!S || p.seen === S.id) return;
+    if (document.querySelector("dialog[open]") || document.body.classList.contains("nav-open")) { setTimeout(passIntro, 5000); return; }
+    var dl = $("pzi"); if (!dl) { dl = document.createElement("dialog"); dl.id = "pzi"; dl.className = "pzi"; dl.setAttribute("aria-label", "Pase de batalla"); document.body.appendChild(dl); }
+    var d = passDays(S);
+    dl.innerHTML = '<form method="dialog"><span class="pz-tag">Temporada ' + S.id + "</span><h2>" + (S.id === 1 ? "Empieza el pase de batalla" : "Nuevo pase de batalla") + '</h2><p class="pzi-d">' + pFmt(S.ini) + " – " + pFmt(S.fin) + '</p><p class="pzi-c"><b>' + d + "</b> " + (d === 1 ? "día" : "días") + ' restantes</p><p class="pzi-r">' + PASS_N + " niveles · uno cada " + PASS_XP + " XP</p>" + (p.note ? '<p class="pzi-x">' + esc(p.note) + "</p>" : "") +
+      '<div class="row"><button class="btn" value="go">Ver el pase</button><button class="btn ghost" value="no">Luego</button></div></form>';
+    dl.onclose = function () { p.seen = S.id; p.note = ""; save(); if (dl.returnValue === "go") { ALT = "pass"; if (A.route.last === "album") renderAlbum(); else location.hash = "#album"; } };
+    dl.returnValue = ""; dl.showModal(); fxConfetti(dl);
+  } catch (e) {}
+}
+function passStrip() {
+  try {
+    var ph = passPhase(); if (ph.k !== "on") return ""; var S = ph.S, l = passLvl(), rd = passRdy(), d = passDays(S);
+    return '<button type="button" class="pzs" data-go-pass="1"><span class="pzs-n" aria-hidden="true">' + l + '</span><span class="pzs-t"><b>Pase de batalla</b><small>Temporada ' + S.id + " · " + d + (d === 1 ? " día" : " días") + '</small></span><span class="' + (rd ? "pzs-b" : "pzs-g") + '">' + (rd ? rd + " por reclamar" : "Ver") + "</span></button>";
+  } catch (e) { return ""; }
+}
+function bindPzs(root) { [].slice.call((root || document).querySelectorAll("[data-go-pass]")).forEach(function (b) { b.onclick = function () { ALT = "pass"; if (A.route.last === "album") renderAlbum(); else location.hash = "#album"; }; }); }
+
+/* ---------- la página del álbum ---------- */
+var ALT = "col", ALF = { e: "", r: "" };
+function stars(r) { return "★".repeat(r); }
+function passArt(t) { return t.k === "dust" ? '<span class="pz-a dust"><i>✦</i></span>' : t.k === "pack" ? '<span class="pz-a pack"><i class="pz-sb"></i>' + (t.q > 1 ? "<em>×" + t.q + "</em>" : "") + "</span>" : '<span class="pz-a pick"><i class="pz-cb">?</i></span>'; }
+function passOff(ph) { var S = ph.S, b = ph.k === "before"; return '<section class="pz-hero"><div class="pz-top"><div class="pz-id"><span class="pz-tag">Temporada ' + S.id + '</span><h2>Pase de batalla</h2><p class="pz-dt">' + (b ? "Empieza el " + pFmt(S.ini) : "Temporada terminada") + "</p></div></div></section>"; }
+function passHTML() {
+  var ph = passPhase(); if (ph.k !== "on") return passOff(ph);
+  var S = ph.S, a = G.album, p = a.pass, c = p.c, l = passLvl(), x = passXP(), into = x - l * PASS_XP, full = l >= PASS_N, rd = passRdy(), d = passDays(S), nx = PASS.filter(function (t) { return t.n > l; })[0];
+  function tile(t) {
+    var st = c[t.n] ? "done" : t.n <= l ? "rdy" : t.n === l + 1 ? "nxt" : "lock", lb = passLbl(t), sm = st === "done" ? "Reclamado" : st === "rdy" ? "Reclamar" : (t.n * PASS_XP - x) + " XP";
+    return '<div class="pz-t ' + st + '" data-n="' + t.n + '"><span class="pz-nd">' + (st === "done" ? "✓" : t.n) + '</span><button type="button" class="pz-c" data-pn="' + t.n + '"' + (st === "rdy" ? "" : " disabled") + ' aria-label="Nivel ' + t.n + ": " + lb + ". " + sm + '">' + passArt(t) + "<b>" + lb + "</b><small>" + sm + "</small>" + (t.k === "pick" ? '<span class="pz-st">' + stars(t.r) + "</span>" : "") + "</button></div>";
+  }
+  return '<section class="pz-hero"><div class="pz-top"><div class="pz-id"><span class="pz-tag">Temporada ' + S.id + '</span><h2>Pase de batalla</h2><p class="pz-dt">' + pFmt(S.ini) + " – " + pFmt(S.fin) + '</p></div><div class="pz-cd"><b>' + d + "</b><span>" + (d === 1 ? "día" : "días") + "<br>restantes</span></div></div>" +
+    '<div class="pz-tb" role="img" aria-label="Tiempo de la temporada"><i style="width:' + (passFrac(S) * 100).toFixed(1) + '%"></i></div>' +
+    '<div class="pz-lv"><div class="pz-n"><small>Nivel</small><b>' + l + "</b><em>/ " + PASS_N + '</em></div><div class="pz-xp"><div class="pz-xb"><i style="width:' + (full ? 100 : into / PASS_XP * 100).toFixed(1) + '%"></i></div><p>' + (full ? "Completado" : "<b>" + into + "</b> / " + PASS_XP + " XP") + (nx ? " · Nivel " + nx.n + ": " + passLbl(nx) : "") + "</p></div>" +
+    (rd ? '<button class="btn pz-claim" id="passall" type="button">Reclamar ' + rd + "</button>" : "") + "</div></section>" +
+    (p.pend.length ? '<div class="pz-pend"><span class="pz-tag y">Por elegir</span>' + p.pend.map(function (r, i) { return '<button type="button" class="btn jg-sm" data-pp="' + i + '">' + stars(r) + " " + RARN[r] + "</button>"; }).join("") + "</div>" : "") +
+    '<div class="pz-railw"><button class="pz-arr" type="button" data-ra="-1" aria-label="Niveles anteriores">‹</button><div class="pz-rail" id="pzrail">' + PASS.map(tile).join("") + '</div><button class="pz-arr" type="button" data-ra="1" aria-label="Niveles siguientes">›</button></div>';
+}
+var SVGI = {
+  ok: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="m9 12 2 2 4-4"/></svg>',
+  dice: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3.5"/><circle cx="9" cy="9" r=".9" fill="currentColor"/><circle cx="15" cy="15" r=".9" fill="currentColor"/><circle cx="12" cy="12" r=".9" fill="currentColor"/><circle cx="15" cy="9" r=".9" fill="currentColor"/><circle cx="9" cy="15" r=".9" fill="currentColor"/></svg>',
+  pk: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2.5" width="14" height="19" rx="1.8"/><path d="M5 6.5h14M9 12h6"/></svg>',
+  pass: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V4M5 5h12l-2.5 3.5L17 12H5"/></svg>',
+  forja: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h11a4 4 0 0 0 4-4H8M6 9v3a3 3 0 0 0 3 3h2v3H8v3h8v-3h-3v-3"/></svg>',
+  col: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="11" height="15" rx="1.8"/><path d="M17 8.5 19.5 9l-2 11"/></svg>'
+};
+function forjaHTML() {
+  var a = G.album, d = a.dust, m = [0, alMiss(1).length, alMiss(2).length, alMiss(3).length];
+  function gem(at, r, cost) { var no = !m[r], low = d < cost; return '<button type="button" class="fj-b" ' + at + '="' + r + '"' + (no || low ? " disabled" : "") + '><span class="fj-s">' + stars(r) + '</span><span class="fj-rn">' + RARN[r].charAt(0).toUpperCase() + RARN[r].slice(1) + '</span><span class="fj-c"><b>' + cost + "</b> ✦</span>" + (no ? "<small>Completa</small>" : low ? "<small>Faltan " + (cost - d) + "</small>" : "") + "</button>"; }
+  var sb = d < FORJA.sobre;
+  return '<section class="pz-hero fj-hero"><div class="pz-top"><div class="pz-id"><span class="pz-tag">Forja</span><div class="fj-pile"><b data-dust>' + (ALD.v != null ? ALD.v : d) + '</b><span>de polvo</span></div></div><div class="fj-rate"><small>Cada repetido da</small><p><span><b>' + DUST[1] + "</b>" + stars(1) + "</span><span><b>" + DUST[2] + "</b>" + stars(2) + "</span><span><b>" + DUST[3] + "</b>" + stars(3) + "</span></p></div></div></section>" +
+    '<div class="fj-g"><section class="fj"><span class="fj-ic">' + SVGI.ok + "</span><h3>Elegir</h3><div class=\"fj-r\">" + [1, 2, 3].map(function (r) { return gem("data-fe", r, FORJA.elegir[r]); }).join("") + "</div></section>" +
+    '<section class="fj"><span class="fj-ic">' + SVGI.dice + "</span><h3>Al azar</h3><div class=\"fj-r\">" + [1, 2, 3].map(function (r) { return gem("data-fa", r, FORJA.azar[r]); }).join("") + "</div></section>" +
+    '<section class="fj"><span class="fj-ic">' + SVGI.pk + '</span><h3>Sobre</h3><div class="fj-r one"><button type="button" class="fj-b sb1" id="fjs"' + (sb ? " disabled" : "") + '><span class="fj-s"><i class="pz-sb"></i></span><span class="fj-rn">' + PK_N + ' cromos</span><span class="fj-c"><b>' + FORJA.sobre + "</b> ✦</span>" + (sb ? "<small>Faltan " + (FORJA.sobre - d) + "</small>" : "") + "</button></div></section></div>";
+}
 function renderAlbum() {
   var V = $("v-album"); if (!V) return;
-  var a = G.album, own = a.own, tot = CARDS.length, k = alCount(), n = alPacks(), t = todayKey(), canDaily = a.day !== t;
+  var a = G.album, own = a.own, tot = CARDS.length, k = alCount(), n = alPacks(), t = todayKey(), canDaily = a.day !== t, pr = passRdy();
   var by = function (r) { var all = CARDS.filter(function (e) { return rar(e) === r; }); return [all.filter(function (e) { return own[e.id]; }).length, all.length]; };
-  var c1 = by(1), c2 = by(2), c3 = by(3);
+  var c1 = by(1), c2 = by(2), c3 = by(3), dv = ALD.v != null ? ALD.v : a.dust;
   var L = CARDS.filter(function (e) { return (!ALF.e || (ALF.e === "si" ? own[e.id] : !own[e.id])) && (!ALF.r || String(rar(e)) === ALF.r); });
   var temas = {}; L.forEach(function (e) { (temas[e.tema] = temas[e.tema] || []).push(e); });
   var groups = Object.keys(temas).map(Number).sort(function (x, y) { return x - y; }).map(function (tn) {
     var all = CARDS.filter(function (e) { return e.tema === tn; }), got = all.filter(function (e) { return own[e.id]; }).length;
     return '<div class="al-t' + (got === all.length ? " done" : "") + '"><h3>' + esc(A.temaLabel(tn)) + '</h3><span class="k' + (got === all.length ? " full" : "") + '">' + (got === all.length ? "✓ Completo · " + all.length : got + " / " + all.length) + '</span></div><div class="al-grid">' + temas[tn].sort(function (x, y) { return ALN[x.id] - ALN[y.id]; }).map(function (e) { return cromo(e, { owned: !!own[e.id] }); }).join("") + "</div>";
   }).join("");
+  var body = ALT === "pass" ? passHTML() : ALT === "forja" ? forjaHTML() :
+    '<div class="al-f"><label>Mostrar<select id="ale"><option value="">Todos</option><option value="si">Conseguidos</option><option value="no">Por descubrir</option></select></label><label>Rareza<select id="alr"><option value="">Todas</option><option value="1">★ Común</option><option value="2">★★ Rara</option><option value="3">★★★ Legendaria</option></select></label><span class="jg-note">' + L.length + " cromos a la vista</span></div>" +
+    (groups || '<p class="lead">Ningún cromo con esos filtros.</p>') +
+    '<p class="jg-note al-leg"><b>Sobres.</b> Cada sobre trae ' + PK_N + " cromos. Con " + PK_LOTE + " sobres o más puedes abrirlos de golpe: se gastan los " + PK_LOTE + " y salen también " + PK_N + " cromos, pero con muchas más probabilidades de raras y legendarias (al menos 1 legendaria y " + PK_MIN + " raras o mejores). Un cromo repetido se convierte en polvo, que gastas en la Forja. También puedes forjar un cromo pulsando su casilla gris.</p>" +
+    '<p class="jg-note al-leg"><b>Cómo se reparten las rarezas.</b> ★★★ legendaria: los grandes maestros del temario. ★★ rara: figuras decisivas de cada época. ★ común: el resto del dossier. Los cromos siguen el orden cronológico.</p><p class="jg-note al-leg"><b>Qué dice cada carta.</b> Los seis datos salen del dossier: OBR (obras citadas), TEM (tema), SIG (siglo), VID (años de vida), DIS (disciplinas) y CIU (ciudades donde trabajó). La nota grande es solo de juego: depende de la rareza, de las obras citadas y de lo extensa que es la semblanza. Toca un cromo volteado para verlo en grande.</p>';
   V.innerHTML = '<h2 id="h-al">Álbum de artistas</h2><p class="lead">Los ' + tot + ' artistas del dossier, en cromos.</p>' +
     '<div class="jg-card al-sum"><div class="al1"><div class="big">' + k + "<small>/ " + tot + ' cromos</small></div><div class="jg-bar" role="progressbar" aria-valuemin="0" aria-valuemax="' + tot + '" aria-valuenow="' + k + '"><i style="width:' + (k / tot * 100).toFixed(1) + '%"></i></div>' +
     '<div class="rars"><span><b>' + c1[0] + "/" + c1[1] + '</b> ★ comunes</span><span><b>' + c2[0] + "/" + c2[1] + '</b> ★★ raras</span><span><b>' + c3[0] + "/" + c3[1] + "</b> ★★★ legendarias</span></div></div>" +
     '<div class="al2"><h4>' + n + (n === 1 ? " sobre" : " sobres") + ' por abrir</h4><p>Uno cada ' + AL_XP + ' XP, más uno de regalo cada día.</p><div class="row"><button class="btn" id="alopen" type="button"' + (n ? "" : " disabled") + '>Abrir un sobre</button>' + (n >= PK_LOTE ? '<button class="btn ghost" id="alopen5" type="button">Abrir ' + PK_LOTE + " de golpe</button>" : "") + (canDaily ? '<button class="btn ghost" id="aldaily" type="button">Sobre del día</button>' : '<span class="jg-note">Hoy ya has cogido el de regalo.</span>') + "</div></div></div>" +
-    '<div class="al-f"><label>Mostrar<select id="ale"><option value="">Todos</option><option value="si">Conseguidos</option><option value="no">Por descubrir</option></select></label><label>Rareza<select id="alr"><option value="">Todas</option><option value="1">★ Común</option><option value="2">★★ Rara</option><option value="3">★★★ Legendaria</option></select></label><span class="jg-note">' + L.length + " cromos a la vista</span></div>" +
-    (groups || '<p class="lead">Ningún cromo con esos filtros.</p>') +
-    '<p class="jg-note al-leg"><b>Cómo se reparten las rarezas.</b> ★★★ legendaria: los grandes maestros del temario. ★★ rara: figuras decisivas de cada época. ★ común: el resto del dossier. Los cromos siguen el orden cronológico.</p><p class="jg-note al-leg"><b>Qué dice cada carta.</b> Los seis datos salen del dossier: OBR (obras citadas), TEM (tema), SIG (siglo), VID (años de vida), DIS (disciplinas) y CIU (ciudades donde trabajó). La nota grande es solo de juego: depende de la rareza, de las obras citadas y de lo extensa que es la semblanza. Toca un cromo volteado para verlo en grande.</p>';
-  $("ale").value = ALF.e; $("alr").value = ALF.r;
-  ["ale", "alr"].forEach(function (i) { $(i).onchange = function () { ALF.e = $("ale").value; ALF.r = $("alr").value; renderAlbum(); }; });
+    '<div class="alseg" role="tablist" aria-label="Secciones del álbum"><span class="tabs"><button type="button" role="tab" data-at="col" aria-selected="' + (ALT === "col") + '">' + SVGI.col + 'Colección</button><button type="button" role="tab" data-at="pass" aria-selected="' + (ALT === "pass") + '">' + SVGI.pass + "Pase de batalla" + (pr ? '<i class="dot" aria-label="' + pr + ' por reclamar"></i>' : "") + '</button><button type="button" role="tab" data-at="forja" aria-selected="' + (ALT === "forja") + '">' + SVGI.forja + 'Forja</button></span><span class="alds"><b data-dust>' + dv + "</b> polvo</span></div>" + body;
+  [].slice.call(V.querySelectorAll("[data-at]")).forEach(function (b) { b.onclick = function () { ALT = b.dataset.at; renderAlbum(); var tb = V.querySelector(".alseg"); if (tb && scrollY > tb.offsetTop) scrollTo(0, Math.max(0, tb.offsetTop - 60)); }; });
+  if (ALT === "col") {
+    $("ale").value = ALF.e; $("alr").value = ALF.r;
+    ["ale", "alr"].forEach(function (i) { $(i).onchange = function () { ALF.e = $("ale").value; ALF.r = $("alr").value; renderAlbum(); }; });
+  } else if (ALT === "pass") {
+    [].slice.call(V.querySelectorAll("[data-pn]")).forEach(function (b) { b.onclick = function () { passClaim(+b.dataset.pn, b); }; });
+    [].slice.call(V.querySelectorAll("[data-pp]")).forEach(function (b) { b.onclick = function () { passPend(+b.dataset.pp); }; });
+    var pa = $("passall"); if (pa) pa.onclick = passClaimAll;
+    var rl = $("pzrail"); if (rl) {
+      var cur = rl.querySelector('.pz-t[data-n="' + Math.min(PASS_N, Math.max(1, passLvl())) + '"]'); if (cur) rl.scrollLeft = Math.max(0, cur.offsetLeft - (rl.clientWidth - cur.offsetWidth) / 2);
+      [].slice.call(V.querySelectorAll("[data-ra]")).forEach(function (b) { b.onclick = function () { rl.scrollBy({ left: +b.dataset.ra * rl.clientWidth * 0.8, behavior: "smooth" }); }; });
+    }
+  } else {
+    [].slice.call(V.querySelectorAll("[data-fe]")).forEach(function (b) { b.onclick = function () { forjaElegir(+b.dataset.fe); }; });
+    [].slice.call(V.querySelectorAll("[data-fa]")).forEach(function (b) { b.onclick = function () { forjaAzar(+b.dataset.fa); }; });
+    var fs = $("fjs"); if (fs) fs.onclick = forjaSobre;
+  }
   $("alopen").onclick = function () { pkShow(); }; var o5 = $("alopen5"); if (o5) o5.onclick = function () { pkShow(PK_LOTE); };
   var dd = $("aldaily"); if (dd) dd.onclick = function () { if (G.album.day === t) return; G.album.day = t; G.album.bonus++; save(); toast("Sobre del día añadido"); renderAlbum(); };
-  [].slice.call(V.querySelectorAll(".cro")).forEach(function (b) { b.onclick = function () { var id = b.dataset.id; if (G.album.own[id]) location.hash = "#a-" + id; else toast("Aún no tienes ese cromo. Gana sobres estudiando."); }; });
+  [].slice.call(V.querySelectorAll(".al-grid .cro")).forEach(function (b) {
+    b.onclick = function () { var e = A.sById[b.dataset.id]; if (!e) return; if (G.album.own[e.id]) location.hash = "#a-" + e.id; else alCraftAsk(e); };
+  });
 }
 
 /* ---------- compartir mi perfil como imagen (rango, racha, álbum y legendarias) ---------- */
@@ -595,5 +828,5 @@ function toast(m) {
   t.textContent = m; t.classList.add("on"); clearTimeout(t._h); t._h = setTimeout(function () { t.classList.remove("on"); }, 2800);
 }
 A.jg = { G: G, toast: toast, renderHoy: renderHoy, hoyState: hoyState, rankInfo: rankInfo, streak: streak };
-A.inits.push(function () { save(); });
+A.inits.push(function () { save(); setTimeout(passIntro, 1800); });
 })();
