@@ -70,7 +70,7 @@ function simulacro() {
   if (!ST.sim) ST.sim = { opts: twoOptions(), pick: null, t0: 0 };
   var s = ST.sim;
   if (!s.pick) {
-    $("t2Box").innerHTML = '<div class="jg-card"><p class="k">Pregunta 2 · 2 puntos · elige una</p><h3>Elige un tema</h3><p class="lead">En el examen se pide: (1) características generales y (2) artistas y obras.</p><div class="t2-opts">' +
+    $("t2Box").innerHTML = '<div class="jg-card"><p class="k">2 puntos · elige una</p><h3>Elige un tema</h3><p class="lead">En el examen se pide: (1) características generales y (2) artistas y obras.</p><div class="t2-opts">' +
       s.opts.map(function (e, i) { return '<button class="t2-opt" type="button" data-i="' + i + '"><b>' + esc(e.t) + "</b><small>" + esc(e.cr) + '</small></button>'; }).join("") + '</div><p><button class="linkbtn" id="t2Redo" type="button">Otros dos temas ↻</button></p></div>';
     Array.prototype.forEach.call(document.querySelectorAll(".t2-opt"), function (b) { b.onclick = function () { s.pick = s.opts[+b.dataset.i]; s.t0 = Date.now(); simulacro(); }; });
     $("t2Redo").onclick = function () { ST.sim = null; simulacro(); };

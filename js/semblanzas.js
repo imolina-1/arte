@@ -158,7 +158,7 @@ function initSim() {
       if (r.g.words < 70) A.track("respuesta-breve/" + r.e.id, "Respuesta breve: " + r.e.nombre);
     });
     var box = $("stageResult");
-    var h = '<div class="total"><div><div class="stats">Estimación de la pregunta 3</div><b>' + num(tot) + ' / 3</b></div><div class="stats">Tiempo empleado: ' + fmt(used) + ' de 27:00</div><button class="btn" type="button" id="again">Otro simulacro</button></div>';
+    var h = '<div class="total"><div><div class="stats">Estimación de la nota</div><b>' + num(tot) + ' / 3</b></div><div class="stats">Tiempo empleado: ' + fmt(used) + ' de 27:00</div><button class="btn" type="button" id="again">Otro simulacro</button></div>';
     res.forEach(function (r) { h += resultCard(r); });
     h += '<p class="disclaimer">La nota es orientativa: el simulador comprueba si aparecen la época (siglo o fecha y estilo), los rasgos característicos del modelo y las obras del currículo, y penaliza las respuestas muy breves. No valora la redacción, la precisión de las ideas ni los errores, que debe revisar el profesor.</p>';
     box.innerHTML = h; box.classList.remove("hidden");

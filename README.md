@@ -6,26 +6,42 @@ Práctica interactiva para la PAU de Historia del Arte (Comunidad de Madrid, mod
 
 ## Qué incluye
 
-| Sección | Pregunta de la PAU | Qué hace |
-|---|---|---|
-| Temas | 2 (estudio y práctica) | 75 fichas de estilo y disciplina (arquitectura, escultura, pintura y estilos generales) con características, artistas, obras y términos. Tres modos: estudio, tarjetas con repetición espaciada y simulacro (eliges un tema de dos y escribes características y artistas/obras, con corrección orientativa por palabras clave) |
-| Glosario | 1 (estudio) | 740 términos de T1-T18, con buscador, índice alfabético, imágenes y semblanzas relacionadas |
-| Simulacro de términos | 1 (2 puntos) | Cuatro imágenes, un término y su definición por imagen, con cronómetro de 18 minutos |
-| Test con imágenes | 1 (práctica) | Imagen → término, término → imagen y definición → término |
-| Simulacro | 3 (3 puntos) | Cinco artistas al azar, eliges tres y escribes con cronómetro de 27 minutos; corrección orientativa con la semblanza modelo |
-| Fichas de obras | 3 (práctica) | Identificar al autor desde la imagen, con repaso espaciado |
-| Semblanzas | 3 (estudio) | Las 139 semblanzas (T1-T17), con buscador, enlaces directos y términos del glosario relacionados |
-| Línea del tiempo | 3 (estudio) | Vidas de los artistas sobre un eje cronológico, filtrable por tema; cada barra abre la ficha |
-| Repaso | 3 (estudio) | Tarjetas retrato → nombre y época (o nombre → época y obras) con repetición espaciada; progreso solo en tu navegador |
-| Mapa | 3 (estudio) | Lugares de trabajo de los artistas (Europa y mundo), filtrables por tema; cada círculo lista sus artistas |
-| Comparador | 3 (estudio) | Dos artistas frente a frente, con comparaciones clásicas predefinidas |
-| Esquemas | todo el temario | Chuleta imprimible por tema: artistas, características, obras y términos |
-| Mi progreso | todo el temario | Resumen por tema de tests, fichas, simulacros y tarjetas, con acceso directo al repaso |
-| Ficha de artista (`#a-<id>`) | 3 (estudio) | Retrato, fechas, posición en la línea del tiempo, semblanza, obras, términos, contemporáneos y anterior/siguiente del tema |
-| Una semblanza, una nota | 3 (1 punto) | Escribes la semblanza de un artista y obtienes la nota sobre 1 punto con el reparto época 0,30 · características 0,35 · obras 0,35 |
-| Para hoy (portada) | todo el temario | Sesión diaria adaptativa de unos 10 minutos: artista del día, cinco fichas, ocho tarjetas y refuerzo del tema más débil; al completarla, +25 XP y un sobre |
-| Álbum de artistas (`#album`) | motivación | 138 cromos coleccionables; un sobre de tres cada 30 XP y uno de regalo al día; rarezas ★ ★★ ★★★. Con 5 sobres o más se pueden abrir de golpe: salen también tres cromos, pero con muchas más probabilidades de raras y legendarias. Las épocas completas se marcan |
-| Clasificación (`#clasif`) | motivación | Ranking anónimo (total, semana, racha, cromos) con podio; solo se publican cifras. Al subir de rango aparece un aviso y se puede compartir el perfil como imagen |
+El menú tiene cinco entradas: **Inicio · Estudiar · Practicar · Juegos · Mi progreso**.
+
+**Estudiar**
+
+| Sección | Qué hace |
+|---|---|
+| Glosario | 740 términos de T1-T18, con buscador, índice alfabético, imágenes y semblanzas relacionadas |
+| Temas (`#temas`) | 75 fichas de estilo y disciplina (arquitectura, escultura, pintura y estilos generales) con características, artistas, obras y términos. Tres modos: estudio, tarjetas con repetición espaciada y simulacro |
+| Semblanzas | Las 139 semblanzas (T1-T17), con buscador, enlaces directos y términos del glosario relacionados |
+| Hojas de repaso (`#esquema`) | Hoja imprimible por tema: artistas, características, obras y términos |
+| Cronología | Vidas de los artistas sobre un eje cronológico, filtrable por tema; cada barra abre la ficha |
+| Mapa | Lugares de trabajo de los artistas (Europa y mundo), filtrables por tema |
+| Comparador | Dos artistas frente a frente, con comparaciones clásicas predefinidas |
+| Ficha de artista (`#a-<id>`) | Retrato, fechas, posición en la línea del tiempo, semblanza, obras, términos, contemporáneos y anterior/siguiente |
+
+**Practicar**
+
+| Sección | Qué hace |
+|---|---|
+| Simulacro de términos | Cuatro imágenes, un término y su definición por imagen, con cronómetro de 18 minutos |
+| Simulacro de temas | Eliges un tema de dos y escribes características, artistas y obras; corrección orientativa por palabras clave |
+| Simulacro de semblanzas | Cinco artistas al azar, eliges tres y escribes con cronómetro de 27 minutos; corrección orientativa con la semblanza modelo |
+| Test con imágenes | Imagen → término, término → imagen y definición → término |
+| Fichas de obras | Identificar al autor desde la imagen, con repaso espaciado |
+| Una semblanza, una nota | Escribes la semblanza de un artista y obtienes la nota sobre 1 punto con el desglose |
+| Tarjetas de repaso | Retrato → nombre y época (o nombre → época y obras) con repetición espaciada |
+
+**Juegos**
+
+| Sección | Qué hace |
+|---|---|
+| Juegos (`#juegos`) | Cuatro partidas rápidas: detalle de obra, ¿Quién soy?, ordena la cronología y ¿de qué estilo es? Suman XP |
+| Álbum (`#album`) | 138 cromos coleccionables; un sobre de tres cada 30 XP y uno de regalo al día; rarezas ★ ★★ ★★★. Con 5 sobres o más se pueden abrir de golpe y mejoran las probabilidades |
+| Clasificación (`#clasif`) | Ranking anónimo (total, semana, racha, cromos) con podio; solo se publican cifras. Al subir de rango aparece un aviso y se puede compartir el perfil como imagen |
+
+**Otros:** Mi progreso (resumen por tema y copia de seguridad: exportar e importar el progreso), Para hoy (sesión diaria de unos 10 minutos en la portada) y búsqueda (Ctrl+K).
 
 Incluye una página de créditos, autoría y derechos (`#acerca`), enlazada desde el pie.
 
@@ -36,14 +52,14 @@ Funciona sin conexión y se puede instalar en el móvil (aplicación web progres
 | Archivo | Para qué sirve |
 |---|---|
 | `index.html` | La página |
-| `css/style.css`, `js/*.js` | Diseño y programación (`core.js`: utilidades y rutas; `semblanzas.js`: pregunta 3; `temas.js`: pregunta 2; `glosario.js`: pregunta 1; `extra.js`: línea del tiempo, repaso y ficha de artista; `mas.js`: progreso, comparador, esquemas, mapa y portada) |
+| `css/style.css`, `js/*.js` | Diseño y programación (`core.js`: utilidades y rutas; `semblanzas.js`: semblanzas y simulacro; `temas.js`: fichas de temas y su simulacro; `juegos.js`: juegos rápidos; `glosario.js`: glosario, simulacro de términos y tests; `extra.js`: línea del tiempo, repaso y ficha de artista; `mas.js`: progreso, comparador, esquemas, mapa y portada) |
 | `data/semblanzas.js` | Las semblanzas, con los términos del glosario enlazados a cada una |
 | `data/mapa.js` | Fondo cartográfico (Natural Earth, dominio público) y coordenadas de los lugares; se regenera con `geo/run.sh` |
-| `data/temas.js` | Las 75 fichas de la pregunta 2: puntos de características con palabras clave para la corrección, obras, artistas y términos del glosario |
+| `data/temas.js` | Las 75 fichas de «Temas»: puntos de características con palabras clave para la corrección, obras, artistas y términos del glosario |
 | `data/glosario.js` | Los términos, con sus obras, semblanzas e imágenes enlazadas |
 | `img/ret/` | Retratos de 122 artistas, tomados de tus presentaciones (se ven en «Semblanzas» y en la corrección del simulacro; los tests siguen usando la obra) |
 | `data/obras.js` | 439 obras (T1-T16 de tus presentaciones; T17 con cuatro de ellas y ocho fotografías de Wikimedia Commons), con los términos que ilustra cada una |
-| `img/` | Imagen completa (hasta 1600 px) de cada artista; `img/t/` guarda las miniaturas. `img/obras/` y `img/obras/t/` hacen lo mismo con las obras de las presentaciones |
+| `img/` | Imagen completa (hasta 1440 px, WebP) de cada artista; `img/t/` guarda las miniaturas. `img/obras/` y `img/obras/t/` hacen lo mismo con las obras de las presentaciones |
 | `js/juego.js`, `css/juego.css` | Capa de juego: XP y rangos, racha, Para hoy, álbum de cromos, clasificación y estadísticas de «Mi progreso» (se engancha a los módulos existentes sin modificarlos) |
 | `sw.js`, `manifest.webmanifest`, `icon-*.png` | Uso sin conexión e instalación en el móvil |
 

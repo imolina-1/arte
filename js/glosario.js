@@ -160,7 +160,7 @@ function p1result(ev) {
   A.track("p1/nota-total/" + (tot < 0.5 ? "0-0,5" : (tot < 1 ? "0,5-1" : (tot < 1.5 ? "1-1,5" : "1,5-2"))), "Nota del simulacro de términos");
   res.forEach(function (r) { A.track("p1/imagen/" + r.e.id + "/" + (r.g.found ? "termino-ok" : "termino-fallo"), "Imagen " + r.e.pie + ": " + (r.g.found ? "término identificado" : "término no identificado")); });
   var used = 18 * 60000 - (p1.end - Date.now());
-  var h = '<div class="total"><div><div class="stats">Estimación de la pregunta 1</div><b>' + num(tot) + ' / 2</b></div><div class="stats">Tiempo empleado: ' + fmt(used) + " de 18:00</div>" + '<button class="btn" type="button" id="p1Again">Otro simulacro</button></div>';
+  var h = '<div class="total"><div><div class="stats">Estimación de la nota</div><b>' + num(tot) + ' / 2</b></div><div class="stats">Tiempo empleado: ' + fmt(used) + " de 18:00</div>" + '<button class="btn" type="button" id="p1Again">Otro simulacro</button></div>';
   res.forEach(function (r, i) {
     var g = r.g, e = r.e;
     var termMsg = g.found ? '<span class="tag ok">término válido: ' + esc(g.found.t) + "</span>" :

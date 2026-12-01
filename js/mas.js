@@ -1,4 +1,4 @@
-/* Historia del Arte — progreso, comparador, esquemas por tema y mapa */
+/* Historia del Arte — progreso, comparador, hojas de repaso por tema y mapa */
 (function () {
 "use strict";
 var A = window.ARTE, esc = A.esc, norm = A.norm, $ = A.$, store = A.store;
@@ -21,7 +21,7 @@ function progreso() {
   var rows = [["fichas", "Fichas de obras"], ["img2term", "Imagen → término"], ["term2img", "Término → imagen"], ["def2term", "Definición → término"]];
   var tests = rows.map(function (r) { var s = A.getStat(r[0]); return '<li><span>' + r[1] + '</span><b>' + (s.n ? Math.round(100 * s.ok / s.n) + " %" : "—") + '</b><small>' + s.ok + " de " + s.n + "</small></li>"; }).join("");
   function avg(key, max) { var h = store(key) || []; if (!h.length) return null; return { n: h.length, m: h.reduce(function (a, x) { return a + x.s; }, 0) / h.length, last: h[0].s, max: max }; }
-  var sims = [["Simulacro de términos (pregunta 1)", avg("p1hist", 2)], ["Simulacro de temas (pregunta 2)", avg("p2hist", 2)], ["Simulacro de semblanzas (pregunta 3)", avg("pau3hist", 3)], ["Una semblanza, una nota", avg("pau1hist", 1)]].map(function (r) {
+  var sims = [["Simulacro de términos", avg("p1hist", 2)], ["Simulacro de temas", avg("p2hist", 2)], ["Simulacro de semblanzas", avg("pau3hist", 3)], ["Una semblanza, una nota", avg("pau1hist", 1)]].map(function (r) {
     return '<li><span>' + r[0] + "</span><b>" + (r[1] ? A.num(r[1].m) + " / " + r[1].max : "—") + "</b><small>" + (r[1] ? r[1].n + " intentos · último " + A.num(r[1].last) : "sin intentos") + "</small></li>";
   }).join("");
   var any = Object.keys(box).length || rows.some(function (r) { return A.getStat(r[0]).n; });
@@ -73,7 +73,7 @@ function initCmp() {
 }
 A.hooks.comparador = function (p) { if (p.a && A.sById[p.a]) $("cmpA").value = p.a; if (p.b && A.sById[p.b]) $("cmpB").value = p.b; cmpShow(); };
 
-/* ---------- Esquema por tema (chuleta imprimible) ---------- */
+/* ---------- Hoja de repaso por tema (imprimible) ---------- */
 function charLine(e) {
   var seg = (e.texto.split("**Características.**")[1] || "").split("**Obras.**")[0].replace(/\*\*/g, "").replace(/\*/g, "").trim();
   var sents = seg.split(/(?<=[.!?])\s+/); return sents.slice(0, 2).join(" ");
@@ -91,7 +91,7 @@ function esqShow() {
     (rows ? '<h4>Artistas, características y obras</h4><table class="esq-t"><thead><tr><th>Artista</th><th>Características</th><th>Obras clave</th></tr></thead><tbody>' + rows + "</tbody></table>" : "") +
     (obras.length ? "<h4>Obras de las presentaciones</h4><div class=\"esq-gal\">" + obras.map(function (o) { return '<figure><img src="' + esc(o.th) + '" alt="' + esc(o.pie || o.nombre) + '" loading="lazy" decoding="async"><figcaption>' + esc(o.pie || o.nombre) + "</figcaption></figure>"; }).join("") + "</div>" : "") +
     '<h4>Términos del tema (' + terms.length + ')</h4><p class="esq-terms">' + terms.map(function (t) { return '<a class="termchip" href="#glosario?id=' + t.id + '">' + esc(t.t) + "</a>"; }).join("") + "</p></article>";
-  document.title = "Esquema · " + A.temaLabel(n);
+  document.title = "Hoja de repaso · " + A.temaLabel(n);
 }
 function initEsq() {
   var o = ""; for (var n = 1; n <= 18; n++) o += '<option value="' + n + '">' + esc(A.temaLabel(n)) + "</option>";
@@ -206,5 +206,31 @@ function initNav() {
   document.addEventListener("keydown", function (ev) { if (ev.key === "Escape") shut(); });
 }
 
-A.inits.push(initNav, initCmp, initEsq, initMap, homeMosaic);
+/* ---------- Copia de seguridad del progreso ---------- */
+var COPY_KEYS = ["arte_g", "arte_stats", "ficBox", "p1hist", "p2hist", "pau3hist", "pau1hist", "jg_best", "arte_theme"];
+function initCopy() {
+  var out = $("cpOut"), inp = $("cpIn"), msg = $("cpMsg"); if (!out || !inp) return;
+  out.onclick = function () {
+    var d = {}; COPY_KEYS.forEach(function (k) { var v = store(k); if (v != null) d[k] = v; });
+    var blob = new Blob([JSON.stringify({ app: "arte", v: 1, fecha: new Date().toISOString(), datos: d })], { type: "application/json" });
+    var a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "historia-arte-progreso.json";
+    document.body.appendChild(a); a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 500);
+    msg.textContent = "Copia descargada.";
+  };
+  inp.onchange = function () {
+    var f = inp.files && inp.files[0]; if (!f) return;
+    var r = new FileReader();
+    r.onload = function () {
+      try {
+        var j = JSON.parse(r.result); if (!j || j.app !== "arte" || !j.datos) throw 0;
+        if (!window.confirm("Se sustituirá el progreso de este navegador por el de la copia. ¿Seguir?")) { inp.value = ""; return; }
+        COPY_KEYS.forEach(function (k) { if (j.datos[k] != null) store(k, j.datos[k]); });
+        msg.textContent = "Copia importada. Recargando…"; setTimeout(function () { location.reload(); }, 600);
+      } catch (e) { msg.textContent = "Ese archivo no es una copia de esta web."; }
+      inp.value = "";
+    };
+    r.readAsText(f);
+  };
+}
+A.inits.push(initNav, initCmp, initEsq, initMap, homeMosaic, initCopy);
 })();

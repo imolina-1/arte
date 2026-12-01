@@ -101,7 +101,7 @@ function record(kind, key, ok) {
   after();
 }
 /* simulacros: se guardan en localStorage con estas claves; el primer elemento es el último intento */
-var HIST = { p1hist: 2, pau3hist: 3, pau1hist: 1 };
+var HIST = { p1hist: 2, p2hist: 2, pau3hist: 3, pau1hist: 1 };
 (function () {
   var set = Storage.prototype.setItem;
   Storage.prototype.setItem = function (k, v) {
