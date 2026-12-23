@@ -15,7 +15,7 @@ function build() {
     out.push({ g: 1, lab: e.nombre, sub: "Artista · " + (e.yl ? e.yl + " · " : "") + A.temaLabel(e.tema), n: norm(e.nombre), nt: norm((e.cab || "") + " " + (e.obras || "") + " " + (e.pie || "")), go: function () { location.hash = "#a-" + e.id; } });
   });
   A.OBRAS.forEach(function (o) {
-    out.push({ g: 2, lab: o.pie, sub: "Obra · " + (o.nombre ? o.nombre + " · " : "") + ((o.cab || "").split(" · ")[0]), n: norm(o.pie + " " + (o.nombre || "")), nt: norm(o.cab || ""), go: function () { location.hash = "#cronologia?o=" + o.id; } });
+    out.push({ g: 2, lab: o.pie, sub: "Obra · " + (o.nombre ? o.nombre + " · " : "") + ((o.cab || "").split(" · ")[0]), n: norm(o.pie + " " + (o.nombre || "")), nt: norm(o.cab || ""), go: function () { location.hash = (A.comById && A.comById[o.id] ? "#comentario?id=" : "#cronologia?o=") + o.id; } });
   });
   A.GLOS.forEach(function (t, i) {
     out.push({ g: 3, lab: t.t, sub: "Término · " + A.temaLabel(t.tema), n: norm(t.t), nt: norm(t.def || ""), go: function () { location.hash = "#glosario?id=" + i; } });

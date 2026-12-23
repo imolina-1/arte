@@ -106,7 +106,7 @@ function record(kind, key, ok) {
   after();
 }
 /* simulacros: se guardan en localStorage con estas claves; el primer elemento es el último intento */
-var HIST = { p1hist: 2, p2hist: 2, pau3hist: 3, pau1hist: 1 };
+var HIST = { p1hist: 2, p2hist: 2, pau3hist: 3, pau1hist: 1, p4hist: 3, exhist: 10 };
 (function () {
   var set = Storage.prototype.setItem;
   Storage.prototype.setItem = function (k, v) {
@@ -564,7 +564,7 @@ function passClaimAll() {
 function passIntro() {
   try {
     var ph = passPhase(); if (ph.k !== "on") return; var S = passSync(), p = G.album.pass; if (!S || p.seen === S.id) return;
-    if (document.querySelector("dialog[open]") || document.body.classList.contains("nav-open")) { setTimeout(passIntro, 5000); return; }
+    if (document.querySelector("dialog[open]") || document.body.classList.contains("nav-open") || ["juegos", "album", "clasif"].indexOf(A.route.last) < 0) { setTimeout(passIntro, 4000); return; }
     var dl = $("pzi"); if (!dl) { dl = document.createElement("dialog"); dl.id = "pzi"; dl.className = "pzi"; dl.setAttribute("aria-label", "Pase de batalla"); document.body.appendChild(dl); }
     var d = passDays(S);
     dl.innerHTML = '<form method="dialog"><span class="pz-tag">Temporada ' + S.id + "</span><h2>" + (S.id === 1 ? "Empieza el pase de batalla" : "Nuevo pase de batalla") + '</h2><p class="pzi-d">' + pFmt(S.ini) + " – " + pFmt(S.fin) + '</p><p class="pzi-c"><b>' + d + "</b> " + (d === 1 ? "día" : "días") + ' restantes</p><p class="pzi-r">' + PASS_N + " niveles · uno cada " + PASS_XP + " XP</p>" + (p.note ? '<p class="pzi-x">' + esc(p.note) + "</p>" : "") +

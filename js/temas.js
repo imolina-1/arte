@@ -101,21 +101,29 @@ function obraHit(o, txt) {
   if (w.length < 2) return w.length === 1 && txt.indexOf(w[0]) >= 0;
   return w.filter(function (x) { return txt.indexOf(x) >= 0; }).length >= Math.ceil(w.length * 0.6);
 }
-function corregir() {
-  var s = ST.sim, e = s.pick, a = norm($("t2A").value), b = norm($("t2B").value), all = a + " " + b;
-  if (a.length < 40 && b.length < 10) { $("t2Res").innerHTML = '<p class="stats">Escribe algo más antes de corregir.</p>'; return; }
-  clearInterval(ST.timer); s.done = true;
+function t2grade(e, ta, tb) {
+  var a = norm(ta), b = norm(tb);
   var got = e.c.map(function (c) { return c[1].some(function (k) { return a.indexOf(norm(k)) >= 0; }); });
   var nGot = got.filter(Boolean).length, need = Math.ceil(e.c.length * 0.7), n1 = Math.min(1, nGot / need);
   var arts = e.a.map(function (x) { return { x: x, ok: nameHit(artName(x), b + " " + a) }; }), nA = arts.filter(function (r) { return r.ok; }).length;
   var obs = e.o.map(function (o) { return { o: o, ok: obraHit(o, b + " " + a) }; }), nO = obs.filter(function (r) { return r.ok; }).length;
-  var n2 = Math.min(1, Math.min(nA, 2) * 0.3 + Math.min(nO, 2) * 0.2), tot = n1 + n2;
+  var mA = Math.min(2, e.a.length), mO = Math.min(mA ? 2 : 3, e.o.length), wA = mA ? (mO ? 0.6 : 1) : 0;   // hay fichas con un solo artista o sin nombres conocidos
+  var n2 = (mA ? wA * Math.min(nA, mA) / mA : 0) + (mO ? (1 - wA) * Math.min(nO, mO) / mO : 0);
+  var tot = n1 + n2;
+  return { tot: tot, html: '<p class="t2-nota"><b>' + A.num(tot) + " / 2</b> · características " + A.num(n1) + " · artistas y obras " + A.num(n2) + "</p>" +
+    "<h4>Características (" + nGot + " de " + e.c.length + ")</h4><ul class=\"t2-r\">" + e.c.map(function (c, i) { return '<li class="' + (got[i] ? "y" : "n") + '"><span aria-hidden="true">' + (got[i] ? "✓" : "✗") + "</span> " + esc(c[0]) + "</li>"; }).join("") + "</ul>" +
+    (arts.length ? "<h4>Artistas</h4><p>" + arts.map(function (r) { return '<span class="t2-t ' + (r.ok ? "y" : "n") + '">' + (r.ok ? "✓ " : "") + esc(artName(r.x)) + "</span>"; }).join("") + "</p>" : "") +
+    "<h4>Obras</h4><p>" + obs.map(function (r) { return '<span class="t2-t ' + (r.ok ? "y" : "n") + '">' + (r.ok ? "✓ " : "") + esc(r.o) + "</span>"; }).join("") + "</p>" };
+}
+A.t2grade = t2grade;
+function corregir() {
+  var s = ST.sim, e = s.pick, ta = $("t2A").value, tb = $("t2B").value;
+  if (norm(ta).length < 40 && norm(tb).length < 10) { $("t2Res").innerHTML = '<p class="stats">Escribe algo más antes de corregir.</p>'; return; }
+  clearInterval(ST.timer); s.done = true;
+  var g = t2grade(e, ta, tb), tot = g.tot;
   A.stat("t2sim", tot >= 1); A.track("t2/sim", "Simulacro P2");
   var h = store("p2hist") || []; h.unshift({ s: tot, t: e.id, d: Date.now() }); store("p2hist", h.slice(0, 30));
-  $("t2Res").innerHTML = '<div class="answer"><p class="k">Nota orientativa</p><p class="t2-nota"><b>' + A.num(tot) + " / 2</b> · características " + A.num(n1) + " · artistas y obras " + A.num(n2) + "</p>" +
-    "<h4>Características (" + nGot + " de " + e.c.length + ")</h4><ul class=\"t2-r\">" + e.c.map(function (c, i) { return '<li class="' + (got[i] ? "y" : "n") + '"><span aria-hidden="true">' + (got[i] ? "✓" : "✗") + "</span> " + esc(c[0]) + "</li>"; }).join("") + "</ul>" +
-    "<h4>Artistas</h4><p>" + arts.map(function (r) { return '<span class="t2-t ' + (r.ok ? "y" : "n") + '">' + (r.ok ? "✓ " : "") + esc(artName(r.x)) + "</span>"; }).join("") + "</p>" +
-    "<h4>Obras</h4><p>" + obs.map(function (r) { return '<span class="t2-t ' + (r.ok ? "y" : "n") + '">' + (r.ok ? "✓ " : "") + esc(r.o) + "</span>"; }).join("") + "</p>" +
+  $("t2Res").innerHTML = '<div class="answer"><p class="k">Nota orientativa</p>' + g.html +
     '<p class="disclaimer">Corrección por palabras clave: busca ideas y nombres, no valora la redacción. Para tener el máximo basta con cubrir la mayoría de las ideas y dar al menos dos artistas y dos obras.</p>' +
     '<p class="row"><button class="btn" id="t2Again" type="button">Otro tema</button><a class="btn ghost" href="#temas?id=' + e.id + '">Ver la ficha</a></p></div>';
   $("t2Again").onclick = function () { ST.sim = null; simulacro(); window.scrollTo(0, 0); };

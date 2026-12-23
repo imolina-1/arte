@@ -48,8 +48,8 @@ function grade(e,ans){
   var sCar=Math.min(1,tHit.length/4);
   // Obras
   var works=worksOf(e), wHit=works.filter(function(t){return hasWork(aW,aN,t);});
-  var sOb=Math.min(1,wHit.length/2);
-  var pen=words<45?0.6:(words<70?0.85:1);
+  var sOb=works.length?Math.min(1,wHit.length/Math.min(2,works.length)):1;   // con una sola obra en el dossier, basta esa
+  var pen=words<30?0.6:(words<50?0.85:1);
   var total=Math.round(((0.3*sEp+0.35*sCar+0.35*sOb)*pen)*20)/20;
   return {words:words,sEp:sEp,centHit:centHit,styleHit:styleHit,ep:ep,sCar:sCar,tHit:tHit,terms:terms,sOb:sOb,wHit:wHit,works:works,pen:pen,total:total};
 }
@@ -111,6 +111,7 @@ function resultCard(r) {
     '</div><details><summary>Comparar con la semblanza modelo</summary><div class="model"><p class="cab">' + esc(e.cab) + '</p><div class="body">' + A.sections(e.texto) + "</div>" + cartelas(e) + "</div></details>" +
     '<details><summary>Tu respuesta</summary><div class="model"><p>' + (esc(r.ans).replace(/\n/g, "<br>") || "<em>(en blanco)</em>") + "</p></div></details></article>";
 }
+A.p3grade = grade; A.p3card = resultCard;
 function drawHist() {
   var h = store("pau3hist") || [], el = $("hist");
   if (!h.length) { el.innerHTML = ""; return; }

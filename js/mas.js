@@ -21,7 +21,7 @@ function progreso() {
   var rows = [["fichas", "Fichas de obras"], ["img2term", "Imagen → término"], ["term2img", "Término → imagen"], ["def2term", "Definición → término"]];
   var tests = rows.map(function (r) { var s = A.getStat(r[0]); return '<li><span>' + r[1] + '</span><b>' + (s.n ? Math.round(100 * s.ok / s.n) + " %" : "—") + '</b><small>' + s.ok + " de " + s.n + "</small></li>"; }).join("");
   function avg(key, max) { var h = store(key) || []; if (!h.length) return null; return { n: h.length, m: h.reduce(function (a, x) { return a + x.s; }, 0) / h.length, last: h[0].s, max: max }; }
-  var sims = [["Simulacro de términos", avg("p1hist", 2)], ["Simulacro de temas", avg("p2hist", 2)], ["Simulacro de semblanzas", avg("pau3hist", 3)], ["Una semblanza, una nota", avg("pau1hist", 1)]].map(function (r) {
+  var sims = [["Simulacro de términos", avg("p1hist", 2)], ["Simulacro de temas", avg("p2hist", 2)], ["Simulacro de semblanzas", avg("pau3hist", 3)], ["Comentario de obra", avg("p4hist", 3)], ["Una semblanza, una nota", avg("pau1hist", 1)], ["Examen completo", avg("exhist", 10)]].map(function (r) {
     return '<li><span>' + r[0] + "</span><b>" + (r[1] ? A.num(r[1].m) + " / " + r[1].max : "—") + "</b><small>" + (r[1] ? r[1].n + " intentos · último " + A.num(r[1].last) : "sin intentos") + "</small></li>";
   }).join("");
   var any = Object.keys(box).length || rows.some(function (r) { return A.getStat(r[0]).n; });
@@ -159,8 +159,9 @@ function homeExtra() {
   var box = $("homeExtra"); if (!box) return;
   var n = dayCount(), fecha = A.PAU_DATE.d + " de junio de " + A.PAU_DATE.y;
   var cd = n > 0 ? '<div class="hx-card hx-cd"><b>' + n + '</b><span>días para la PAU<small>' + (A.PAU_DATE.estimada ? "Fecha estimada (" + fecha + "); se ajustará cuando se publique el calendario oficial de Madrid." : fecha) + "</small></span></div>" : "";
-  var d = new Date(), seed = d.getFullYear() * 400 + d.getMonth() * 31 + d.getDate(), e = FACES[(seed * 7919) % FACES.length];
-  var ad = e ? '<a class="hx-card hx-ad" href="#a-' + e.id + '"><img src="' + esc(e.rth) + '" alt="" loading="lazy" decoding="async"><span><small>Artista del día</small><b>' + esc(e.nombre) + "</b><em>" + esc(e.yl) + " · " + esc(A.temaLabel(e.tema).split(". ")[0]) + "</em></span></a>" : "";
+  var d = new Date(), seed = d.getFullYear() * 400 + d.getMonth() * 31 + d.getDate();
+  var C = A.COM || [], c = C.length ? C[(seed * 7919) % C.length] : null, o = c && A.sById[c.id];
+  var ad = o ? '<a class="hx-card hx-ad" href="#comentario?id=' + c.id + '&m=esc"><img src="' + esc(o.th || o.img) + '" alt="" loading="lazy" decoding="async"><span><small>Obra del día</small><b>¿Sabrías comentarla?</b><em>Identifícala y analízala en 10 líneas</em></span></a>' : "";
   var bx = A.boxAll(), ks = Object.keys(bx), dom = ks.filter(function (k) { return bx[k] >= 3; }).length;
   var pg = '<a class="hx-card hx-pg" href="#progreso"><span class="hx-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span><span><small>Mi progreso</small><b>' + (ks.length ? dom + " dominadas" : "Empieza a practicar") + "</b><em>" + (ks.length ? ks.length + " elementos practicados" : "Tests, fichas y tarjetas") + "</em></span></a>";
   box.innerHTML = cd + ad + pg;
@@ -207,7 +208,7 @@ function initNav() {
 }
 
 /* ---------- Copia de seguridad del progreso ---------- */
-var COPY_KEYS = ["arte_g", "arte_stats", "ficBox", "p1hist", "p2hist", "pau3hist", "pau1hist", "jg_best", "arte_theme"];
+var COPY_KEYS = ["arte_g", "arte_stats", "ficBox", "p1hist", "p2hist", "pau3hist", "pau1hist", "p4hist", "p4best", "exhist", "jg_best", "arte_theme"];
 function initCopy() {
   var out = $("cpOut"), inp = $("cpIn"), msg = $("cpMsg"); if (!out || !inp) return;
   out.onclick = function () {

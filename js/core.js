@@ -201,7 +201,7 @@ A.stat = function (key, ok) {
 A.getStat = function (key) { var s = A.store("arte_stats") || {}; return s[key] || { ok: 0, n: 0 }; };
 
 /* ---------- Rutas ---------- */
-var VIEWS = ["inicio", "simulacro", "artista", "fichas", "semblanzas", "cronologia", "repaso", "ficha", "progreso", "comparador", "esquema", "mapa", "glosario", "terminos", "test", "acerca", "album", "clasif", "temas", "juegos"];
+var VIEWS = ["inicio", "simulacro", "artista", "fichas", "semblanzas", "cronologia", "repaso", "ficha", "progreso", "comparador", "esquema", "mapa", "glosario", "terminos", "test", "acerca", "album", "clasif", "temas", "juegos", "comentario", "examen"];
 var ALIAS = { consulta: "semblanzas" };
 A.hooks = {};
 A.params = {};
@@ -228,6 +228,8 @@ A.routeNow = function () {
   VIEWS.forEach(function (v) { A.$("v-" + v).classList.toggle("hidden", v !== r.view); });
   document.querySelectorAll("nav a").forEach(function (a) { if (a.dataset.view === r.view) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
   document.querySelectorAll(".dd").forEach(function (d) { d.classList.toggle("has-cur", !!d.querySelector('a[aria-current="page"]')); });
+  var cur = document.querySelectorAll(".dd.has-cur");   // «Temas» y «Obras» están en Estudiar y en Practicar: se marca solo el que toca
+  if (cur.length > 1) cur[/^(sim|esc|azar)$/.test(r.p.m || "") ? 0 : 1].classList.remove("has-cur");
   document.body.classList.toggle("vf", r.view === "ficha"); document.body.classList.toggle("ve", r.view === "esquema");
   if (A.hooks[r.view]) A.hooks[r.view](r.p);
   document.title = (r.view === "inicio" ? "" : (r.view === "acerca" ? "Créditos y derechos" : (function (a) { return a ? (a.querySelector("b") || a).textContent : ""; })(document.querySelector('nav a[data-view="' + r.view + '"]'))) + " · ") + "Historia del Arte · PAU " + A.pauYear();
@@ -305,8 +307,8 @@ A.heroInit = function () {
   if (!A.$("heroImg")) return;
   A.$("heroNext").onclick = show; show();
   A.$("heroFrame").addEventListener("click", function (ev) { if (ev.target.id !== "heroImg") A.zoom(A.$("heroImg").src, A.$("heroImg").dataset.cap, A.$("heroImg").dataset.cr); });
-  document.querySelectorAll(".hcard[data-art]").forEach(function (c) {
-    var e = A.sById[c.dataset.art]; if (e && e.img) c.querySelector(".hc-img").style.backgroundImage = "url(" + (e.th || e.img) + ")";
+  document.querySelectorAll("[data-art]").forEach(function (c) {
+    var e = A.sById[c.dataset.art]; if (e && e.img) c.querySelector(".hc-img,.pt-i").style.backgroundImage = "url(" + (e.th || e.img) + ")";
   });
 };
 A.start = function () {

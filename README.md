@@ -28,6 +28,8 @@ El menú tiene cinco entradas: **Inicio · Estudiar · Practicar · Juegos · Mi
 | Simulacro de términos | Cuatro imágenes, un término y su definición por imagen, con cronómetro de 18 minutos |
 | Simulacro de temas | Eliges un tema de dos y escribes características, artistas y obras; corrección orientativa por palabras clave |
 | Simulacro de semblanzas | Cinco artistas al azar, eliges tres y escribes con cronómetro de 27 minutos; corrección orientativa con la semblanza modelo |
+| Comentario de obra (`#comentario`) | Pregunta 4: 128 obras con identificación y comentario modelo; se estudia, se escribe sin mirar o se hace el simulacro (una de dos). Corrige título, autor, cronología, estilo y vocabulario |
+| Examen completo (`#examen`) | Las cuatro preguntas en 90 minutos, con borrador guardado, nota sobre 10 y corrección por preguntas. Se puede imprimir |
 | Test con imágenes | Imagen → término, término → imagen y definición → término |
 | Fichas de obras | Identificar al autor desde la imagen, con repaso espaciado |
 | Una semblanza, una nota | Escribes la semblanza de un artista y obtienes la nota sobre 1 punto con el desglose |
@@ -56,6 +58,8 @@ Funciona sin conexión y se puede instalar en el móvil (aplicación web progres
 | `data/semblanzas.js` | Las semblanzas, con los términos del glosario enlazados a cada una |
 | `data/mapa.js` | Fondo cartográfico (Natural Earth, dominio público) y coordenadas de los lugares; se regenera con `geo/run.sh` |
 | `data/temas.js` | Las 75 fichas de «Temas»: puntos de características con palabras clave para la corrección, obras, artistas y términos del glosario |
+| `data/comentarios.js` | Las 128 obras comentadas. **No se edita a mano**: se cambian `herramientas/comentarios/1.txt` y `2.txt` y se ejecuta `python3 herramientas/comentarios/construir.py` |
+| `js/obra.js`, `css/obra.css` | Comentario de obra y examen completo |
 | `data/glosario.js` | Los términos, con sus obras, semblanzas e imágenes enlazadas |
 | `img/ret/` | Retratos de 122 artistas, tomados de tus presentaciones (se ven en «Semblanzas» y en la corrección del simulacro; los tests siguen usando la obra) |
 | `data/obras.js` | 439 obras (T1-T16 de tus presentaciones; T17 con cuatro de ellas y ocho fotografías de Wikimedia Commons), con los términos que ilustra cada una |

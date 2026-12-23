@@ -1,0 +1,295 @@
+@o-partenon|Partenón|Ictino y Calícrates; escultura de Fidias|447-432 a. C.|-447 -432|Arte griego, clasicismo|griego;grecia;clasico;clasicismo
+d: Templo dedicado a [Atenea], levantado en la [Acrópolis] de Atenas para guardar la estatua de la diosa. Es un edificio exento sobre una plataforma escalonada.
+f: Planta rectangular [períptera] y [octástila], con pronaos, [naos|cella] y opistodomos. Construido en [mármol] con sistema [adintelado|arquitrabado|dintel]. Columnas de orden [dórico] sobre el estilóbato, entablamento con [triglifos] y [metopas] y dos frontones; un friso [jónico] corrido recorre la naos.
+e: Busca la [proporción] y la armonía a escala humana. Las [correcciones ópticas|éntasis] (curvatura del estilóbato, éntasis, columnas de esquina más gruesas) hacen que el edificio parezca perfecto.
+c: Lo promueve [Pericles] tras las guerras Médicas, como símbolo del poder de Atenas. La escultura, dirigida por Fidias, narra mitos de la diosa y la procesión de las [Panateneas]. Modelo del Neoclasicismo.
+@o-teatro-epidauro|Teatro de Epidauro|Policleto el Joven|siglo IV a. C.|-360 -300|Arte griego, clasicismo tardío|griego;grecia;clasico;clasicismo;postclasic
+d: Edificio al aire libre para [representaciones|tragedia|espectáculos] dramáticas, unido al santuario de [Asclepio], dios de la medicina.
+f: Tres partes: [graderío|cávea|koilon] ultrasemicircular apoyado en la [ladera|colina], dividido por escaleras y un pasillo horizontal; [orquesta|orchestra] circular para el coro; y [escena|skené] para los actores. Construido en piedra caliza.
+e: Es griego por aprovechar la [pendiente natural|ladera|colina|terreno] y por la orquesta circular completa. Destacan su [proporción|simetría] matemática, su [acústica] y la integración en el paisaje.
+c: El teatro nace del culto a [Dioniso] y tiene función religiosa y cívica. El [romano|Roma] lo transformará: orquesta semicircular, escena monumental y graderío sobre [bóvedas].
+@o-kouros-anavyssos|Kouros de Anavyssos|-|c. 530 a. C.|-540 -520|Arte griego, periodo arcaico|arcaic
+d: Figura masculina [desnuda|desnudo], joven y de pie, de tamaño natural. Marcaba la tumba de un guerrero, [Kroisos].
+f: Escultura de [bulto redondo] tallada en [mármol] y en origen [policromada]. Composición [frontal|frontalidad] y [simétrica|simetría], brazos pegados al cuerpo, puños cerrados y una [pierna adelantada|pie izquierdo|pierna izquierda].
+e: Son rasgos arcaicos la rigidez, los ojos almendrados, el pelo geométrico y la [sonrisa arcaica]. Recuerda a la escultura [egipcia|Egipto], pero está desnuda y exenta, y su anatomía ya apunta al [naturalismo].
+c: Los kouroi eran [ofrendas|exvoto|funerari] o monumentos funerarios que representan un ideal de juventud y virtud. Abren el camino que lleva al [contrapposto] clásico.
+@o-discobolo|Discóbolo|Mirón|c. 450 a. C. (copia romana)|-460 -440|Arte griego, clasicismo (transición desde el estilo severo)|griego;grecia;clasico;clasicismo;severo
+d: Un [atleta] desnudo a punto de [lanzar el disco|lanzar|lanzamiento].
+f: [Bulto redondo]. El original era de [bronce]; se conserva en [copias romanas|copia romana] de mármol. El cuerpo se organiza en dos arcos que se cruzan, el de los brazos y el del tronco, con el peso en una sola pierna. Está pensada para un único punto de vista [frontal|lateral].
+e: Mirón estudia el [movimiento] y elige el instante de máxima [tensión]. El rostro, sin embargo, permanece [inexpresivo|sereno|serenidad], y el pelo se trabaja poco: herencia del estilo severo.
+c: Exalta el ideal griego del atleta, unido a los [juegos|Olimpia] y a la unión de belleza y virtud. Rompe con la rigidez [arcaica|arcaico].
+@o-doriforo|Doríforo|Policleto|c. 440 a. C. (copia romana)|-450 -430|Arte griego, clasicismo pleno|griego;grecia;clasico;clasicismo
+d: Joven [atleta|guerrero] desnudo que avanza con una [lanza] al hombro.
+f: [Bulto redondo]; original en [bronce], conocido por [copias romanas|copia romana] de mármol. El peso cae en una pierna y la otra queda libre: es el [contrapposto], que inclina en sentido contrario caderas y hombros. Músculos muy marcados, con la [diartrosis] del torso.
+e: Aplica el [canon] de [siete cabezas|siete]: la belleza nace de la [proporción] entre las partes. Rostro [idealizado|idealización|sereno], sin emoción.
+c: Policleto expuso estas reglas en un tratado, el Canon. Resume el ideal del siglo de [Pericles] y sirvió de modelo a Roma ([Augusto] de Prima Porta) y al Renacimiento.
+@o-hermes-dioniso|Hermes con el niño Dioniso|Praxíteles|c. 350 a. C.|-360 -330|Arte griego, clasicismo tardío (siglo IV)|griego;grecia;clasico;clasicismo;postclasic
+d: El dios [Hermes] descansa mientras lleva en brazos a [Dioniso] niño, al que quizá ofrecía un racimo de uvas.
+f: [Bulto redondo] en [mármol] muy pulido, con contraste entre la piel lisa, el pelo abocetado y el [paño|manto]. El cuerpo dibuja una suave S, la [curva praxiteliana], y necesita el apoyo del tronco.
+e: Frente a la grandeza del siglo V, el dios se [humaniza|humanización|humano]: actitud relajada, gesto tierno, [modelado blando|sfumato|suavidad|blandura] y canon más esbelto.
+c: Procede del santuario de [Olimpia]. Refleja la crisis de la polis y el gusto por lo [íntimo|intimidad|cotidiano]. Se discute si es original o copia.
+@o-laocoonte|Laocoonte y sus hijos|Agesandro, Polidoro y Atenodoro de Rodas|siglos II-I a. C.|-200 -20|Arte griego, helenismo (escuela de Rodas)|helenis;rodas
+d: El sacerdote [troyano|Troya] Laocoonte y sus dos hijos mueren atacados por [serpientes|serpiente] marinas, castigo por advertir contra el caballo de madera.
+f: [Grupo escultórico|grupo] en [mármol]. Composición [piramidal|diagonal] con fuertes diagonales, unida por los anillos de las serpientes. Anatomía en máxima [tensión], talla profunda y claroscuro.
+e: Es helenístico por el [movimiento], el [dramatismo|patetismo|pathos] y la expresión del [dolor], lejos de la serenidad clásica.
+c: Hallado en Roma en [1506], impresionó a [Miguel Ángel] y al Barroco. Se conserva en los Museos Vaticanos.
+@o-victoria-samotracia|Victoria de Samotracia|-|c. 190 a. C.|-200 -180|Arte griego, helenismo|helenis
+d: [Niké], la Victoria [alada|alas], se posa sobre la [proa|nave|barco] de un barco. Ha perdido cabeza y brazos.
+f: [Bulto redondo] en [mármol]. El cuerpo avanza contra el viento en [diagonal]; las alas se abren hacia atrás. La túnica se pega al cuerpo con la técnica de [paños mojados] y forma pliegues profundos con [claroscuro].
+e: Rasgos helenísticos: [movimiento] desplegado en el espacio, teatralidad y [virtuosismo] técnico, con herencia de Fidias en los paños.
+c: Es un [exvoto|ofrenda|conmemora] por una victoria [naval], instalado en el santuario de Samotracia. Hoy está en el [Louvre].
+@o-altar-pergamo|Altar de Zeus en Pérgamo|-|c. 180 a. C.|-190 -150|Arte griego, helenismo (escuela de Pérgamo)|helenis;pergamo
+d: Altar monumental al aire libre dedicado a [Zeus] y Atenea. El friso del basamento narra la [gigantomaquia], la lucha de dioses y gigantes.
+f: Planta en forma de [U|herradura], con gran [escalinata|escalera] entre dos alas y [columnata|pórtico] de orden [jónico]. El friso es un [altorrelieve] de mármol cuyas figuras llegan a apoyarse en los peldaños.
+e: Es helenístico por la escala [monumental|colosal], el [movimiento] de los cuerpos y el [dramatismo|patetismo|pathos] de los rostros.
+c: Lo levantan los reyes [atálidas|atálida|Eumenes] para celebrar su victoria sobre los [gálatas|galos], identificados con los gigantes vencidos. Está en [Berlín].
+@o-maison-carree|Maison Carrée de Nîmes|-|finales del siglo I a. C.|-20 10|Arte romano, época de Augusto|roman;augusto
+d: Templo romano dedicado al [culto imperial] (a los nietos de Augusto), situado en el [foro] de Nîmes.
+f: Planta rectangular, [pseudoperíptera], [hexástila], con pórtico profundo y [cella|naos] única. Columnas de orden [corintio], adosadas en los laterales. Construcción en piedra caliza, [adintelada|arquitrabada|dintel], con friso de roleos.
+e: Combina la herencia [griega|Grecia] (órdenes, frontón) con la [etrusca|etruscos]: [podio] alto y escalinata solo en la [fachada], lo que impone una visión frontal.
+c: Es un ejemplo de [romanización|provincias] y propaganda del poder imperial. Inspiró obras neoclásicas como La [Madeleine].
+@o-panteon-interior|Panteón de Roma|Atribuido a Apolodoro de Damasco|c. 118-125|118 128|Arte romano, época de Adriano|roman;adriano
+d: Templo dedicado a [todos los dioses], reconstruido por [Adriano] sobre el que levantó Agripa.
+f: Pórtico [octástilo] con columnas [corintias|corintio] y gran sala [circular] cubierta por una [cúpula] semiesférica con [casetones] y un [óculo] central. Muros de ladrillo y [hormigón] revestidos de mármol; el material se aligera hacia arriba.
+e: Es romano por el dominio del hormigón y la bóveda y por dar protagonismo al [espacio interior]. La altura es igual al diámetro (unos [43 metros|43 m|43]), de modo que cabría una esfera.
+c: La cúpula simboliza la bóveda [celeste|cielo] y el óculo, el sol. Convertido en [iglesia], se conservó intacto e influyó en [Brunelleschi], Miguel Ángel y el Neoclasicismo.
+@o-coliseo-exterior|Coliseo o Anfiteatro Flavio|-|70-80|70 82|Arte romano, dinastía Flavia|roman;flavi
+d: [Anfiteatro] destinado a luchas de [gladiadores] y fieras, con capacidad para unas 50.000 personas.
+f: Planta [elíptica|elipse|oval]. Graderío sobre [bóvedas] de hormigón, arena con [fosos|subterráneos|sótanos] y accesos o [vomitorios]. La fachada de [travertino] superpone tres pisos de [arcos] y un ático cerrado.
+e: Es muy romana la unión de arco y dintel con [superposición de órdenes]: [toscano], jónico y corintio, con valor decorativo. Prima lo [práctico|funcional|utilidad].
+c: Lo inicia [Vespasiano] y lo inaugura [Tito] sobre el palacio de Nerón: era [propaganda] imperial, «pan y circo».
+@o-acueducto-segovia|Acueducto de Segovia|-|siglos I-II|50 130|Arte romano, época altoimperial|roman;imperi
+d: Obra de [ingeniería] que llevaba el [agua] a la ciudad salvando un valle.
+f: Construido con [sillares] de [granito] colocados [en seco|sin argamasa|sin mortero]. Dos pisos de [arcos de medio punto] sobre pilares que se estrechan hacia arriba; por lo alto corre el [canal|specus].
+e: Es romano por el uso del [arco], la [utilidad|funcional] y la solidez; el ritmo de vacíos le da ligereza sin decoración.
+c: Muestra la [romanización] de [Hispania] y la importancia de las obras públicas. Siguió en uso hasta época reciente.
+@o-arco-tito|Arco de Tito|-|c. 81-90|79 96|Arte romano, dinastía Flavia|roman;flavi
+d: Monumento [conmemorativo] que recuerda la toma de [Jerusalén] (70) por Tito. Lo levanta su hermano [Domiciano].
+f: Arco de [un solo vano|un vano] de [medio punto], de mármol, entre columnas adosadas de orden [compuesto]. [Ático] con inscripción y Victorias en las enjutas. En el interior, [relieves] con el triunfo y el [botín|candelabro|menorá] del Templo.
+e: El arco de [triunfo] es una creación romana. Los relieves usan distintos planos de profundidad para dar [ilusión de espacio|perspectiva|profundidad] y narran un hecho [histórico].
+c: Es [propaganda] del emperador divinizado en plena Vía Sacra. Sirvió de modelo para arcos posteriores, como la [Puerta de Alcalá] o el de París.
+@o-columna-trajano|Columna de Trajano|Apolodoro de Damasco|c. 113|107 117|Arte romano, época de Trajano|roman;trajan;imperi
+d: Columna [conmemorativa] de las campañas de Trajano contra los [dacios|Dacia], situada en su [foro].
+f: Fuste de [mármol] de unos 30 m sobre pedestal, que guardó las cenizas del emperador. Un [friso] en [espiral|helicoidal] de unos 200 m en [bajorrelieve] desarrolla la narración, con escalera interior.
+e: Es romano el relieve [histórico] y [narrativo|narración continua]: detalle [realista|realismo] en armas y construcciones, perspectiva convencional y el emperador repetido en muchas escenas.
+c: Funciona como [propaganda] y crónica de la guerra. La imitarán la columna de Marco Aurelio y la de la plaza [Vendôme].
+@o-augusto-prima-porta|Augusto de Prima Porta|-|siglo I (original de c. 20 a. C.)|-20 40|Arte romano, época de Augusto|roman;augusto
+d: [Augusto] como jefe militar que se dirige a sus tropas, en gesto de [arenga|adlocutio]. A sus pies, [Cupido|Eros] sobre un delfín.
+f: [Bulto redondo] en [mármol], con restos de [policromía]. [Contrapposto] tomado del [Doríforo], brazo extendido y coraza con relieves.
+e: Une el [idealismo|idealizado|idealización] griego del cuerpo con el [retrato] romano del rostro reconocible.
+c: Es [propaganda]: la coraza celebra la devolución de las insignias por los [partos] y Cupido recuerda que su familia desciende de [Venus]. Los pies [descalzos] indican su carácter heroico o divino.
+@o-marco-aurelio|Estatua ecuestre de Marco Aurelio|-|c. 175|161 180|Arte romano, dinastía Antonina|roman;antonin;imperi
+d: El emperador, a [caballo], extiende el brazo en gesto de autoridad y [clemencia].
+f: [Bulto redondo] en [bronce] dorado, hecha con la técnica de la [cera perdida]. El caballo levanta una pata; el jinete, más grande de lo debido, monta sin armas ni estribos. Barba y pelo con [claroscuro].
+e: Tipo del [retrato ecuestre|ecuestre] romano, con [realismo|naturalismo] en el rostro y expresión reflexiva, propia del emperador [filósofo].
+c: Se salvó de ser fundida porque se creyó que era [Constantino]. Es el modelo del [Gattamelata] de Donatello y de los retratos ecuestres posteriores.
+@o-santa-sabina|Basílica de Santa Sabina de Roma|-|c. 422-432|420 440|Arte paleocristiano|paleocristian
+d: Iglesia cristiana de Roma, uno de los ejemplos mejor conservados de [basílica] paleocristiana.
+f: Planta [basilical] de [tres naves], la central más alta y ancha, con [ábside] semicircular. Columnas [corintias|corintio] reaprovechadas que sostienen [arcos] de medio punto. Cubierta de [madera] y ventanas altas en el claristorio. Exterior pobre, de [ladrillo].
+e: El cristianismo adapta la [basílica romana|basílica civil|edificio civil]: el eje longitudinal lleva la mirada al [altar] y la luz da sentido espiritual al interior.
+c: Es posible gracias a la libertad de culto del [Edicto de Milán|313]. Este modelo pasará a las iglesias [románicas|románico] de Occidente.
+@o-buen-pastor-catacumba|El Buen Pastor|-|siglos III-IV|200 399|Pintura paleocristiana|paleocristian
+d: Un joven lleva una [oveja|cordero] sobre los hombros: es [Cristo] como pastor que cuida de los fieles.
+f: Pintura al [fresco] sobre el techo o muro de una [catacumba]. Dibujo [esquemático|sencillo], pocos colores, fondo claro y sin interés por la profundidad.
+e: Usa una imagen [pagana|pagano] conocida (el portador del carnero, el [moscóforo]) y le da un significado cristiano: es un arte [simbólico|símbolo|simbolismo], no realista.
+c: Las catacumbas eran [cementerios|cementerio|enterramiento] subterráneos. La imagen expresa la [salvación] del alma en tiempos de clandestinidad y persecuciones.
+@o-santa-sofia-interior|Santa Sofía de Constantinopla|Antemio de Tralles e Isidoro de Mileto|532-537|532 537|Arte bizantino, primera Edad de Oro (Justiniano)|bizantin
+d: Gran iglesia dedicada a la Divina [Sabiduría], levantada por orden de [Justiniano].
+f: Planta que une el eje [basilical|longitudinal] con el espacio [centralizado|central]. Gran [cúpula] de más de 30 m sobre [pechinas], contrarrestada por dos [semicúpulas]. Una corona de 40 ventanas en su base la hace parecer [suspendida|flotar]. Materiales ligeros, mármoles y [mosaicos].
+e: Es bizantina por la cúpula sobre pechinas, la riqueza interior frente a la sobriedad exterior y la [luz] como símbolo de lo [divino].
+c: Expresa la unión de poder imperial y religioso, el [cesaropapismo]. Fue [mezquita] desde 1453 e influyó en la arquitectura [otomana|turca].
+@o-san-vital-exterior|San Vital de Rávena|-|526-547|526 548|Arte bizantino, época de Justiniano|bizantin
+d: Iglesia de Rávena, capital bizantina en [Italia], dedicada a un mártir.
+f: Planta [centralizada|central|octogonal] de doble [octógono], con [deambulatorio] y tribuna. [Cúpula] sobre ocho pilares y exedras. Exterior de [ladrillo], sin adornos, con volúmenes escalonados y contrafuertes. Capiteles con [cimacio].
+e: Contraste bizantino entre el exterior [austero|sobrio|sencillo] y un interior cubierto de mármol y [mosaicos] que disuelven el muro con su brillo.
+c: Los mosaicos de [Justiniano] y [Teodora] muestran el poder imperial. Inspiró la capilla palatina de [Aquisgrán].
+@o-cortejo-teodora|Cortejo de la emperatriz Teodora|-|c. 547|540 550|Arte bizantino, época de Justiniano|bizantin
+d: La emperatriz [Teodora], con su séquito, lleva un [cáliz] como ofrenda a la iglesia de [San Vital].
+f: [Mosaico] de [teselas] de vidrio, piedra y oro. Figuras [frontales|frontalidad], alargadas y alineadas a la misma altura ([isocefalia]), con los pies hacia abajo como si flotaran. Color plano y contornos marcados.
+e: Rasgos bizantinos: [hieratismo|hierático], falta de [volumen] y de profundidad, y [fondo dorado|dorado] que sitúa la escena en un espacio sagrado.
+c: El [nimbo|aureola] y la corona subrayan el carácter sagrado del poder: [cesaropapismo]. Hace pareja con el mosaico de [Justiniano].
+@o-nave-interior|San Pedro de la Nave|-|finales del siglo VII|650 720|Arte visigodo (prerrománico)|visigod;prerromanic
+d: Iglesia [rural] visigoda de Zamora, trasladada piedra a piedra en el siglo XX por la construcción de un [embalse].
+f: Planta que combina [cruz griega|cruz] y tres naves. Muros de [sillería|sillares] en seco, [arco de herradura] y bóvedas de cañón. Capiteles troncopiramidales con [relieves|relieve] planos: [Daniel] en el foso de los leones y el [Sacrificio de Isaac].
+e: Son visigodos el arco de herradura, los espacios [compartimentados], los vanos pequeños y la talla a [bisel]. 
+c: Refleja la fuerza de la Iglesia tras la conversión de [Recaredo]. Sus capiteles con escenas anuncian el capitel historiado [románico].
+@o-naranco-exterior|Santa María del Naranco|-|c. 842-850|842 850|Arte asturiano (prerrománico), etapa ramirense|asturian;prerromanic;ramirense
+d: [Palacio] o aula regia de [Ramiro I] cerca de Oviedo, convertido después en iglesia.
+f: Edificio rectangular de [dos plantas|dos pisos], con [miradores|mirador] en los extremos. Sala cubierta con [bóveda de cañón] sobre [arcos fajones] y [contrafuertes] exteriores. Sillarejo, arcos [peraltados] de medio punto y columnas [sogueadas].
+e: Es asturiano por la [verticalidad], el arco peraltado y la decoración de sogueado y [medallones].
+c: El reino de Asturias se presenta como heredero de los [visigodos]. Su sistema de bóveda, fajones y contrafuertes [anticipa|adelanta|precede] el [Románico].
+@o-escalada-exterior|San Miguel de Escalada|-|913|913 913|Arte mozárabe o de repoblación (prerrománico)|mozarabe;repoblacion;prerromanic
+d: Iglesia de un [monasterio] leonés fundado por [monjes] llegados de Córdoba.
+f: Planta [basilical] de tres naves con tres ábsides de [herradura] inscritos en un muro recto. [Pórtico] lateral de arcos de herradura con [alfiz]. Columnas reaprovechadas y cubierta de [madera].
+e: Funde lo cristiano con lo [andalusí|islámico|musulmán]: arco de herradura muy cerrado, alfiz e [iconostasis] que separa el altar.
+c: Nace de la [repoblación] del valle del [Duero] en tiempos del reino de León. 
+@o-mezquita-interior|Mezquita de Córdoba|-|siglos VIII-X|785 990|Arte hispanomusulmán, emiral y califal|islam;califal;musulman;omeya;andalusi
+d: Mezquita [aljama] de Córdoba, lugar de [oración] del viernes y centro de la vida pública.
+f: Patio ([sahn]) y [sala de oración|haram] con naves perpendiculares al muro de la [quibla], donde se abre el [mihrab]. Columnas reaprovechadas con [doble arco|arcos superpuestos|doble arquería]: abajo de [herradura], arriba de medio punto, con [dovelas] rojas y blancas. En la ampliación de [Alhakén II], arcos [lobulados|polilobulados] y cúpulas de nervios.
+e: Espacio [horizontal] y sin centro, como un bosque de columnas. Decoración sin figuras: [ataurique], epigrafía y [mosaicos].
+c: La inicia [Abderramán I] y la amplían sus sucesores; expresa el poder [omeya]. Desde el siglo XVI alberga una [catedral].
+@o-giralda|La Giralda de Sevilla|-|finales del siglo XII (campanario, siglo XVI)|1184 1198|Arte hispanomusulmán, almohade|almohade;islam;musulman;andalusi
+d: Antiguo [alminar|minarete] de la mezquita mayor de Sevilla, hoy [campanario|torre] de la catedral.
+f: Torre de planta [cuadrada], de [ladrillo], con [rampas] interiores en lugar de escaleras. Fachadas divididas en calles verticales con paños de [sebka] y balcones de arcos [lobulados|polilobulados].
+e: Muestra la estética almohade: [sobriedad], muros limpios y decoración geométrica en grandes paños, por motivos [religiosos].
+c: En el siglo XVI [Hernán Ruiz] añadió el cuerpo de campanas [renacentista] con la veleta. Pertenece a la familia de la [Kutubiyya] de Marrakech.
+@o-leones|Patio de los Leones de la Alhambra|-|segunda mitad del siglo XIV|1362 1391|Arte hispanomusulmán, nazarí|nazari;islam;musulman;andalusi
+d: Patio de la zona privada de los palacios de la [Alhambra], residencia de [Muhammad V].
+f: Patio [rectangular] con [cuatro canales|canales] que parten de una [fuente] sostenida por doce leones. Galerías de finas [columnas] de mármol con arcos de [yeso|estuco] calados; salas con cúpulas de [mocárabes].
+e: Contraste entre exterior [austero|sencillo] e interior lujoso. Materiales pobres (yeso, madera, [azulejo|alicatado]) cubiertos de [ataurique], lacería y epigrafía. El [agua] y la luz forman parte de la obra.
+c: Representa el [paraíso] coránico y el refinamiento del último reino musulmán, el [nazarí] de Granada.
+@o-fromista-exterior|San Martín de Frómista|-|c. 1066|1060 1110|Arte románico, camino de Santiago|romanic
+d: Iglesia palentina del [Camino de Santiago], fundada por la condesa doña [Mayor] y muy restaurada hacia 1900.
+f: Planta [basilical] de tres naves con [crucero] no marcado en planta y tres [ábsides]. [Bóveda de cañón] con arcos fajones, [cimborrio] octogonal sobre [trompas]. Sillería, dos torres cilíndricas, [canecillos] y [ajedrezado|taqueado].
+e: Es modelo de románico pleno: muros [gruesos], pocos vanos, volúmenes [geométricos] claros y [arco de medio punto].
+c: Muestra cómo el estilo se difunde por la ruta de peregrinación y la influencia de [Cluny]. Relación con la catedral de [Jaca].
+@o-santiago-nave|Catedral de Santiago de Compostela|Maestro Esteban y otros|1075-1211|1075 1211|Arte románico, iglesia de peregrinación|romanic
+d: Meta del [Camino de Santiago], guarda el sepulcro del apóstol.
+f: Planta de [cruz latina] de tres naves, con amplio [transepto], [girola|deambulatorio] y capillas radiales. [Bóveda de cañón] con [fajones] en la nave central, de [arista] en las laterales y [tribuna] que contrarresta los empujes. Pilares compuestos, sillería de granito.
+e: Es la iglesia de [peregrinación]: el recorrido permite circular a los fieles sin interrumpir el culto. Arco de medio punto, solidez y penumbra.
+c: Impulsada por el obispo Diego Peláez y por [Gelmírez]. El exterior se cubrió después con la fachada barroca del [Obradoiro].
+@o-pisa-conjunto|Conjunto catedralicio de Pisa|Buscheto y Rainaldo (catedral)|siglos XI-XIV|1063 1372|Arte románico italiano (toscano)|romanic
+d: Catedral, [baptisterio], [campanile] (la torre inclinada) y camposanto, como edificios [independientes|separados|exentos].
+f: Catedral de [cruz latina] con cinco naves, columnas y cubierta de [madera]; cúpula en el crucero. Exterior de [mármol] blanco y gris con [galerías|arquerías] superpuestas de arcos de medio punto.
+e: Frente al románico francés, pesa la tradición [clásica|paleocristiana] y bizantina: columnas, luz, [policromía] y separación de volúmenes.
+c: Celebra el poder [marítimo|naval|comercial] de la república de Pisa tras vencer a los musulmanes en Palermo.
+@maestro-mateo-complementaria|Pórtico de la Gloria|Maestro Mateo|1168-1188|1168 1211|Arte románico tardío, transición al gótico|romanic;gotic;protogotic
+d: Entrada occidental de la catedral de [Santiago], con tres arcos. En el [tímpano], [Cristo] muestra las llagas entre los [evangelistas] y ángeles; en la arquivolta, los 24 [ancianos] del Apocalipsis con instrumentos.
+f: [Altorrelieve] en piedra [granito] [policromada|policromía]. Estatuas-columna de [profetas] y [apóstoles] que se vuelven y dialogan; en el parteluz, el apóstol [Santiago].
+e: Conserva del románico la adaptación al [marco] y la jerarquía; anuncia el gótico el [naturalismo], como la [sonrisa] de Daniel, y la individualización de los rostros.
+c: Es un programa sobre la [salvación|Juicio Final] que recibe al [peregrino]. Encargo de Fernando II de León.
+@o-notredame-fachada|Catedral de Notre-Dame de París|-|1163-1345|1163 1345|Arte gótico, francés|gotic
+d: Catedral dedicada a la [Virgen], en la isla de la [Cité].
+f: Planta de cinco naves con transepto apenas saliente y doble [girola|deambulatorio]. [Arco apuntado|ojival], [bóveda de crucería] sexpartita y [arbotantes]. Fachada en [H] con dos torres, tres portadas, galería de reyes y [rosetón].
+e: Es gótica por la [verticalidad], por concentrar los empujes en puntos y abrir el muro a las [vidrieras]. La fachada mantiene el equilibrio de horizontales y verticales.
+c: Símbolo del auge de las [ciudades|ciudad|burguesía] y de la monarquía francesa. [Viollet-le-Duc] la restauró en el siglo XIX; ardió en [2019].
+@o-leon-vidrieras|Catedral de León|Maestro Enrique y Juan Pérez|siglos XIII-XIV|1205 1301|Arte gótico clásico, influencia francesa|gotic
+d: Catedral conocida como la Pulchra Leonina, famosa por sus [vidrieras].
+f: Planta de [cruz latina] de tres naves, transepto y [girola|deambulatorio], inspirada en [Reims]. [Arco apuntado], [bóveda de crucería], [arbotantes] y pináculos. Alzado de arquerías, [triforio] calado y [claristorio] alto.
+e: Lleva al extremo la [desmaterialización] del muro: la piedra se reduce al esqueleto y la [luz] coloreada llena el espacio.
+c: La luz se entiende como presencia de [Dios|divina]. Es la más [francesa|Francia] de las catedrales españolas, apoyada por [Alfonso X].
+@o-sainte-chapelle-alta|Sainte-Chapelle de París|Atribuida a Pierre de Montreuil|1243-1248|1241 1248|Arte gótico radiante|gotic;radiante
+d: Capilla del palacio real, encargo de [Luis IX|San Luis] para guardar la [reliquia|reliquias] de la corona de espinas.
+f: Edificio de [dos pisos|dos plantas|capilla baja], de una [sola nave|nave única]. En la capilla alta los pilares son finísimos y casi todo el alzado son [vidrieras]. [Bóveda de crucería], pintada de azul y oro; contrafuertes exteriores y [arco apuntado].
+e: Es el ideal del gótico radiante: el [muro] desaparece y la [luz] y el color definen el espacio.
+c: Funciona como un gran [relicario] y une el prestigio del rey con lo sagrado.
+@giotto-di-bondone|Huida a Egipto|Giotto|c. 1303-1306|1302 1306|Pintura gótica italiana, Trecento|gotic;trecento
+d: La [Virgen] con el Niño sobre un asno, [san José] y acompañantes huyen de Herodes guiados por un ángel. Pertenece a la [capilla Scrovegni|capilla de la Arena|Padua].
+f: Pintura al [fresco]. Composición [triangular|piramidal] en torno a María, reforzada por la montaña del fondo. Figuras con [volumen], colores claros y modelado con luz.
+e: Rompe con lo [bizantino]: sustituye el fondo dorado por [cielo azul|paisaje], da peso y [naturalismo] a los cuerpos y expresa [emociones].
+c: Encargo del banquero Scrovegni. Giotto se considera [precursor|anticipa] del [Renacimiento] y punto de partida para [Masaccio].
+@jan-van-eyck|El matrimonio Arnolfini|Jan van Eyck|1434|1434 1434|Pintura gótica flamenca|gotic;flamenc
+d: Retrato de un [mercader|comerciante] italiano, [Arnolfini], y su esposa en una habitación de Brujas.
+f: [Óleo] sobre [tabla], aplicado en [veladuras]. Luz natural desde la ventana, [detalle|minuciosidad|detallismo] en telas y objetos y un [espejo] convexo que muestra lo que hay delante del cuadro.
+e: Es flamenco por el realismo de las [texturas|calidades], la perspectiva [intuitiva|empírica] y el [simbolismo] de lo cotidiano: el [perro] es la fidelidad; la vela, la presencia divina.
+c: Refleja el ascenso de la [burguesía]. La firma en la pared hace del pintor un testigo. El espejo influyó en [Las meninas|Velázquez].
+@o-descendimiento|El Descendimiento|Rogier van der Weyden|c. 1435|1430 1443|Pintura gótica flamenca|gotic;flamenc
+d: Bajan de la [cruz] el cuerpo de [Cristo]; la [Virgen] se desmaya y repite su postura; san Juan y la Magdalena la acompañan.
+f: [Óleo] sobre [tabla]. Figuras casi de tamaño natural comprimidas en un espacio poco profundo con [fondo dorado], como un [retablo] esculpido. Líneas curvas y [diagonales] paralelas unen a Cristo y María.
+e: Realismo flamenco en [lágrimas], telas y [texturas], unido a una intensa [emoción|dramatismo|patetismo].
+c: Encargo del gremio de [ballesteros] de Lovaina. [Felipe II] lo reunió en su colección; hoy está en el [Prado].
+@o-jardin-delicias|El jardín de las delicias|El Bosco|c. 1490-1500|1490 1510|Pintura gótica flamenca (tardía)|gotic;flamenc
+d: [Tríptico]: a la izquierda, el [Paraíso] con Adán y Eva; en el centro, los placeres [carnales|lujuria]; a la derecha, el [infierno]. Cerrado, muestra la Creación.
+f: [Óleo] sobre [tabla]. Línea del [horizonte] alta, multitud de figuras pequeñas, colores vivos en el centro y oscuridad con fuego en el infierno. Dibujo [minucioso|detalle].
+e: Técnica flamenca con una [fantasía|imaginación] propia: seres híbridos y [símbolos|simbolismo] difíciles de interpretar.
+c: Tiene intención [moralizante|moral]: advierte del [pecado] y de lo breve del placer. Lo adquirió [Felipe II]; está en el Prado e inspiró al [Surrealismo].
+@o-cupula-fiore|Cúpula de Santa María del Fiore|Filippo Brunelleschi|1420-1436|1418 1471|Renacimiento italiano, Quattrocento|quattrocento;renacimiento;renacentista
+d: Cúpula que cubre el [crucero] de la catedral gótica de [Florencia].
+f: Base [octogonal] de unos 42 m. [Doble cúpula|doble casco|dos cascos|doble]: la interior soporta y la exterior protege. [Ladrillo] en espina de pez, ocho [nervios] de mármol, perfil [apuntado] y [linterna]. Se levantó [sin cimbra|cimbras].
+e: Es renacentista por el estudio de la [Antigüedad|Panteón|Roma], la claridad [geométrica|geometría] y la solución [racional|matemática]; conserva del gótico el perfil y los nervios.
+c: Símbolo del poder de [Florencia] y su burguesía. Convierte al [arquitecto] en creador intelectual e influye en [San Pedro].
+@o-santa-maria-novella|Fachada de Santa María Novella|Leon Battista Alberti|1456-1470|1456 1470|Renacimiento italiano, Quattrocento|quattrocento;renacimiento;renacentista
+d: Fachada de una iglesia [gótica] de Florencia, terminada por encargo de la familia [Rucellai].
+f: Revestimiento de [mármol] blanco y verde. Piso inferior con [arcos ciegos|arcos] y columnas; superior, a modo de [templo] con pilastras y [frontón], unido al inferior por dos [volutas] que ocultan las naves laterales.
+e: Aplica [proporciones|proporción] basadas en el [cuadrado]: el conjunto se inscribe en uno. Integra elementos [clásicos] y la tradición románica toscana.
+c: Alberti es el gran [teórico|tratadista] del Quattrocento. Las volutas tendrán larga vida en fachadas como la de [Il Gesù].
+@o-tempietto|San Pietro in Montorio|Donato Bramante|1502-1510|1502 1510|Renacimiento italiano, Cinquecento|cinquecento;renacimiento;renacentista
+d: Pequeño templo que señala el lugar donde, según la tradición, fue crucificado [san Pedro]. Encargo de los [Reyes Católicos].
+f: Planta [circular|central|centralizada] rodeada de columnas de orden [toscano|dórico]; friso con [triglifos] y metopas, balaustrada, tambor y [cúpula] semiesférica.
+e: Resume el clasicismo del Cinquecento: [proporción], sobriedad y volumen puro, casi sin [decoración].
+c: Recupera el [tholos] y el [martyrium] antiguos; el círculo simboliza la [perfección] divina. Ensayo para la basílica de [San Pedro].
+@o-san-pedro-cupula|Cúpula de San Pedro del Vaticano|Miguel Ángel|1546-1590|1546 1590|Renacimiento italiano, Cinquecento (manierismo)|cinquecento;renacimiento;renacentista;manieris
+d: Cúpula del [crucero] de la basílica del [Vaticano], sobre la tumba del apóstol.
+f: [Doble] casco sobre [pechinas] y cuatro grandes pilares. [Tambor] con parejas de [columnas] que hacen de contrafuerte, nervios y [linterna]. Unos 42 m de diámetro.
+e: Parte de [Brunelleschi], pero la trata como [escultura|escultórico]: columnas, nervios y linterna crean un impulso [ascendente|vertical] y tenso.
+c: Retoma el proyecto de [Bramante]; la acabó [Giacomo della Porta]. Emblema de la Iglesia católica e inspiración de cúpulas como la de [San Pablo] de Londres.
+@o-villa-rotonda|Villa Rotonda (Villa Capra)|Andrea Palladio|c. 1566|1566 1580|Renacimiento italiano, Cinquecento (manierismo)|cinquecento;renacimiento;renacentista;manieris;palladi
+d: [Villa] de recreo en una colina cerca de [Vicenza].
+f: Planta [centralizada|central] cuadrada con sala [circular] y [cúpula]. Cuatro [fachadas] iguales con [escalinata], pórtico [jónico] y [frontón].
+e: Total [simetría] y proporción. Aplica por primera vez el frente de [templo] clásico a una vivienda.
+c: Une vida de campo y cultura [humanista|humanismo]. Con sus Cuatro libros de la arquitectura creó el [palladianismo], muy influyente en [Inglaterra] y Estados Unidos.
+@o-puertas-paraiso|Puertas del Paraíso|Lorenzo Ghiberti|1425-1452|1425 1452|Renacimiento italiano, Quattrocento|quattrocento;renacimiento;renacentista
+d: Puertas del [Baptisterio] de Florencia con escenas del [Antiguo Testamento].
+f: Diez paneles cuadrados de [bronce dorado|bronce]. Relieve en distintos planos, del [altorrelieve] al muy aplastado ([schiacciato]), que crea profundidad. Marco con profetas y bustos.
+e: Aplica la [perspectiva] lineal con arquitecturas y [paisaje]; varias escenas conviven en un mismo panel. Anatomías y paños de recuerdo [clásico].
+c: Encargo del gremio de [comerciantes] tras el éxito de las puertas anteriores, ganadas en [concurso] a Brunelleschi. El nombre se atribuye a [Miguel Ángel].
+@o-david-donatello|David|Donatello|c. 1440|1430 1460|Renacimiento italiano, Quattrocento|quattrocento;renacimiento;renacentista
+d: El joven [David], desnudo y con sombrero, pisa la cabeza de [Goliat] tras vencerlo.
+f: [Bulto redondo] en [bronce]. Marcado [contrapposto] y curva que recuerda a [Praxíteles]; superficie pulida que resbala la luz.
+e: Primer [desnudo] exento de tamaño natural desde la [Antigüedad]. [Naturalismo] en el cuerpo adolescente y actitud serena y pensativa.
+c: Encargo de los [Médici]. David simboliza a la república de [Florencia] frente a enemigos más fuertes.
+@o-gattamelata|Condotiero Gattamelata|Donatello|1444-1453|1444 1453|Renacimiento italiano, Quattrocento|quattrocento;renacimiento;renacentista
+d: Retrato a [caballo] de Erasmo de Narni, [condotiero|militar] al servicio de Venecia, en una plaza de [Padua].
+f: [Bulto redondo] en [bronce] sobre alto pedestal. Jinete y caballo unidos por la [diagonal] del bastón de mando y la espada; una pata apoyada en una [bola|esfera].
+e: Recupera el tipo [ecuestre] romano de [Marco Aurelio]. Rostro [realista|realismo|individualizado] y enérgico, aire sereno.
+c: Expresa el [individualismo] renacentista: un particular recibe un monumento propio de [emperadores]. Modelo del Colleoni de [Verrocchio].
+@o-piedad-vaticano|Piedad del Vaticano|Miguel Ángel|1498-1499|1498 1499|Renacimiento italiano, Cinquecento|cinquecento;renacimiento;renacentista
+d: La [Virgen] sostiene en su regazo a [Cristo] muerto.
+f: [Grupo|bulto redondo] de [mármol] de Carrara muy pulido. Composición [piramidal|triangular]; el cuerpo de Cristo cruza en horizontal y los amplios [pliegues] dan base estable.
+e: Clasicismo: [equilibrio], belleza [idealizada|ideal|idealización], anatomía perfecta y [dolor contenido|serenidad|contención]. María aparece muy [joven], signo de pureza.
+c: Encargo de un cardenal francés. Obra de juventud, la única que [firmó|firmada], en la cinta de la Virgen. El tema procede del [gótico] del norte.
+@o-david-miguel-angel|David|Miguel Ángel|1501-1504|1501 1504|Renacimiento italiano, Cinquecento|cinquecento;renacimiento;renacentista
+d: [David] desnudo, con la [honda] al hombro, antes de enfrentarse a [Goliat].
+f: [Bulto redondo] de más de 5 m tallado en un [solo bloque|bloque] de [mármol]. [Contrapposto], cabeza girada, manos y cabeza de mayor tamaño, músculos y venas en [tensión].
+e: Une ideal [clásico] y energía interior: la [terribilità] de la mirada. A diferencia del de [Donatello], elige el momento [anterior|antes] al combate.
+c: Se colocó en la plaza de la [Signoria] como símbolo de la [república] florentina. Hoy está en la Galería de la [Academia].
+@o-moises|Moisés|Miguel Ángel|c. 1513-1515|1513 1516|Renacimiento italiano, Cinquecento|cinquecento;renacimiento;renacentista;manieris
+d: [Moisés], sentado, con las [Tablas] de la Ley, tras ver a su pueblo adorar el becerro de oro.
+f: Escultura de [mármol], [sedente]. Composición cerrada con torsión: la cabeza gira en sentido contrario a las piernas. Barba y paños con fuerte [claroscuro].
+e: Anatomía poderosa y [terribilità]: ira [contenida], tensión a punto de estallar. Anuncia el [manierismo] y el Barroco.
+c: Hecho para la [tumba] del papa [Julio II], muy reducida respecto al proyecto. Los [cuernos] proceden de un error de traducción de la Biblia.
+@o-rapto-sabinas|El rapto de las sabinas|Giambologna|1579-1583|1579 1583|Manierismo italiano|manieris
+d: Un [romano|joven] levanta a una mujer [sabina] mientras un hombre mayor queda sometido a sus pies.
+f: Grupo de tres figuras en un solo bloque de [mármol]. Composición en espiral, la [figura serpentinata|serpentinata|espiral|helicoidal], que obliga a [rodear|varios puntos de vista|múltiples puntos de vista] la obra.
+e: Es manierista por el [movimiento], la complicación de las posturas y el alarde [técnico|virtuosismo].
+c: Está en la [Loggia] dei Lanzi, en Florencia, para los [Médici]. Enlaza la torsión de Miguel Ángel con [Bernini].
+@o-tributo-moneda|El tributo de la moneda|Masaccio|c. 1424-1427|1424 1428|Renacimiento italiano, Quattrocento|quattrocento;renacimiento;renacentista
+d: Cristo indica a [san Pedro] dónde hallar la moneda para pagar el [impuesto|tributo]. Tres momentos en una escena: la petición, el pez con la moneda y el pago.
+f: Pintura al [fresco] en la capilla [Brancacci] de Florencia. [Perspectiva lineal|perspectiva] con el punto de fuga en la cabeza de Cristo, perspectiva [aérea] en el paisaje y luz de una sola fuente que coincide con la ventana.
+e: Continúa a [Giotto]: figuras con [volumen], peso y dignidad [clásica], modeladas con [claroscuro].
+c: Primera gran aplicación de la perspectiva a la pintura; escuela para [Miguel Ángel]. Puede aludir a los impuestos de la [Florencia] del momento.
+@o-anunciacion-prado|La Anunciación|Fra Angelico|c. 1426|1425 1428|Renacimiento italiano, Quattrocento|quattrocento;renacimiento;renacentista
+d: El [ángel|Gabriel] anuncia a [María] que será madre de Dios. A la izquierda, la expulsión de [Adán y Eva]; en la predela, escenas de la vida de la Virgen.
+f: [Temple] y oro sobre [tabla]. Pórtico de columnas en [perspectiva], colores claros y luminosos, dibujo delicado y un [rayo] de luz que une cielo y Virgen.
+e: Une lo [gótico] (oro, detalle, figuras estilizadas) con lo [renacentista]: espacio arquitectónico [clásico] y perspectiva.
+c: Obra de un fraile [dominico]: pintura para la [oración|devoción]. Relaciona el [pecado] original con la redención. Está en el Prado.
+@o-nacimiento-venus|El nacimiento de Venus|Sandro Botticelli|c. 1485|1482 1486|Renacimiento italiano, Quattrocento|quattrocento;renacimiento;renacentista
+d: [Venus] llega a la orilla sobre una [concha] empujada por los [vientos|Céfiro]; una Hora la espera con un manto.
+f: [Temple] sobre [lienzo]. Predomina el [dibujo|línea] de contornos ondulantes; colores claros, poca profundidad y figura central en postura de [Venus púdica|contrapposto].
+e: Tema [mitológico|mitología] y desnudo de raíz [clásica], con figuras [idealizadas|estilizadas] y elegantes, sin interés por el peso real.
+c: Nace del círculo de los [Médici] y del [neoplatonismo] de Ficino: la belleza física conduce a la espiritual. Está en los [Uffizi].
+@o-ultima-cena|La última cena|Leonardo da Vinci|1495-1498|1495 1498|Renacimiento italiano, Cinquecento (Alto Renacimiento)|cinquecento;renacimiento;renacentista
+d: [Cristo] anuncia que uno de los [apóstoles] lo va a traicionar y todos reaccionan.
+f: Pintura mural con [temple] y óleo sobre [yeso] seco, no fresco, lo que causó su [deterioro]. Apóstoles en cuatro [grupos de tres|grupos]; Cristo forma un [triángulo] en el centro, donde está el [punto de fuga].
+e: Clasicismo: [simetría], perspectiva que prolonga la sala y estudio de los [gestos|emociones|movimientos del alma].
+c: Encargo de Ludovico [Sforza] para el [refectorio] de Santa Maria delle Grazie, en [Milán].
+@o-gioconda|La Gioconda (Mona Lisa)|Leonardo da Vinci|c. 1503-1519|1503 1519|Renacimiento italiano, Cinquecento (Alto Renacimiento)|cinquecento;renacimiento;renacentista
+d: [Retrato] de medio cuerpo de Lisa Gherardini, esposa de un comerciante [florentino], ante un paisaje.
+f: [Óleo] sobre [tabla]. Composición [piramidal|triangular] en tres cuartos, manos cruzadas. [Sfumato] que difumina los contornos y [perspectiva aérea] azulada; horizontes a distinta altura.
+e: Fusión de figura y [naturaleza|paisaje], [equilibrio] y estudio psicológico: [sonrisa] ambigua.
+c: Leonardo la llevó a [Francia]; está en el [Louvre]. Es un icono que parodió [Duchamp].
+@o-escuela-atenas|La escuela de Atenas|Rafael Sanzio|1509-1511|1509 1511|Renacimiento italiano, Cinquecento (Alto Renacimiento)|cinquecento;renacimiento;renacentista
+d: Los [filósofos] antiguos en torno a [Platón], que señala al cielo, y [Aristóteles], que señala a la tierra.
+f: Pintura al [fresco]. [Perspectiva] lineal con [punto de fuga] entre ambos; gran arquitectura abovedada inspirada en [Bramante]. Grupos variados y [simétricos|equilibrio] con colores armoniosos.
+e: Síntesis del clasicismo: [equilibrio], claridad, monumentalidad y variedad de [posturas|actitudes].
+c: Encargo de [Julio II] para las [estancias|Estancia de la Signatura] vaticanas. Expresa el [humanismo]: la razón antigua junto a la fe. Retrata a artistas como Leonardo (Platón) y [Miguel Ángel] (Heráclito).
+@o-creacion-adan|La creación de Adán|Miguel Ángel|1508-1512|1508 1512|Renacimiento italiano, Cinquecento|cinquecento;renacimiento;renacentista
+d: [Dios] da vida a [Adán] acercando su dedo. Es una escena del [Génesis] en la bóveda de la [Capilla Sixtina].
+f: Pintura al [fresco]. Dos masas unidas por el casi contacto de las [manos|dedos]; Adán recostado en la tierra, Dios en [movimiento] entre ángeles. Dibujo firme, anatomía [escultórica|volumen] y colores vivos.
+e: Cuerpo desnudo heroico de raíz [clásica], fondo casi [vacío] y tensión contenida.
+c: Encargo de [Julio II]. El hombre a [imagen] de Dios resume el [humanismo] cristiano.
+@o-carlos-v-muhlberg|Carlos V en Mühlberg|Tiziano|1548|1548 1548|Renacimiento italiano, Cinquecento, escuela veneciana|cinquecento;renacimiento;renacentista;venecian
+d: [Carlos V], con armadura y lanza, a [caballo], tras vencer a los príncipes [protestantes].
+f: [Óleo] sobre [lienzo] de gran formato. Predomina el [color] sobre el dibujo: rojos y ocres del atardecer, reflejos en la [armadura] y [pincelada] suelta.
+e: Escuela [veneciana|Venecia]: luz cálida, paisaje con [atmósfera] y riqueza de texturas.
+c: [Retrato ecuestre|ecuestre] según el modelo de [Marco Aurelio], imagen del caballero cristiano. Es [propaganda] imperial e influyó en Rubens y [Velázquez]. Está en el Prado.

@@ -1,0 +1,345 @@
+@o-fachada-salamanca|Fachada de la Universidad de Salamanca|-|c. 1529-1533|1525 1533|Renacimiento español, plateresco|plateresc;renacimiento español
+d: Portada de la [Universidad], concebida como un gran [tapiz|retablo] de piedra.
+f: Piedra de [Villamayor], dorada y fácil de labrar. Doble puerta con arcos [carpaneles|carpanel] y tres cuerpos separados por frisos. Decoración menuda en bajo relieve que gana volumen con la altura: [grutescos], [medallones], escudos.
+e: Es [plateresco]: decoración [renacentista|italiana] sobre estructura todavía [gótica], tallada con la finura de los [plateros].
+c: Los [Reyes Católicos] y el escudo de [Carlos V] muestran el apoyo de la monarquía. Entre los relieves está la famosa [rana].
+@o-carlos-v-patio|Palacio de Carlos V en Granada|Pedro Machuca|1527-1568|1527 1568|Renacimiento español, purismo|puris;renacimiento español;clasicis
+d: Palacio que [Carlos V] mandó construir junto a la [Alhambra].
+f: Planta [cuadrada] con [patio circular|círculo|circular] inscrito. Patio de dos pisos con columnas [dóricas|toscano|dórico] abajo y [jónicas|jónico] arriba, y entablamento corrido. Exterior de sillería [almohadillada|almohadillado].
+e: Rompe con el plateresco: [geometría], [sobriedad] y uso correcto de los [órdenes] clásicos, al modo de [Bramante].
+c: Machuca se formó en [Italia]. Expresa la idea imperial y contrasta con los palacios [nazaríes]. Quedó sin terminar durante siglos.
+@o-escorial-fachada|Monasterio de El Escorial|Juan Bautista de Toledo y Juan de Herrera|1563-1584|1563 1584|Renacimiento español, estilo herreriano|herrerian;renacimiento español;manieris
+d: Conjunto de [monasterio], palacio, [basílica], [panteón] real y biblioteca.
+f: Planta rectangular en forma de [parrilla], por san Lorenzo, con patios en [cuadrícula|retícula]. [Granito], cubiertas de [pizarra] con chapiteles, torres en las esquinas, orden [toscano|dórico], bolas y pirámides.
+e: Estilo herreriano: [horizontalidad], [desnudez|sobriedad|austeridad] decorativa, vanos repetidos y [proporción] geométrica.
+c: Encargo de [Felipe II] tras la victoria de [San Quintín]. Imagen de la monarquía católica y de la [Contrarreforma]. Influyó en el Madrid de los [Austrias].
+@o-sacrificio-isaac|El sacrificio de Isaac|Alonso Berruguete|1526-1532|1526 1532|Renacimiento español, manierismo|renacimiento español;manieris;renacimiento
+d: [Abraham], con el rostro alzado, está a punto de sacrificar a su hijo [Isaac], atado y de rodillas.
+f: Talla en [madera] [policromada], con [estofado] y encarnaciones. Cuerpos alargados y en tensión, composición [vertical|helicoidal|serpentinata] e inestable.
+e: Rasgos manieristas: canon [alargado], [expresividad|dramatismo] intensa y anatomía nerviosa, con recuerdo del [Laocoonte] y de [Miguel Ángel].
+c: Procede del [retablo] de [San Benito] de Valladolid (Museo Nacional de [Escultura]). Anticipa la imaginería [barroca].
+@o-entierro-orgaz|El entierro del señor de Orgaz|El Greco|1586-1588|1586 1588|Manierismo español|manieris
+d: San [Esteban] y san [Agustín] bajan a la tumba al señor de Orgaz; arriba, su alma sube hacia [Cristo], la Virgen y san Juan.
+f: [Óleo] sobre [lienzo] de gran formato. Dos zonas: la [terrenal|tierra], con una fila de retratos y ropas detalladas, y la [celestial|gloria|cielo], de figuras [alargadas] y luz irreal. Un ángel que lleva el [alma] las une.
+e: Une el color [veneciano] con el alargamiento [manierista], los colores [fríos] y la falta de profundidad.
+c: Encargo de la parroquia de [Santo Tomé] de Toledo. Defiende el valor de las [buenas obras|caridad] y de los santos, ideas de la [Contrarreforma].
+@o-plaza-san-pedro|Plaza de San Pedro del Vaticano|Gian Lorenzo Bernini|1656-1667|1656 1667|Barroco italiano|barroc
+d: Gran espacio [urbano|urbanismo] ante la basílica, destinado a acoger a los [fieles].
+f: Una zona [trapezoidal|trapecio] junto a la fachada y otra [elíptica|elipse|oval] rodeada por una [columnata] de cuatro filas de columnas [toscanas|dóricas], con balaustrada y estatuas. [Obelisco] central y dos fuentes.
+e: Barroco por la [curva], el efecto [escenográfico|teatral|teatralidad], el movimiento y la unión de arquitectura y ciudad.
+c: Encargo de [Alejandro VII]. Los brazos abiertos simbolizan a la [Iglesia] que [acoge|abraza] a sus fieles: arte de la [Contrarreforma].
+@o-san-carlos-fachada|San Carlos de las Cuatro Fuentes|Francesco Borromini|1638-1641 (fachada, 1665-1667)|1638 1680|Barroco italiano|barroc
+d: Pequeña iglesia de los [trinitarios] españoles en Roma, en un [cruce|esquina] de calles.
+f: Fachada de dos pisos con muro [ondulante|ondulado], alternancia de [cóncavo|cóncavas] y [convexo|convexas], columnas y nichos. Planta de forma [oval|elíptica] y [cúpula] ovalada con casetones de formas variadas.
+e: Lleva al extremo el [movimiento] barroco: el muro parece blando, y la luz crea [claroscuro]. Rompe las normas [clásicas].
+c: Frente al lujo de [Bernini], consigue el efecto con materiales [modestos|pobres] y geometría. Influyó en el Barroco [centroeuropeo].
+@o-galeria-espejos|Palacio de Versalles|Le Vau, Hardouin-Mansart, Le Brun y Le Nôtre|desde 1661|1661 1715|Barroco francés (clasicista)|barroc;clasicis
+d: [Palacio] y residencia de la corte de [Luis XIV]. La Galería de los [Espejos] une sus aposentos con los de la reina.
+f: Planta en [U] con largas alas. Fachada al jardín con piso almohadillado, principal con [columnas] y ático. En la galería, arcos con [espejos] frente a ventanas, mármoles, bronces y pinturas de [Le Brun]. [Jardines] geométricos con ejes, fuentes y [parterres].
+e: Exterior [clasicista|clasicismo], [horizontal|horizontalidad] y ordenado; interior de lujo barroco, con efectos de [luz].
+c: Símbolo de la monarquía [absoluta|absolutismo] del [Rey Sol] y modelo para otros palacios, como [La Granja]. 
+@o-apolo-dafne|Apolo y Dafne|Gian Lorenzo Bernini|1622-1625|1622 1625|Barroco italiano|barroc
+d: [Apolo] alcanza a la ninfa [Dafne], que se convierte en [laurel] para escapar de él. Tema de las Metamorfosis de [Ovidio].
+f: Grupo en [mármol]. Composición en [diagonal] y abierta; manos, pelo y paños en vuelo. Diferentes [texturas]: piel lisa, corteza, hojas.
+e: Capta el [instante|momento] de mayor intensidad, con [movimiento], [teatralidad|dramatismo] y virtuosismo técnico.
+c: Encargo del cardenal [Scipione Borghese]. La figura de Apolo recuerda al Apolo de [Belvedere]. Está en la Galería Borghese.
+@o-extasis-teresa|El éxtasis de santa Teresa|Gian Lorenzo Bernini|1647-1652|1645 1652|Barroco italiano|barroc
+d: Un [ángel] va a clavar una [flecha|dardo] en el corazón de [santa Teresa], según relata ella misma.
+f: Grupo de [mármol] y bronce dorado en la [capilla Cornaro], en Santa Maria della [Vittoria]. Composición [diagonal], pliegues agitados y luz natural desde una ventana [oculta|escondida] sobre rayos dorados.
+e: Unión de arquitectura, escultura y luz: [teatralidad], emoción y sensación de [ingravidez|flotar]. Los donantes miran desde palcos.
+c: Expresa la mística y la [Contrarreforma]: la fe entra por los [sentidos|emoción].
+@o-vocacion-mateo|La vocación de san Mateo|Caravaggio|1599-1600|1599 1600|Barroco italiano, naturalismo tenebrista|barroc;tenebris;naturalis
+d: [Cristo], acompañado de san Pedro, llama a [Mateo], recaudador de [impuestos], que está contando dinero.
+f: [Óleo] sobre [lienzo]. Interior oscuro atravesado por un rayo de luz [diagonal] que sigue la mano de Cristo. Figuras de tamaño natural en primer plano.
+e: [Tenebrismo]: fuerte contraste de [luz] y sombra. [Naturalismo]: personajes vulgares con ropa de la [época|contemporánea].
+c: Para la capilla Contarelli de [San Luis de los Franceses]. Acerca lo sagrado al [pueblo], como pedía la [Contrarreforma]. Influyó en [Ribera], Velázquez y Rembrandt.
+@o-tres-gracias|Las tres Gracias|Pedro Pablo Rubens|1630-1635|1630 1639|Barroco flamenco|barroc
+d: Las hijas de [Zeus], diosas de la alegría y la belleza, enlazadas en [corro|círculo|danza].
+f: [Óleo] sobre [tabla]. Composición cerrada y rítmica por los brazos y el velo. Color [cálido] y luminoso, [pincelada] suelta y piel con reflejos nacarados.
+e: Barroco flamenco: [sensualidad], cuerpos [opulentos|carnosos|voluminosos], movimiento suave y dominio del [color], aprendido de [Tiziano].
+c: Tema [mitológico|mitología] tratado con alegría de vivir. Una de ellas recuerda a su esposa, [Helena Fourment]. Lo compró [Felipe IV]; está en el Prado.
+@o-ronda-noche|La ronda de noche|Rembrandt|1642|1639 1642|Barroco holandés|barroc
+d: [Retrato] de grupo de una compañía de la [milicia] de Ámsterdam que se pone en marcha con su [capitán].
+f: [Óleo] sobre [lienzo] de gran formato. Composición con [diagonales] de lanzas y mosquetes. [Claroscuro] dorado, pincelada [suelta|empastada] y focos de luz en el teniente y la niña.
+e: Convierte el retrato colectivo en una escena de [acción|movimiento]; la luz es [subjetiva|irreal], no como la de [Caravaggio].
+c: Encargo de una sociedad [burguesa|burguesía] y [protestante]. En realidad es de [día]: el barniz la oscureció.
+@o-joven-perla|La joven de la perla|Johannes Vermeer|c. 1665|1660 1667|Barroco holandés|barroc
+d: Muchacha con [turbante] que se gira y mira al [espectador]. No es un retrato, sino un estudio de rostro ([tronie]).
+f: [Óleo] sobre [lienzo]. Fondo [oscuro|negro], [luz] lateral suave, armonía de [azul] y amarillo. Contornos fundidos; la perla se resuelve con dos toques de [blanco].
+e: Barroco holandés íntimo: [serenidad|silencio|calma], estudio de la [luz] y calidad de las telas.
+c: Pintura de formato pequeño para una clientela [burguesa|burguesía]. Vermeer trabajó en [Delft] y pudo usar la [cámara oscura].
+@o-obradoiro|Fachada del Obradoiro|Fernando de Casas Novoa|1738-1750|1738 1750|Barroco español|barroc;churrigueresc
+d: Fachada occidental de la catedral de [Santiago], que protege el [Pórtico de la Gloria].
+f: [Granito]. Cuerpo central con grandes [ventanales|vidrieras] y remate escalonado, entre dos torres que repiten la forma. Columnas superpuestas, volutas y [estatuas] del apóstol.
+e: Barroco por la [verticalidad], el [claroscuro], la decoración abundante y el efecto de [retablo] y telón [escenográfico|teatral].
+c: Da al templo [románico] una imagen triunfal, meta del [peregrino]. Se levanta sobre la gran [escalera|escalinata] del siglo XVII.
+@o-hospicio-san-fernando|Portada del Hospicio de Madrid|Pedro de Ribera|1721-1726|1721 1729|Barroco español, churrigueresco|barroc;churrigueresc
+d: Portada del antiguo [hospicio] de pobres, hoy Museo de [Historia] de Madrid.
+f: Piedra sobre fachada sencilla de [ladrillo]. Portada-[retablo] con [estípites], cortinajes, guirnaldas y óculos; en la hornacina, [san Fernando] recibe las llaves de Sevilla.
+e: [Churrigueresco]: la decoración [oculta|cubre] la estructura, con gran [movimiento] y [claroscuro].
+c: Muestra el barroco [castizo] frente al gusto francés e italiano de los [Borbones]. Los ilustrados la criticaron por su [exceso].
+@o-piedad-fernandez|Piedad (Sexta Angustia)|Gregorio Fernández|1616|1616 1619|Barroco español, escuela castellana|barroc;castellan;imaginer
+d: La [Virgen], con el brazo alzado, sostiene a [Cristo] muerto; a los lados estaban los dos [ladrones].
+f: Talla en [madera] [policromada|policromía]. Composición [diagonal]; pliegues [quebrados|rígidos|angulosos], cuerpo anatómico y [postizos] para dar realismo.
+e: Escuela [castellana|Valladolid]: [realismo], dolor expresado sin suavizar y sangre visible para [conmover].
+c: [Paso procesional|procesión|Semana Santa] encargado por una cofradía de Valladolid. Arte de la [Contrarreforma] dirigido al [pueblo].
+@o-magdalena-mena|Magdalena penitente|Pedro de Mena|1664|1664 1664|Barroco español, escuela andaluza|barroc;andaluz;granadin;imaginer
+d: María [Magdalena], arrepentida, contempla un [crucifijo] con la mano en el pecho.
+f: Talla en [madera] [policromada|policromía]. Figura [vertical] vestida con una [estera|palma|esparto], pelo en mechones y colores sobrios. 
+e: Barroco contenido: [emoción] interior y recogida, no grandilocuente; gran [realismo] en telas, pies y rostro.
+c: Encargo de los [jesuitas] de Madrid. Invita a la [penitencia], tema de la [Contrarreforma]. Mena fue discípulo de [Alonso Cano].
+@o-patizambo|El patizambo|José de Ribera|1642|1642 1642|Barroco español, naturalismo|barroc;naturalis
+d: Niño [mendigo] con el pie deforme que sonríe al espectador; lleva un [papel] en el que pide [limosna] «por amor de Dios».
+f: [Óleo] sobre [lienzo]. Figura monumental vista desde [abajo|punto de vista bajo], recortada sobre un [cielo] claro. Ocres y pardos, pincelada densa.
+e: [Naturalismo]: no oculta la pobreza ni la deformidad, pero da al niño [dignidad]. Ha dejado atrás el [tenebrismo] inicial.
+c: Pintado en [Nápoles]. Puede leerse como llamada a la [caridad] católica. Está en el [Louvre].
+@o-agnus-dei|Agnus Dei|Francisco de Zurbarán|c. 1635-1640|1635 1640|Barroco español, tenebrismo|barroc;tenebris;naturalis
+d: Un [cordero] con las patas [atadas] sobre una mesa, visto de cerca.
+f: [Óleo] sobre [lienzo]. Composición muy [simple|sencilla], fondo [negro|oscuro], luz [lateral] que modela el volumen y pincelada que imita la [lana].
+e: [Tenebrismo] y [naturalismo] extremo, con aire de [bodegón]; silencio y sencillez propios del pintor.
+c: El animal es [símbolo] de [Cristo] y de su [sacrificio]. Zurbarán trabajó sobre todo para [monasterios|órdenes religiosas|conventos]. Está en el Prado.
+@o-aguador|El aguador de Sevilla|Diego Velázquez|c. 1620|1618 1623|Barroco español, etapa sevillana|barroc;tenebris;naturalis
+d: Un viejo [aguador] ofrece una copa a un [niño]; al fondo bebe otro hombre.
+f: [Óleo] sobre [lienzo]. Luz [lateral] intensa, fondo oscuro, ocres y pardos. [Texturas|calidades] del barro, las gotas de agua y el vidrio con [higo].
+e: [Tenebrismo] y [naturalismo] de su etapa [sevillana|Sevilla], con dibujo firme y composición en espiral.
+c: Escena de [género|cotidiana] que quizá alude a las tres [edades]. Da nobleza a gente [humilde|pobre].
+@o-rendicion-breda|La rendición de Breda (Las lanzas)|Diego Velázquez|1634-1635|1634 1635|Barroco español|barroc
+d: Justino de [Nassau] entrega las llaves de la ciudad a Ambrosio [Spínola], que le impide [arrodillarse|humillarse].
+f: [Óleo] sobre [lienzo]. Dos grupos en torno a la [llave], centro del cuadro; [lanzas] verticales a la derecha y [caballo] en escorzo. Paisaje con [perspectiva aérea] y tonos plateados.
+e: Pincelada [suelta], aire entre las figuras y [naturalismo] en los rostros, sin alegorías.
+c: Pintado para el [Salón de Reinos] del Buen Retiro, como [propaganda] de [Felipe IV]. Destaca la [clemencia] del vencedor.
+@o-meninas|Las meninas|Diego Velázquez|1656|1656 1656|Barroco español|barroc
+d: La infanta [Margarita] con sus damas, en el taller del palacio; [Velázquez] pinta y los reyes se reflejan en un [espejo].
+f: [Óleo] sobre [lienzo]. [Perspectiva] lineal y [aérea], con planos alternos de luz y sombra hasta la [puerta] abierta. [Pincelada] suelta que se compone a distancia.
+e: Culmina el Barroco: [naturalismo], instante captado y un [juego|ambigüedad] de miradas que incluye al [espectador].
+c: Defiende la [nobleza] de la pintura y del pintor, que luce la cruz de [Santiago]. [Picasso] hizo su propia serie; influyó en Goya y [Manet].
+@o-hilanderas|Las hilanderas (La fábula de Aracne)|Diego Velázquez|c. 1655-1660|1655 1660|Barroco español|barroc
+d: En primer plano, unas mujeres [hilan]; al fondo, la diosa [Atenea|Minerva] castiga a [Aracne] ante un tapiz.
+f: [Óleo] sobre [lienzo]. Dos espacios con [luz] distinta. [Pincelada] muy suelta; la [rueca|rueda] gira y no se ven sus radios. [Perspectiva aérea].
+e: Barroco maduro: el [mito|mitología] se esconde tras una escena [cotidiana], con sensación de [movimiento].
+c: Tema de [Ovidio]. El tapiz copia El rapto de Europa de [Tiziano]: reivindica la pintura como arte [noble|liberal]. Anticipa el [Impresionismo].
+@o-ninos-dados|Niños jugando a los dados|Bartolomé Esteban Murillo|c. 1665-1675|1665 1675|Barroco español|barroc
+d: Dos niños [pobres] de la calle juegan a los [dados] mientras otro come pan junto a un [perro].
+f: [Óleo] sobre [lienzo]. Composición [triangular|diagonal], luz [cálida] y dorada, pincelada [vaporosa|suave|suelta] y colores terrosos.
+e: [Naturalismo] amable: hay harapos, pero también [ternura]. Se aleja del [tenebrismo].
+c: Escena de [género] para comerciantes [flamencos] de [Sevilla], ciudad golpeada por la [peste] de 1649. Está en [Múnich].
+@o-puerta-alcala|Puerta de Alcalá|Francesco Sabatini|1769-1778|1769 1778|Neoclasicismo (con elementos barrocos)|neoclasic
+d: Puerta [monumental] de Madrid que celebra la entrada en la ciudad de [Carlos III].
+f: [Granito] y piedra blanca. [Cinco vanos|cinco]: tres [arcos de medio punto|arcos] y dos adintelados. Columnas [jónicas|jónico] y pilastras, [ático] con inscripción, trofeos y escudo.
+e: Recupera el [arco de triunfo] [romano|Roma], con [simetría] y claridad; la decoración escultórica aún es algo [barroca].
+c: Obra del reformismo [ilustrado|Ilustración], que embellece la capital. Suele considerarse el primer arco de triunfo levantado en Europa desde Roma, anterior a la de [Brandeburgo] y al arco de París.
+@o-museo-prado|Museo del Prado|Juan de Villanueva|1785-1819|1785 1819|Neoclasicismo|neoclasic
+d: Edificio pensado como gabinete de [Ciencias Naturales|Historia Natural]; desde 1819, [museo] de pintura.
+f: Planta [alargada|longitudinal] con tres cuerpos unidos por [galerías]. [Granito] y [ladrillo]. Pórtico central [toscano|dórico] sin frontón y galería [jónica|jónico]; en un extremo, una [rotonda] con cúpula.
+e: Neoclásico: [simetría], [horizontalidad], [sobriedad] y uso correcto de los órdenes.
+c: Encargo de [Carlos III] dentro del programa [ilustrado|Ilustración] del Salón del Prado. [Fernando VII] lo abrió como museo.
+@o-eros-psique|Eros y Psique|Antonio Canova|1787-1793|1787 1793|Neoclasicismo|neoclasic
+d: [Eros|Cupido], alado, despierta con un beso a [Psique].
+f: Grupo en [mármol] blanco muy [pulido]. Composición en [aspa|X] formada por las alas y los cuerpos; los brazos trazan un [círculo] en torno a las cabezas.
+e: Neoclásico por el tema [mitológico|mitología], la belleza [idealizada|ideal] y la [serenidad|contención]; la delicadeza y el sentimiento anuncian el [Romanticismo].
+c: Tema de [Apuleyo]. Responde al gusto por la [Antigüedad] avivado por [Pompeya] y [Winckelmann]. Está en el Louvre.
+@o-juramento-horacios|El juramento de los Horacios|Jacques-Louis David|1784|1784 1785|Neoclasicismo|neoclasic
+d: Tres hermanos [romanos|Roma] juran ante su [padre] vencer o morir; las [mujeres] lloran a la derecha.
+f: [Óleo] sobre [lienzo]. Composición [simétrica|equilibrada] en tres grupos bajo [tres arcos|arcos]; las espadas en el centro. Predomina el [dibujo], con luz clara y colores sobrios.
+e: Neoclásico: tema [antiguo|clásico|histórico], figuras como [relieves|esculturas], fondo austero. Rectas para los hombres, curvas para ellas.
+c: Defiende el [deber|patria|virtud] por encima de la familia. Pintado antes de la [Revolución], se leyó después en clave [revolucionaria].
+@o-familia-carlos-iv|La familia de Carlos IV|Francisco de Goya|1800-1801|1800 1801|Goya (entre Neoclasicismo y Romanticismo)|goya;neoclasic;romantic;prerromantic
+d: [Retrato] colectivo de los reyes, sus hijos y otros parientes. [Goya] se incluye al fondo, pintando.
+f: [Óleo] sobre [lienzo]. Figuras en [friso|fila], sin apenas profundidad. [Pincelada] suelta y brillante en [joyas|telas], tonos cálidos y luz lateral.
+e: Retrato [realista|realismo] y de gran penetración [psicológica|psicológico], sin [idealizar|idealización].
+c: Homenaje a [Las meninas|Velázquez]. La reina [María Luisa] ocupa el centro. Se ha discutido si hay [crítica]; el rey lo aceptó. Está en el Prado.
+@o-tres-mayo|El tres de mayo en Madrid (Los fusilamientos)|Francisco de Goya|1814|1814 1814|Goya, Romanticismo|goya;romantic
+d: Soldados [franceses] fusilan de noche a los [madrileños|patriotas] que se alzaron el [2 de mayo].
+f: [Óleo] sobre [lienzo]. Dos grupos enfrentados: pelotón sin [rostro|anónimo] y víctimas. Un [farol] ilumina al hombre de la [camisa blanca]. Pincelada [suelta], tonos oscuros y rojo de sangre.
+e: Romántico por la [expresividad|dramatismo] y el tema nacional; anticipa el [Expresionismo].
+c: El brazo en [cruz] y la herida en la mano recuerdan a [Cristo]. Denuncia la [violencia|barbarie] de la guerra. Influyó en [Manet] y en el Guernica de [Picasso].
+@o-saturno|Saturno devorando a un hijo|Francisco de Goya|1820-1823|1819 1823|Goya, pinturas negras|goya;negras;romantic
+d: El dios [Saturno] devora a uno de sus [hijos] por miedo a que lo destronen.
+f: Pintura mural al [óleo] sobre [yeso], pasada a lienzo. Figura que surge de un fondo [negro], paleta de [ocres] y negros con rojo. Pincelada [violenta|gruesa|empastada] y formas deformadas.
+e: Pertenece a las [pinturas negras]: rompe con la belleza [clásica] y anticipa el [Expresionismo].
+c: Decoraba la [Quinta del Sordo]. Se interpreta como imagen del [tiempo], de la [vejez|muerte] o del [absolutismo] de Fernando VII. 
+@o-balsa-medusa|La balsa de la Medusa|Théodore Géricault|1818-1819|1818 1819|Romanticismo francés|romantic
+d: [Náufragos|naufragio] de la fragata Medusa, abandonados en una balsa, creen ver un [barco] en el horizonte.
+f: [Óleo] sobre [lienzo] de enorme formato. Dos [pirámides|pirámide|piramidal] y una fuerte [diagonal] que asciende de los muertos a la [esperanza]. [Claroscuro] y tonos terrosos.
+e: Romántico por el [dramatismo], el [movimiento] y la fuerza de la [naturaleza]; los cuerpos deben mucho a [Miguel Ángel].
+c: Hecho [contemporáneo|real] tratado como pintura de historia. Fue una [crítica] al gobierno francés por designar a un capitán incompetente. Influyó en [Delacroix].
+@o-libertad-pueblo|La Libertad guiando al pueblo|Eugène Delacroix|1830|1830 1830|Romanticismo francés|romantic
+d: Una mujer, [alegoría] de la [Libertad], con gorro frigio y [bandera] tricolor, guía a los revolucionarios sobre una [barricada].
+f: [Óleo] sobre [lienzo]. Composición [piramidal|triangular] sobre los muertos del primer plano. Predomina el [color] sobre el dibujo; pincelada [suelta], humo y luz dramática.
+e: Romántico por la [pasión|emoción], el [movimiento] y el tema político contemporáneo.
+c: Representa la revolución de [julio] de [1830] contra [Carlos X]. Une a [burgueses|burguesía] y obreros. Está en el Louvre.
+@o-lluvia-vapor|Lluvia, vapor y velocidad|William Turner|1844|1844 1844|Romanticismo inglés|romantic
+d: Un [tren] cruza un [puente] sobre el Támesis bajo la lluvia.
+f: [Óleo] sobre [lienzo]. [Diagonal] del puente en perspectiva muy marcada. Formas [disueltas|diluidas|difuminadas] en luz y [atmósfera]; empastes y [veladuras], amarillos y azules.
+e: Romántico por el poder de la [naturaleza] y la [subjetividad|sublime]; el color y la luz anticipan el [Impresionismo].
+c: Imagen de la [Revolución Industrial|industrialización|progreso] y de la velocidad moderna. Una [liebre] corre delante de la máquina. [Monet] conoció su obra en Londres.
+@o-angelus|El Ángelus|Jean-François Millet|1857-1859|1857 1859|Realismo francés|realis
+d: Dos [campesinos] interrumpen la cosecha de [patatas] para [rezar|oración] al atardecer.
+f: [Óleo] sobre [lienzo]. Dos figuras [verticales|monumentales] recortadas en una llanura de horizonte alto. Tonos [terrosos|ocres] y luz de [atardecer|ocaso] que deja los rostros en sombra.
+e: [Realismo]: gente [humilde|trabajadora] sin idealizar, pero tratada con [dignidad] y casi religiosidad.
+c: Millet perteneció a la escuela de [Barbizon]. Muestra el mundo [rural] frente a la [industrialización]. Influyó en [Van Gogh] y obsesionó a [Dalí].
+@o-entierro-ornans|Un entierro en Ornans|Gustave Courbet|1849-1850|1849 1850|Realismo francés|realis
+d: [Funeral|entierro] en el [pueblo] natal del pintor, con vecinos, clero y la [fosa] en primer término.
+f: [Óleo] sobre [lienzo] de gran formato. Figuras de tamaño natural en [friso|horizontal], bajo un horizonte de rocas. Paleta [oscura|negros|sobria] y pincelada densa.
+e: [Realismo]: retrata a gente [corriente|común|vulgar] sin embellecer ni dar un mensaje [heroico].
+c: Causó [escándalo] en el [Salón]: usaba el tamaño de la pintura de [historia] para un hecho vulgar. Coincide con la revolución de [1848].
+@o-crystal-palace|Palacio de Cristal de Londres|Joseph Paxton|1851|1851 1851|Arquitectura del hierro y el cristal|hierro;industrial
+d: Pabellón de la [Exposición Universal] de [Londres] de 1851, hoy desaparecido.
+f: Estructura de [hierro] y [vidrio|cristal] con piezas [prefabricadas] montadas en meses. Planta basilical escalonada con [crucero] cubierto por bóveda de cañón transparente; espacio [diáfano].
+e: Nueva arquitectura de [ingenieros]: estructura a la vista, [modulación|módulos], ligereza y luz, sin estilos del pasado.
+c: Fruto de la [Revolución Industrial] y escaparate del Imperio [británico]. Paxton partió de los [invernaderos]. Se quemó en [1936].
+@o-torre-eiffel|Torre Eiffel|Gustave Eiffel|1887-1889|1887 1889|Arquitectura del hierro|hierro;industrial
+d: Torre levantada como entrada a la [Exposición Universal] de [París] de 1889, centenario de la [Revolución].
+f: Unos 300 m de [hierro] pudelado con piezas [prefabricadas] unidas por [remaches|roblones]. Cuatro pilares curvos que se unen en altura, tres plataformas; vigas en [celosía] que dejan pasar el [viento].
+e: Belleza de la [estructura] desnuda, sin revestir: técnica e [ingeniería] por encima de la decoración.
+c: Los artistas [protestaron|rechazo|críticas]; debía desmontarse, pero se salvó por su uso para la [radio|telecomunicaciones]. Símbolo del [progreso] y de París.
+@o-sagrada-familia|Sagrada Familia|Antoni Gaudí|desde 1882|1882 1926|Modernismo catalán|modernis
+d: Templo [expiatorio] de Barcelona dedicado a la familia de Jesús.
+f: Planta de [cruz latina] con cinco naves. Columnas [inclinadas] que se ramifican como [árboles], arcos [parabólicos|catenarios], bóvedas [hiperboloides] y torres muy altas. Piedra y [trencadís].
+e: Modernismo personal: formas [orgánicas|naturaleza], [curva] y simbolismo, con estructura de raíz [gótica] que evita los [arbotantes].
+c: Gaudí le dedicó más de cuarenta años y murió en 1926. Las fachadas cuentan [Nacimiento], Pasión y Gloria: «Biblia de piedra». Refleja la [burguesía] y la religiosidad catalanas.
+@o-burgueses-calais|Los burgueses de Calais|Auguste Rodin|1884-1889|1884 1895|Escultura de finales del siglo XIX (Rodin)|rodin;impresionis;realis;simbolis
+d: Seis ciudadanos se entregan con una [soga] al cuello y las [llaves] de la ciudad al rey [inglés] para salvar a Calais, en la guerra de los [Cien Años].
+f: Grupo en [bronce]. Seis figuras [separadas|aisladas|independientes], sin centro ni pirámide. Superficie [rugosa|inacabada|vibrante] que rompe la luz; manos y pies [grandes|exagerados].
+e: [Expresividad] y análisis [psicológico|psicología] de cada personaje. Modelado cercano al [Impresionismo], con herencia de [Miguel Ángel] y de Donatello.
+c: Muestra la angustia y no el [heroísmo] habitual. Rodin lo quería a ras de [suelo], sin pedestal, para acercarlo al público.
+@o-pensador|El pensador|Auguste Rodin|1880-1904|1880 1904|Escultura de finales del siglo XIX (Rodin)|rodin;impresionis;realis;simbolis
+d: Hombre [desnudo], sentado y [concentrado|pensando], con la barbilla sobre la [mano].
+f: [Bulto redondo] en [bronce]. Composición [cerrada] y en torsión: el codo derecho se apoya en la pierna [izquierda]. Superficie [rugosa|vibrante] con juegos de [luz].
+e: La [tensión] muscular expresa el esfuerzo mental. Herencia de [Miguel Ángel] y del Torso de Belvedere.
+c: Nació para La [Puerta del Infierno] como imagen de [Dante]. Se amplió y se hizo independiente: símbolo de la [filosofía|pensamiento].
+@o-almuerzo-hierba|El almuerzo sobre la hierba|Édouard Manet|1863|1863 1863|Precedente del Impresionismo (entre Realismo e Impresionismo)|impresionis;realis;manet
+d: Una mujer [desnuda] mira al espectador junto a dos hombres [vestidos] en un bosque; otra se baña al fondo.
+f: [Óleo] sobre [lienzo]. Grupo [triangular] y [bodegón] en primer término. Luz frontal, colores [planos] con fuertes contrastes y poca [profundidad|perspectiva].
+e: Moderno por la [mancha] plana, sin medias tintas, y por tratar un desnudo [contemporáneo], sin excusa [mitológica].
+c: Rechazado en el Salón, provocó [escándalo] en el [Salón de los Rechazados]. Cita a [Tiziano|Giorgione] y a Rafael. Punto de partida del [Impresionismo].
+@o-impresion-sol|Impresión, sol naciente|Claude Monet|1872|1872 1873|Impresionismo|impresionis
+d: El puerto de [Le Havre] al [amanecer], con barcas y el sol entre la niebla.
+f: [Óleo] sobre [lienzo]. [Pincelada] rápida, corta y visible. Contraste de [naranja] y azul, [complementarios]; formas apenas [abocetadas|esbozadas] y [reflejos] en el agua.
+e: Capta el [instante|fugaz] y los efectos de la [luz] y la atmósfera, pintando al [aire libre]; el tema importa poco.
+c: Un crítico tomó el título para burlarse, y dio [nombre] al movimiento en la exposición de [1874]. Influyen la [fotografía] y la estampa [japonesa].
+@o-moulin-galette|Baile en el Moulin de la Galette|Pierre-Auguste Renoir|1876|1876 1876|Impresionismo|impresionis
+d: Tarde de domingo en un [baile] popular de [Montmartre], con amigos del pintor.
+f: [Óleo] sobre [lienzo]. Multitud en [diagonal], encuadre [cortado|fotográfico]. Pincelada [suelta] y manchas de luz que se filtran entre los [árboles]; [sombras] azuladas y de color.
+e: Impresionista por la [luz] cambiante, el [instante] y la vida moderna; Renoir pone el acento en la [figura humana|figuras].
+c: Imagen alegre del [ocio] de la [París] de fin de siglo. Está en el Museo de [Orsay].
+@o-clase-baile|La clase de baile|Edgar Degas|1873-1876|1873 1876|Impresionismo|impresionis
+d: [Bailarinas] descansan o ensayan ante su [maestro].
+f: [Óleo] sobre [lienzo]. Punto de vista [alto|elevado] y descentrado, [diagonal] del suelo, figuras [cortadas|encuadre]. [Dibujo] cuidado y luz de [interior|artificial].
+e: Impresionista por el [instante] y el encuadre de [fotografía] y estampa [japonesa]; se distingue por el [dibujo] y por preferir los interiores.
+c: Muestra el [trabajo|esfuerzo|cansancio] que hay detrás del espectáculo. Degas trató también carreras de [caballos] y bañistas.
+@o-la-cuna|La cuna|Berthe Morisot|1872|1872 1872|Impresionismo|impresionis
+d: [Edma], hermana de la pintora, vela el sueño de su [hija].
+f: [Óleo] sobre [lienzo]. [Diagonal] que une la mirada de la madre y el bebé; el [velo] transparente de la cuna. Pincelada [suelta], [blancos] con matices azules y rosas.
+e: Impresionista por la [luz], la pincelada y la escena de la [vida cotidiana|cotidiana].
+c: Trata la [intimidad] y la [maternidad], espacios al alcance de una pintora [burguesa]. Se mostró en la primera exposición de [1874]. Está en [Orsay].
+@o-ninos-playa|Niños en la playa|Joaquín Sorolla|1910|1909 1910|Luminismo español (cercano al Impresionismo)|luminis;impresionis
+d: Tres [niños] desnudos tumbados en la [orilla] de una playa de [Valencia].
+f: [Óleo] sobre [lienzo]. Punto de vista [alto], sin [horizonte]. Pincelada [larga|suelta], [reflejos] en la arena mojada y sombras [malvas|violetas|de color].
+e: [Luminismo]: la [luz] del [Mediterráneo] modela los cuerpos; pintura al [aire libre], aunque con más dibujo que los franceses.
+c: Imagen optimista frente a la España sombría de la generación del [98]. Éxito internacional; decoró la [Hispanic Society] de Nueva York. Está en el Prado.
+@o-grande-jatte|Tarde de domingo en la isla de la Grande Jatte|Georges Seurat|1884-1886|1884 1886|Neoimpresionismo o puntillismo|puntillis;neoimpresionis;divisionis;postimpresionis
+d: Gente de distintas clases pasa el [domingo] junto al [Sena].
+f: [Óleo] sobre [lienzo]. Pequeños [puntos] de color puro que se funden en la [retina|mezcla óptica]. Composición [geométrica] de verticales y horizontales; figuras [rígidas|estáticas], de perfil o de frente.
+e: Aplica la [ciencia|científico] del color de [Chevreul]. Frente al instante impresionista, busca [orden|permanencia] y monumentalidad.
+c: Retrata el [ocio] [burgués|burguesía] con distancia. Se expuso en la última muestra impresionista ([1886]). Seguidor: [Signac].
+@o-jugadores-cartas|Los jugadores de cartas|Paul Cézanne|1890-1895|1890 1895|Postimpresionismo|postimpresionis
+d: Dos [campesinos] concentrados en una partida de [cartas].
+f: [Óleo] sobre [lienzo]. Composición [simétrica], con la [botella] como eje. Volúmenes [geométricos] (cilindros, conos), pincelada [constructiva|ordenada] y tonos [ocres|tierras] y azules.
+e: Busca la [estructura|solidez] bajo la apariencia: el [color] construye la forma y hay varios [puntos de vista].
+c: Reacción a lo fugaz del [Impresionismo]. Cézanne, en la [Provenza], abre el camino al [Cubismo].
+@o-noche-estrellada|La noche estrellada|Vincent van Gogh|1889|1889 1889|Postimpresionismo|postimpresionis
+d: Cielo nocturno en torbellino sobre un [pueblo], con un [ciprés] en primer plano.
+f: [Óleo] sobre [lienzo]. Pincelada [empastada|gruesa|espesa] en [espirales|curvas|ondulante]. Contraste de [azul] y [amarillo]; el ciprés y la [aguja] de la iglesia unen tierra y cielo.
+e: El color y la línea expresan [emociones|sentimientos|subjetividad], no la realidad: anticipa el [Expresionismo].
+c: Pintada en el [sanatorio|hospital|manicomio] de [Saint-Rémy]. Influencia de la estampa [japonesa]. Está en el [MoMA] de Nueva York.
+@o-vision-sermon|La visión después del sermón|Paul Gauguin|1888|1888 1888|Postimpresionismo, sintetismo|postimpresionis;sintetis;simbolis
+d: Mujeres [bretonas] imaginan la lucha de [Jacob] con el [ángel] tras oír el sermón.
+f: [Óleo] sobre [lienzo]. Fondo [rojo] irreal, colores [planos] con contorno oscuro ([cloisonismo]), sin sombras ni [perspectiva] tradicional. El [árbol] en diagonal separa realidad y visión.
+e: [Color] arbitrario y [simbólico|simbolismo]; simplifica las formas. Influencia de la estampa [japonesa] y las [vidrieras].
+c: Pintada en [Pont-Aven]. Gauguin busca lo [primitivo] y lo espiritual, y lo llevará a [Tahití]. Influyó en los nabis y el [Fauvismo].
+@o-grito|El grito|Edvard Munch|1893|1893 1893|Expresionismo (precursor)|expresionis
+d: Una figura se tapa los oídos y [grita] en un [puente]; dos personas se alejan.
+f: [Óleo], temple y pastel sobre [cartón]. [Diagonal] de la barandilla frente a [curvas|ondulantes] del cielo y el fiordo. Rojos y naranjas contra [azules]; rostro como una [calavera].
+e: Expresionista: [deforma|deformación] formas y color para mostrar la [angustia], no la realidad exterior.
+c: Refleja la [soledad] y la crisis del hombre moderno, y la vida del pintor ([enfermedad] y muerte). Influyó en Die [Brücke].
+@o-danza-matisse|La danza|Henri Matisse|1909-1910|1909 1910|Fauvismo|fauvis;fauve
+d: Cinco figuras [desnudas] bailan en [corro|círculo].
+f: [Óleo] sobre [lienzo] de gran formato. Tres colores [planos] y puros: [rojo], [azul] y [verde]. Contornos [curvos|ondulantes], sin [perspectiva] ni modelado.
+e: Fauvismo: color [arbitrario|intenso] con valor propio, [simplificación|síntesis] de la forma y ritmo.
+c: Encargo del coleccionista ruso [Schukin], pareja de La [Música]. Expresa la [alegría|vitalidad] y mira a lo [primitivo]. Está en el [Hermitage].
+@o-senoritas-avinon|Las señoritas de Aviñón|Pablo Picasso|1907|1907 1907|Protocubismo|cubis;protocubis
+d: Cinco [prostitutas|mujeres] desnudas de un burdel de la calle Avinyó de [Barcelona], con un [bodegón] delante.
+f: [Óleo] sobre [lienzo]. Cuerpos en planos [angulosos|geométricos], fondo que se mezcla con las figuras, sin [profundidad|perspectiva]. Rosas, ocres y [azules].
+e: Rompe con la perspectiva del [Renacimiento]: combina varios [puntos de vista] en una misma figura (cara de frente, nariz de perfil).
+c: Influyen [Cézanne], la escultura [ibérica] y las [máscaras] africanas. Inicia el [Cubismo], que Picasso desarrolla con [Braque]. Está en el MoMA.
+@o-guernica|Guernica|Pablo Picasso|1937|1937 1937|Cubismo con rasgos expresionistas y surrealistas|cubis;expresionis;surrealis
+d: Denuncia del [bombardeo] de la villa vasca de Guernica por la [Legión Cóndor|aviación alemana] en la [guerra civil].
+f: [Óleo] sobre [lienzo] de casi 8 m. [Blanco], [negro] y [grises]. Composición en [triángulo|tríptico] central; [toro], [caballo], madre con el hijo muerto, guerrero caído, bombilla.
+e: Cubista por los planos y la [simultaneidad|puntos de vista] de vistas; expresionista por la [deformación] y el dolor.
+c: Encargo de la [República] para la Exposición de [París] de 1937. Volvió a España en [1981] y está en el [Reina Sofía]. Símbolo contra la [guerra].
+@o-formas-unicas|Formas únicas de continuidad en el espacio|Umberto Boccioni|1913|1913 1913|Futurismo|futuris
+d: Figura humana que [avanza|camina] con fuerza, sin [brazos] ni rasgos.
+f: Original en [yeso], fundido en [bronce] después. Superficies [curvas|aerodinámicas] y planos que se prolongan en el espacio; alternancia de [llenos y vacíos|huecos].
+e: Futurismo: representa el [movimiento] y la [velocidad], y funde la figura con el [espacio] que la rodea.
+c: Movimiento italiano fundado por [Marinetti] en 1909, que exalta la [máquina] y rechaza el [pasado]. Aun así recuerda a la [Victoria de Samotracia]. Aparece en la moneda de 20 [céntimos] italiana.
+@o-sobre-blanco|Sobre blanco II|Vasili Kandinski|1923|1923 1923|Abstracción (etapa de la Bauhaus)|abstrac
+d: Obra sin tema reconocible: [formas geométricas|formas] sobre fondo [blanco].
+f: [Óleo] sobre [lienzo]. Dos [diagonales] negras cruzadas organizan triángulos, líneas curvas y cuadrículas de [colores] vivos. Sin [perspectiva] ni gravedad.
+e: [Abstracción]: el color y la forma actúan por sí mismos, como la [música]. Frente a su etapa [lírica] de Múnich, aquí domina la [geometría].
+c: Kandinski fue pionero de la abstracción y autor de De lo [espiritual] en el arte. Enseñaba en la [Bauhaus] de Weimar.
+@o-cuadrado-negro|Cuadrado negro|Kazimir Malévich|1915|1915 1915|Suprematismo|suprematis;abstrac
+d: Un [cuadrado] negro sobre fondo [blanco]: no representa nada.
+f: [Óleo] sobre [lienzo]. Forma [geométrica|geometría] elemental, dos [colores] opuestos y bordes hechos a [mano]; superficie plana sin [profundidad].
+e: [Suprematismo]: [abstracción] radical que busca la supremacía de la [sensibilidad] pura sobre el objeto.
+c: Se mostró en la exposición 0,10 de [Petrogrado|San Petersburgo], en la esquina reservada a los [iconos]. Punto cero de la pintura; influyó en el [minimalismo].
+@o-composicion-ii|Composición II en rojo, azul y amarillo|Piet Mondrian|1930|1930 1930|Neoplasticismo (De Stijl)|neoplasticis;stijl;abstrac
+d: Obra [abstracta] formada por una [retícula] de líneas y planos de color.
+f: [Óleo] sobre [lienzo]. Líneas [negras] horizontales y verticales en [ángulo recto]. Colores [primarios] (rojo, azul y amarillo) más blanco y negro. Equilibrio [asimétrico|asimetría].
+e: [Neoplasticismo]: reduce la pintura a lo esencial y elimina la [curva], la emoción y la [naturaleza].
+c: Movimiento holandés De [Stijl], con Van [Doesburg]. Busca una armonía [universal]. Influyó en la [Bauhaus], el diseño y la moda.
+@o-fuente-duchamp|Fuente|Marcel Duchamp|1917|1917 1917|Dadaísmo|dada
+d: [Urinario] de porcelana girado y [firmado|firma] «R. Mutt».
+f: [Objeto] industrial de [porcelana], sin trabajo manual del artista: un [ready-made]. El original se [perdió|perdido] y se conocen réplicas.
+e: Dadaísmo: [provocación], [azar] e ironía. Lo que cuenta es la [idea|elección] del artista, no la belleza ni la técnica.
+c: Fue [rechazado|rechazada] en una exposición de [Nueva York]. Cuestiona qué es [arte] y quién lo decide. Origen del arte [conceptual].
+@o-persistencia-memoria|La persistencia de la memoria|Salvador Dalí|1931|1931 1931|Surrealismo|surrealis
+d: [Relojes] blandos en una playa inspirada en el cabo de [Creus]; en el centro, un rostro dormido.
+f: [Óleo] sobre [lienzo] de formato [pequeño]. Dibujo [minucioso|preciso|académico], horizonte bajo, luz limpia y [sombras] alargadas.
+e: [Surrealismo] figurativo: imágenes de [sueño|sueños|onírico] pintadas con precisión realista. Método [paranoico-crítico].
+c: Influencia de [Freud] y del [subconsciente|inconsciente]; [Breton] había fundado el movimiento en 1924. Reflexiona sobre lo relativo del [tiempo]. Está en el [MoMA].
+@o-profeta-gargallo|El profeta|Pablo Gargallo|1933|1933 1933|Escultura de vanguardia (cubismo y expresionismo)|cubis;expresionis;vanguardi
+d: Un [profeta] grita con el brazo en alto y un [bastón] en la otra mano.
+f: [Bronce] de más de 2 m. Láminas [cóncavas] y convexas con grandes [huecos|vacío] que el espectador completa; líneas [curvas].
+e: Cubista por la [descomposición|planos] y el uso del [vacío] como volumen; [expresionista|expresividad] por el gesto.
+c: Gargallo, con Julio [González] y Picasso, renueva la escultura en [metal|hierro]. Se fundió tras su [muerte]. Ejemplar en el [Reina Sofía].
+@o-bauhaus|Edificio de la Bauhaus en Dessau|Walter Gropius|1925-1926|1925 1926|Movimiento Moderno, racionalismo|racionalis;moderno;funcionalis;bauhaus;internacional
+d: Sede de la [escuela] de arte, arquitectura y [diseño]: talleres, aulas y residencia de estudiantes.
+f: Volúmenes [cúbicos|cubos|prismas] unidos según su [función], en planta [asimétrica|de aspas]. [Hormigón armado|hormigón], acero y [muro cortina] de vidrio; [cubierta plana], muros blancos.
+e: [Racionalismo]: la forma sigue a la función, sin [ornamento|decoración] y sin fachada principal.
+c: La Bauhaus unió [arte] e [industria]. La cerraron los [nazis] en 1933, y sus maestros la difundieron en [Estados Unidos].
+@o-pabellon-barcelona|Pabellón de Alemania en Barcelona|Ludwig Mies van der Rohe|1929 (reconstruido en los años 80)|1929 1929|Movimiento Moderno, racionalismo|racionalis;moderno;funcionalis;internacional
+d: Pabellón [alemán] para la [Exposición Internacional] de Barcelona de 1929.
+f: Una planta sobre [podio] de travertino. Ocho pilares de [acero] en [cruz] sostienen una cubierta [plana]. Muros independientes de [mármol], ónice y [vidrio]; dos [estanques|láminas de agua].
+e: Racionalista: [planta libre], espacio [fluido|continuo] entre dentro y fuera. Resume su lema «[menos es más]»: lujo en el material, no en el adorno.
+c: Presentaba a la Alemania de [Weimar] como país moderno. Para él diseñó la [silla] Barcelona. Desmontado en 1930, se [reconstruyó] después.
+@o-villa-saboya|Villa Saboya|Le Corbusier|1929-1931|1928 1931|Movimiento Moderno, racionalismo|racionalis;moderno;funcionalis;internacional;purismo
+d: [Vivienda] de fin de semana en [Poissy], cerca de París.
+f: Prisma blanco elevado sobre [pilotes|pilotis]. Aplica los [cinco puntos]: pilotes, [planta libre], fachada libre, [ventana corrida|ventana alargada|horizontal] y [terraza jardín|cubierta]. [Hormigón armado|hormigón]; una [rampa] une los pisos.
+e: [Racionalismo]: geometría pura, función y falta de [ornamento|decoración]. 
+c: La casa como «[máquina de habitar]». Le Corbusier ideó también el [Modulor] y la Unidad de Habitación de [Marsella]. 
+@o-casa-kaufmann|Casa de la Cascada (Casa Kaufmann)|Frank Lloyd Wright|1936-1939|1935 1939|Arquitectura orgánica|organic
+d: [Vivienda] de campo de una familia rica, construida sobre una [cascada] en [Pensilvania].
+f: Terrazas de [hormigón] en [voladizo] que se cruzan en torno a un núcleo vertical de [piedra] del lugar, la [chimenea]. Grandes [ventanales] en esquina.
+e: [Organicismo|orgánica]: el edificio se integra en la [naturaleza], con espacio interior [fluido|continuo|abierto] y contraste de horizontales y verticales.
+c: Alternativa al [racionalismo] europeo: la casa se adapta al [entorno|lugar] y al habitante. Influencia de la arquitectura [japonesa]. 
+@o-guggenheim-nueva-york|Museo Guggenheim de Nueva York|Frank Lloyd Wright|1943-1959|1943 1959|Arquitectura orgánica|organic
+d: [Museo] de arte moderno en la Quinta Avenida, frente a [Central Park].
+f: Volumen [cilíndrico|cilindro] de [hormigón] blanco que se ensancha hacia arriba. En el interior, una [rampa] en [espiral] rodea un gran vacío con luz de una [cúpula|claraboya] de vidrio.
+e: [Organicismo|orgánica]: forma inspirada en la [naturaleza] (una concha), espacio [continuo|fluido] y predominio de la [curva].
+c: Contrasta con los rascacielos [rectangulares|verticales]. Se criticó porque compite con los [cuadros|obras]. El edificio mismo se vuelve [escultura|obra de arte].
+@o-guggenheim-bilbao|Museo Guggenheim de Bilbao|Frank Gehry|1991-1997|1991 1997|Deconstructivismo|deconstructi
+d: [Museo] de arte contemporáneo junto a la [ría] de Bilbao.
+f: Volúmenes [curvos] y retorcidos revestidos de [titanio], [piedra] caliza y [vidrio], sobre estructura de [acero]. Gran [atrio] central que reparte las salas.
+e: [Deconstructivismo]: formas [fragmentadas|fragmentación] sin eje ni [simetría], de aspecto [escultórico|escultura]. Diseñado con [ordenador|informático].
+c: Motor de la [regeneración|renovación|transformación] de una ciudad [industrial] en crisis: el «efecto [Guggenheim|Bilbao]». Recuerda a un [barco].

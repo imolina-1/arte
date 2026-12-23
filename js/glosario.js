@@ -152,6 +152,22 @@ function gradeOne(e, tv, dv) {
   var tot = Math.round((st + sd) * 20) / 20;
   return { found: found, other: other, st: st, sd: sd, dr: dr, tot: tot, words: words, cands: cands };
 }
+function p1card(r, i) {
+    var g = r.g, e = r.e;
+    var termMsg = g.found ? '<span class="tag ok">término válido: ' + esc(g.found.t) + "</span>" :
+      (g.other ? '<span class="tag miss">«' + esc(g.other.t) + '» existe en el glosario (T' + g.other.tema + ") pero no está vinculado a esta obra</span>" : '<span class="tag miss">no se reconoce un término del glosario para esta obra</span>');
+    var defMsg = "";
+    if (g.found && g.dr) defMsg = (g.dr.hits.length ? "Palabras clave de la definición modelo que has usado: " + g.dr.hits.map(function (w) { return '<span class="tag ok">' + esc(w) + "</span>"; }).join("") : '<span class="tag miss">tu definición no recoge ideas clave del modelo</span>') + (g.words < 8 ? ' <span class="small">(definición muy breve)</span>' : "");
+    else if (g.dr && g.dr.maybe) defMsg = '<span class="tag miss">tu definición se parece a la de «' + esc(g.dr.maybe.t) + "», pero no escribes ese término</span>";
+    var model = g.found || g.cands[0];
+    return '<article class="res"><div class="res-h">' + A.img(e, true) + '<div><h3>' + LET[i] + ") " + esc(e.pie) + '</h3><div class="stats">' + (e.obra ? esc(e.cab) : semOf(e.id)) + " · " + esc(A.temaLabel(e.tema)) + '</div><div class="stats">Tu término: ' + (esc(r.tv) || "<em>(en blanco)</em>") + "</div></div>" +
+      A.ring(g.tot, 0.5, "0,5") + "</div>" +
+      '<div class="notes"><p><strong>Término:</strong> ' + termMsg + "</p>" + (defMsg ? "<p><strong>Definición:</strong> " + defMsg + "</p>" : "") + "</div>" +
+      '<details><summary>Definición modelo de «' + esc(model.t) + '»</summary><div class="model"><p class="justify">' + esc(model.def) + "</p>" + (model.obras.length ? "<div>" + cartelas(model.obras) + "</div>" : "") + "</div></details>" +
+      '<details><summary>Otros términos que se podían identificar en esta imagen (' + g.cands.length + ')</summary><div class="model"><p>' + A.termChips(g.cands.map(function (c) { return c.id; }), 40) + '</p><p class="small">Salen de las «Obras» que indica el glosario para cada término.</p></div></details>' +
+      '<details><summary>Tu definición</summary><div class="model"><p>' + (esc(r.dv).replace(/\n/g, "<br>") || "<em>(en blanco)</em>") + "</p></div></details></article>";
+}
+A.p1grade = gradeOne; A.p1card = p1card;
 function p1result(ev) {
   ev.preventDefault(); p1stop();
   var res = p1.items.map(function (e, i) { var tv = $("p1t" + i).value, dv = $("p1d" + i).value; return { e: e, tv: tv, dv: dv, g: gradeOne(e, tv, dv) }; });
@@ -161,21 +177,7 @@ function p1result(ev) {
   res.forEach(function (r) { A.track("p1/imagen/" + r.e.id + "/" + (r.g.found ? "termino-ok" : "termino-fallo"), "Imagen " + r.e.pie + ": " + (r.g.found ? "término identificado" : "término no identificado")); });
   var used = 18 * 60000 - (p1.end - Date.now());
   var h = '<div class="total"><div><div class="stats">Estimación de la nota</div><b>' + num(tot) + ' / 2</b></div><div class="stats">Tiempo empleado: ' + fmt(used) + " de 18:00</div>" + '<button class="btn" type="button" id="p1Again">Otro simulacro</button></div>';
-  res.forEach(function (r, i) {
-    var g = r.g, e = r.e;
-    var termMsg = g.found ? '<span class="tag ok">término válido: ' + esc(g.found.t) + "</span>" :
-      (g.other ? '<span class="tag miss">«' + esc(g.other.t) + '» existe en el glosario (T' + g.other.tema + ") pero no está vinculado a esta obra</span>" : '<span class="tag miss">no se reconoce un término del glosario para esta obra</span>');
-    var defMsg = "";
-    if (g.found && g.dr) defMsg = (g.dr.hits.length ? "Palabras clave de la definición modelo que has usado: " + g.dr.hits.map(function (w) { return '<span class="tag ok">' + esc(w) + "</span>"; }).join("") : '<span class="tag miss">tu definición no recoge ideas clave del modelo</span>') + (g.words < 8 ? ' <span class="small">(definición muy breve)</span>' : "");
-    else if (g.dr && g.dr.maybe) defMsg = '<span class="tag miss">tu definición se parece a la de «' + esc(g.dr.maybe.t) + "», pero no escribes ese término</span>";
-    var model = g.found || g.cands[0];
-    h += '<article class="res"><div class="res-h">' + A.img(e, true) + '<div><h3>' + LET[i] + ") " + esc(e.pie) + '</h3><div class="stats">' + (e.obra ? esc(e.cab) : semOf(e.id)) + " · " + esc(A.temaLabel(e.tema)) + '</div><div class="stats">Tu término: ' + (esc(r.tv) || "<em>(en blanco)</em>") + "</div></div>" +
-      A.ring(g.tot, 0.5, "0,5") + "</div>" +
-      '<div class="notes"><p><strong>Término:</strong> ' + termMsg + "</p>" + (defMsg ? "<p><strong>Definición:</strong> " + defMsg + "</p>" : "") + "</div>" +
-      '<details><summary>Definición modelo de «' + esc(model.t) + '»</summary><div class="model"><p class="justify">' + esc(model.def) + "</p>" + (model.obras.length ? "<div>" + cartelas(model.obras) + "</div>" : "") + "</div></details>" +
-      '<details><summary>Otros términos que se podían identificar en esta imagen (' + g.cands.length + ')</summary><div class="model"><p>' + A.termChips(g.cands.map(function (c) { return c.id; }), 40) + '</p><p class="small">Salen de las «Obras» que indica el glosario para cada término.</p></div></details>' +
-      '<details><summary>Tu definición</summary><div class="model"><p>' + (esc(r.dv).replace(/\n/g, "<br>") || "<em>(en blanco)</em>") + "</p></div></details></article>";
-  });
+  res.forEach(function (r, i) { h += p1card(r, i); });
   h += '<p class="disclaimer">La nota es orientativa: da 0,25 si el término escrito coincide con alguno del glosario vinculado a la obra y hasta 0,25 según las ideas clave de la definición modelo. No valora la redacción ni las ideas que no estén en el glosario; si propones un término válido que no aparece aquí, consúltalo con el profesor.</p>';
   var box = $("p1Result"); box.innerHTML = h; box.classList.remove("hidden"); $("p1Stage").classList.add("hidden");
   $("p1Again").onclick = p1gen;
