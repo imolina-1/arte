@@ -230,8 +230,8 @@ function blank(def, name) {
   var out = def;
   variants(name).forEach(function (v) {
     v = v.trim(); if (v.length < 3) return;
-    var re = new RegExp("(?<![\\p{L}])" + v.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "[\\p{L}]*", "giu");
-    out = out.replace(re, "_____");
+    var re = new RegExp("(^|[^\\p{L}])" + v.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "[\\p{L}]*", "giu");
+    out = out.replace(re, "$1_____");
   });
   return out;
 }

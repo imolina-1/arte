@@ -31,7 +31,7 @@ A.hooks.progreso = progreso;
 /* ---------- Hoja de repaso por tema (imprimible) ---------- */
 function charLine(e) {
   var seg = (e.texto.split("**Características.**")[1] || "").split("**Obras.**")[0].replace(/\*\*/g, "").replace(/\*/g, "").trim();
-  var sents = seg.split(/(?<=[.!?])\s+/); return sents.slice(0, 2).join(" ");
+  var sents = seg.replace(/([.!?])\s+/g, "$1\u0001").split("\u0001"); return sents.slice(0, 2).join(" ");
 }
 function esqShow() {
   var n = +$("esqTema").value || 1, arts = A.SEMB.filter(function (e) { return e.tema === n && !e.compl; }).sort(function (a, b) { return a.y0 - b.y0; });

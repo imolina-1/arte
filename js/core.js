@@ -72,7 +72,7 @@ A.temaPicker = function (box, max, onchange, initial) {
 };
 
 /* ---------- Enlaces entre glosario y semblanzas ---------- */
-A.short = function (s, n) { s = s || ""; var p = s.split(/(?<=\.)\s/)[0]; return (p.length > n ? p.slice(0, n - 1) + "…" : p); };
+A.short = function (s, n) { s = s || ""; var p = s.replace(/\.\s[\s\S]*$/, "."); return (p.length > n ? p.slice(0, n - 1) + "…" : p); };
 A.termChip = function (i) {
   var t = A.GLOS[i];
   return '<a class="termchip" href="#glosario?id=' + t.id + '" title="' + A.esc(A.short(t.def, 160)) + '">' + A.esc(t.t) + "</a>";
