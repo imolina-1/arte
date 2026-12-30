@@ -39,7 +39,7 @@ function build() {
     '<div class="tlh"><b>Cronología</b><div class="tlera" id="tlera" aria-live="polite"></div></div>' +
     '<div id="tlstage"></div><div id="tlsc"></div><aside id="tlpn" role="dialog" aria-label="Información de la obra"></aside>' +
     '<button class="tlnav" id="tlpv" type="button" aria-label="Anterior">‹</button><button class="tlnav" id="tlnx" type="button" aria-label="Siguiente">›</button>' +
-    '<div id="tlhint">Rueda, flechas o arrastra · pulsa una obra para ver su ficha</div><div id="tlrail" aria-hidden="true"></div>';
+    '<div id="tlhint">Rueda, flechas o arrastra, pulsa una obra para ver su ficha</div><div id="tlrail" aria-hidden="true"></div>';
   stage = $("tlstage"); rail = $("tlrail"); eraEl = $("tlera"); bgEl = $("tlbg"); pn = $("tlpn"); sc = $("tlsc"); cv = $("tlwaves"); cx = cv.getContext("2d");
   els = G.map(function (g) {
     var d = document.createElement("div"); d.className = "tli";
@@ -47,7 +47,7 @@ function build() {
     d.innerHTML = '<div class="y' + (g.lab ? " lab" : "") + (long ? " long" : "") + '">' + esc(g.lab || fy(g.y)) + "</div>" +
       '<ul class="evs">' + g.u.map(function (u) {
         var e = u.ev[0];
-        if (u.set && u.ev.length > 1) return '<li class="set"><button type="button" data-e="' + e.i + '"><span class="th stk">' + (e.o.th ? '<img src="' + esc(e.o.th) + '" alt="" loading="lazy" decoding="async" draggable="false">' : "") + '</span><span class="tx"><b>' + esc(u.set.n) + "</b><i>" + u.ev.length + " imágenes" + (u.set.s ? " · " + esc(u.set.s) : "") + "</i></span></button></li>";
+        if (u.set && u.ev.length > 1) return '<li class="set"><button type="button" data-e="' + e.i + '"><span class="th stk">' + (e.o.th ? '<img src="' + esc(e.o.th) + '" alt="" loading="lazy" decoding="async" draggable="false">' : "") + '</span><span class="tx"><b>' + esc(u.set.n) + "</b><i>" + u.ev.length + " imágenes" + (u.set.s ? ", " + esc(u.set.s) : "") + "</i></span></button></li>";
         return '<li><button type="button" data-e="' + e.i + '"><span class="th">' + (e.o.th ? '<img src="' + esc(e.o.th) + '" alt="" loading="lazy" decoding="async" draggable="false">' : "") + '</span><span class="tx"><b>' + esc(e.o.pie) + "</b>" + (e.o.nombre ? "<i>" + esc(e.o.nombre) + "</i>" : "") + "</span></button></li>";
       }).join("") + "</ul>" +
       (g.u.length > 1 ? '<div class="n">+ ' + (g.u.length - 1) + (g.u.length === 2 ? " entrada más" : " entradas más") + "</div>" : "") +
@@ -119,14 +119,14 @@ function openEv(i) {
   if (gi !== Math.round(target)) go(gi);
   var art = artistOf(o), same = EV.filter(function (x) { return x !== e && x.tema === e.tema && !(e.sib && x.u === e.u); });
   same.sort(function (a, b) { return Math.abs(a.y - e.y) - Math.abs(b.y - e.y); }); same = same.slice(0, 6).sort(function (a, b) { return a.y - b.y; });
-  var cab = (o.cab || "").split(" · "), when = cab.shift(), sub = cab.join(" · ");
+  var cab = (o.cab || "").split(" · "), when = cab.shift(), sub = cab.join(", ");
   var co = e.lab ? [] : A.SEMB.filter(function (s) { return !s.obra && s.y0 != null && s !== art && s.y0 <= e.y && (s.y1 == null ? 2026 : s.y1) >= e.y; });
   co.sort(function (a, b) { return Math.abs(a.tema - e.tema) - Math.abs(b.tema - e.tema) || a.y0 - b.y0; }); co = co.slice(0, 8);
   pn.style.setProperty("--hue", hueOf(e.tema));
   pn.innerHTML = '<button class="x" type="button" aria-label="Cerrar">×</button>' +
     (o.img ? '<button class="pimg" type="button" data-z="' + i + '" data-full="' + esc(o.img) + '" aria-label="Ampliar la imagen"><img src="' + esc(o.th || o.img) + '" alt="' + esc(o.pie) + '" draggable="false"></button>' : "") +
     (e.sib ? '<div class="strip" role="group" aria-label="Imágenes de ' + esc(e.u.set.n) + '"><div class="sh"><b>' + esc(e.u.set.n) + "</b><span>" + (e.sib.indexOf(e) + 1) + " / " + e.sib.length + '</span></div><div class="sb">' + e.sib.map(function (x) { return '<button type="button" data-e="' + x.i + '"' + (x === e ? ' aria-current="true"' : "") + ' title="' + esc(x.o.pie) + '"><img src="' + esc(x.o.th || x.o.img) + '" alt="' + esc(x.o.pie) + '" draggable="false" decoding="async"></button>'; }).join("") + "</div></div>" : "") +
-    '<div class="k">' + esc(A.temaLabel(e.tema)) + "</div><h2>" + esc(o.pie) + '</h2><div class="yr">' + esc(when) + (o.nombre ? " · " + esc(o.nombre) : "") + "</div>" +
+    '<div class="k">' + esc(A.temaLabel(e.tema)) + "</div><h2>" + esc(o.pie) + '</h2><div class="yr">' + esc(when) + (o.nombre ? ", " + esc(o.nombre) : "") + "</div>" +
     (sub ? "<h3>Estilo</h3><p class=\"sub\">" + esc(sub) + "</p>" : "") +
     (art ? '<p class="act"><a class="pbtn" href="#a-' + art.id + '">Ficha de ' + esc(art.nombre) + "</a></p>" : "") +
     (function () { var h = A.esHref(e.y, art && art.id); if (h && !art) h.t = "La España de entonces"; return h ? '<p class="act"><a class="pbtn alt" href="' + esc(h.u) + '" target="_blank" rel="noopener">' + esc(h.t) + " ↗</a></p>" : ""; })() +

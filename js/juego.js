@@ -61,7 +61,7 @@ function fxConfetti(host) {
   cv.width = W * dpr; cv.height = H * dpr; cv.setAttribute("aria-hidden", "true");
   cv.style.cssText = "position:" + (fixed ? "fixed" : "absolute") + ";left:0;top:0;width:100%;height:100%;pointer-events:none;z-index:99";
   host.appendChild(cv); var x = cv.getContext("2d"); x.scale(dpr, dpr);
-  var col = ["#b8f03a", "#6d28d9", "#17121f", "#ebddf8", "#d9a653"], P = [], i;
+  var col = ["#ffffff", "#0c5a44", "#052a20", "#dcece6", "#d9a653"], P = [], i;
   for (i = 0; i < 90; i++) { var a = (Math.random() - 0.5) * Math.PI * 0.9 - Math.PI / 2, v = 7 + Math.random() * 9; P.push({ x: W / 2 + (Math.random() - 0.5) * W * 0.3, y: H * (fixed ? 0.7 : 0.55), vx: Math.cos(a) * v, vy: Math.sin(a) * v, r: 3 + Math.random() * 4, c: col[i % col.length], rot: Math.random() * 6, vr: (Math.random() - 0.5) * 0.4 }); }
   var t0 = performance.now(), T = 2200;
   (function f(t) { var e = t - t0; x.clearRect(0, 0, W, H);
@@ -76,7 +76,7 @@ function rankUp() {
 }
 function rkShow(r, prev) {
   var d = $("rku"); if (!d) { d = document.createElement("dialog"); d.id = "rku"; d.className = "rku"; d.setAttribute("aria-label", "Nuevo rango"); document.body.appendChild(d); }
-  d.innerHTML = '<div class="rkw"><div class="rkr" aria-hidden="true"><span>' + RK_IC[r.i] + '</span></div><p class="rke">Nuevo rango</p><h2>' + esc(r.name) + "</h2>" + (prev ? '<p class="rkf">' + esc(prev) + ' <span aria-hidden="true">→</span> <b>' + esc(r.name) + "</b></p>" : "") + '<p class="jg-note">' + nf(G.xp) + " XP" + (r.next ? " · faltan " + nf(r.next[0] - G.xp) + " para «" + esc(r.next[1]) + "»" : " · rango máximo") + '</p><div class="row" style="justify-content:center;gap:10px"><button class="btn" id="rkok" type="button">Seguir</button><button class="btn ghost" type="button" data-sharep>Compartir</button></div></div>';
+  d.innerHTML = '<div class="rkw"><div class="rkr" aria-hidden="true"><span>' + RK_IC[r.i] + '</span></div><p class="rke">Nuevo rango</p><h2>' + esc(r.name) + "</h2>" + (prev ? '<p class="rkf">' + esc(prev) + ' <span aria-hidden="true">→</span> <b>' + esc(r.name) + "</b></p>" : "") + '<p class="jg-note">' + nf(G.xp) + " XP" + (r.next ? ", faltan " + nf(r.next[0] - G.xp) + " para «" + esc(r.next[1]) + "»" : ", rango máximo") + '</p><div class="row" style="justify-content:center;gap:10px"><button class="btn" id="rkok" type="button">Seguir</button><button class="btn ghost" type="button" data-sharep>Compartir</button></div></div>';
   d.onclose = function () { if (A.route.last === "inicio") renderHoy(); };
   $("rkok").onclick = function () { close(d); };
   if (d.showModal) { if (!d.open) d.showModal(); } else d.setAttribute("open", "");
@@ -144,7 +144,7 @@ function after() {
 }
 
 /* ============================================================
-   PARA HOY · sesión diaria adaptativa
+   PARA HOY, sesión diaria adaptativa
    ============================================================ */
 var FACES = A.SEMB.filter(function (e) { return e.ret && e.rth; });
 function hoyPick() {
@@ -177,21 +177,19 @@ function hoyCheck() {
 }
 function renderHoy() {
   var el = $("hoySec"); if (!el) return;
-  var S = hoyState(), P = S.P, d = S.done, n = d.filter(Boolean).length, R = 2 * Math.PI * 27, off = R * (1 - n / 4), r = rankInfo(), s = streak();
+  var S = hoyState(), P = S.P, d = S.done, n = d.filter(Boolean).length;
+  var first = d.indexOf(false);
   function row(i, ic, t, sub, btn, href) {
-    return '<li class="jg-hr' + (d[i] ? " ok" : "") + '"><span class="jg-hk" aria-hidden="true">' + (d[i] ? "✓" : ic) + '</span><div class="jg-ht"><b>' + t + "</b><small>" + sub + '</small></div><a class="btn' + (d[i] ? " ghost" : "") + ' jg-sm" href="' + href + '">' + (d[i] ? "Repetir" : btn) + "</a></li>";
+    return '<li class="hr' + (d[i] ? " ok" : "") + '"><span class="hk" aria-hidden="true">' + (d[i] ? "✓" : ic) + '</span><div class="ht"><b>' + t + "</b><small>" + sub + '</small></div><a class="btn small' + (i === first ? "" : " ghost") + '" href="' + href + '">' + (d[i] ? "Repetir" : btn) + "</a></li>";
   }
   var f = P.face;
-  el.innerHTML = '<div class="hsec-h"><h3>Para hoy</h3><span class="hsec-n">10 minutos</span></div>' +
-    '<div class="jg-card jg-hoy"><div class="jg-hoyh"><svg viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="' + n + ' de 4 tareas hechas"><circle cx="32" cy="32" r="27" class="rb"/><circle cx="32" cy="32" r="27" class="rf" style="stroke-dasharray:' + R.toFixed(1) + ";stroke-dashoffset:" + off.toFixed(1) + '"/><text x="32" y="38" text-anchor="middle">' + n + '/4</text></svg>' +
-    "<div><h4>" + (n === 4 ? "Hecho por hoy" : "Tu sesión de hoy") + "</h4><p>" + (n === 4 ? "Vuelve mañana." : "Cuatro cosas, cambian cada día y se fijan en lo que fallas. Al terminar: +" + HOY_XP + " XP y un sobre.") + "</p></div>" +
-    '<div class="jg-me"><b>' + esc(r.name) + "</b><span>" + nf(G.xp) + " XP · racha " + s + (s === 1 ? " día" : " días") + "</span></div></div>" +
-    '<ol class="jg-hol">' +
-    row(0, "1", "El artista del día", f ? esc(f.nombre) + " · " + esc(f.yl) + " · " + esc(A.temaLabel(f.tema).split(". ")[0]) : "", "Abrir", f ? "#a-" + f.id : "#semblanzas") +
-    row(1, "2", "Cinco fichas de obras", Math.min(S.fic, HOY_FIC) + " de " + HOY_FIC + " hechas · ves la obra y eliges autor", "Empezar", "#fichas") +
-    row(2, "3", "Repasa " + HOY_N + " tarjetas", Math.min(S.rep, HOY_N) + " de " + HOY_N + " hechas · las falladas vuelven antes", "Empezar", "#repaso") +
-    row(3, "4", "Refuerza el tema " + P.w, esc(A.temaName[P.w] || "") + " · " + esc(P.why) + " (" + Math.min(S.tm, HOY_TEMA) + " de " + HOY_TEMA + ")", "Practicar", "#repaso?t=" + P.w + "&m=term") +
-    "</ol></div>" + '<a id="pulsoH" hidden></a>';
+  el.innerHTML = '<div class="sech"><h2>Para hoy</h2></div><p class="hoyn">' + (n === 4 ? "Hecho. Mañana hay otras cuatro." : (n ? n + " de 4 hechas. " : "Unos 10 minutos. ") + "Al terminar las cuatro ganas " + HOY_XP + " puntos y un sobre.") + "</p>" +
+    '<ol class="hol">' +
+    row(0, "1", "Conoce a " + (f ? esc(f.nombre) : "un artista"), f ? esc(f.yl) + ". " + esc(A.temaName[f.tema] || "") : "", "Abrir", f ? "#a-" + f.id : "#semblanzas") +
+    row(1, "2", "Cinco fichas de obras", Math.min(S.fic, HOY_FIC) + " de " + HOY_FIC + " hechas. Ves la obra y eliges autor", "Empezar", "#fichas") +
+    row(2, "3", "Repasa " + HOY_N + " tarjetas", Math.min(S.rep, HOY_N) + " de " + HOY_N + " hechas", "Empezar", "#repaso") +
+    row(3, "4", "Practica el tema " + P.w, esc(A.temaName[P.w] || "") + ". " + esc(P.why) + " (" + Math.min(S.tm, HOY_TEMA) + " de " + HOY_TEMA + ")", "Practicar", "#repaso?t=" + P.w + "&m=term") +
+    '</ol><a id="pulsoH" hidden></a>';
   if (window.PULSO) PULSO.ticker($("pulsoH"));
 }
 var _inicio = A.hooks.inicio;
@@ -225,17 +223,17 @@ function statsHTML() {
     var first = pts.filter(function (v) { return v != null; })[0], vs = pts.map(function (v) { return v == null ? first : v; }), mn = Math.min.apply(null, vs), mx = Math.max.apply(null, vs), rg = Math.max(1, mx - mn);
     var X = function (j) { return 6 + j * (288 / 29); }, Y = function (v) { return 70 - ((v - mn) / rg) * 56; };
     var line = vs.map(function (v, j) { return (j ? "L" : "M") + X(j).toFixed(1) + " " + Y(v).toFixed(1); }).join("");
-    xpc = '<svg viewBox="0 0 300 84" width="100%" role="img" aria-label="Puntos de experiencia en los últimos 30 días" class="jg-xpc"><path d="' + line + "L" + X(29) + ' 76L6 76Z" class="ar"/><path d="' + line + '" class="ln"/><circle cx="' + X(29) + '" cy="' + Y(vs[29]).toFixed(1) + '" r="3"/></svg><div class="jg-xpl"><span>hace 30 días</span><span>hoy · ' + nf(G.xp) + " XP</span></div>";
+    xpc = '<svg viewBox="0 0 300 84" width="100%" role="img" aria-label="Puntos de experiencia en los últimos 30 días" class="jg-xpc"><path d="' + line + "L" + X(29) + ' 76L6 76Z" class="ar"/><path d="' + line + '" class="ln"/><circle cx="' + X(29) + '" cy="' + Y(vs[29]).toFixed(1) + '" r="3"/></svg><div class="jg-xpl"><span>hace 30 días</span><span>hoy, ' + nf(G.xp) + " XP</span></div>";
   }
   var rows = []; for (var n = 1; n <= 18; n++) { var b = G.bt[n] || [0, 0]; rows.push({ n: n, o: b[0], m: b[1], p: b[1] ? b[0] / b[1] : null }); }
   var weak = rows.filter(function (x) { return x.m >= 5; }).sort(function (a, b) { return a.p - b.p; })[0];
   var tb = rows.map(function (x) {
-    return '<li class="jg-tb' + (weak && weak.n === x.n ? " weak" : "") + '"><span class="tn">T' + x.n + '</span><span class="tt">' + esc(A.temaName[x.n] || "") + '</span><span class="tbar"><i style="width:' + (x.m ? Math.round(x.p * 100) : 0) + '%"></i></span><span class="tv">' + (x.m ? Math.round(x.p * 100) + " % · " + x.o + "/" + x.m : "—") + "</span></li>";
+    return '<li class="jg-tb' + (weak && weak.n === x.n ? " weak" : "") + '"><span class="tn">T' + x.n + '</span><span class="tt">' + esc(A.temaName[x.n] || "") + '</span><span class="tbar"><i style="width:' + (x.m ? Math.round(x.p * 100) : 0) + '%"></i></span><span class="tv">' + (x.m ? Math.round(x.p * 100) + " %, " + x.o + "/" + x.m : "—") + "</span></li>";
   }).join("");
   var nx = r.next ? Math.min(100, Math.round(100 * (G.xp - r.from) / (r.next[0] - r.from))) : 100;
   return '<section class="jg-stats" aria-label="Tu actividad"><h3 class="fi-s">Tu actividad</h3>' +
     '<div class="jg-rank"><div><small>Rango</small><b>' + esc(r.name) + '</b><span class="jg-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + nx + '"><i style="width:' + nx + '%"></i></span><em>' + (r.next ? nf(r.next[0] - G.xp) + " XP para «" + esc(r.next[1]) + "»" : "Rango máximo") + '</em></div><button class="btn ghost jg-sm" type="button" data-sharep>Compartir mi perfil</button></div>' +
-    '<div class="jg-s4"><div><b>' + nf(G.xp) + "</b><span>puntos de experiencia</span></div><div><b>" + s + "</b><span>" + (s === 1 ? "día seguido" : "días seguidos") + "</span></div><div><b>" + fmtMin(minTot()) + "</b><span>de estudio · " + fmtMin(wk) + " esta semana</span></div><div><b>" + days + "</b><span>días con actividad</span></div></div>" +
+    '<div class="jg-s4"><div><b>' + nf(G.xp) + "</b><span>puntos de experiencia</span></div><div><b>" + s + "</b><span>" + (s === 1 ? "día seguido" : "días seguidos") + "</span></div><div><b>" + fmtMin(minTot()) + "</b><span>de estudio, " + fmtMin(wk) + " esta semana</span></div><div><b>" + days + "</b><span>días con actividad</span></div></div>" +
     '<div class="jg-two"><div class="jg-card"><h4>Calendario de actividad</h4><div class="jg-hm" role="img" aria-label="Calendario de las últimas 20 semanas">' + cells + '</div><p class="jg-note">Cada casilla es un día; cuanto más oscura, más minutos de estudio. De lunes a domingo.</p></div>' +
     '<div class="jg-card"><h4>Evolución de la experiencia</h4>' + xpc + "</div></div>" +
     '<div class="jg-card" style="margin-top:14px"><h4>Aciertos por tema</h4><p class="jg-note">Cuentan tests, fichas y tarjetas.' + (weak ? " Tu punto más débil ahora: <b>tema " + weak.n + "</b> (" + Math.round(weak.p * 100) + " %). <a href=\"#repaso?t=" + weak.n + '&m=term">Repasarlo</a>' : " Con 5 respuestas en un tema, te señalo el más flojo.") + '</p><ul class="jg-tbs">' + tb + "</ul></div></section>";
@@ -393,7 +391,7 @@ function pkDeal(res) {
   PK = { res: res, n: 0, pend: res.filter(function (r) { return r.dust > 0; }).length }; ALD.act = 0; ALD.v = gd0 > 0 ? G.album.dust - gd0 : null;
   $("pkb").setAttribute("data-best", Math.max.apply(null, res.map(function (r) { return rar(r.e); })));
   $("pkb").innerHTML = '<div class="pkstage">' + (gd0 > 0 ? '<div class="pkdust" id="pkdust" aria-hidden="true">✦ <b data-dust>' + ALD.v + '</b> polvo</div>' : "") + '<div class="pkrow' + (res.lote ? " boost" : "") + (res.length === 1 ? " one" : "") + '">' + res.map(function (r, i) {
-    return '<div class="pkc g' + rar(r.e) + '" style="--i:' + i + '"><div class="fl" data-i="' + i + '" role="button" tabindex="0" aria-label="Voltear el cromo ' + (i + 1) + '"><div class="in"><div class="face back"><div class="cback"><b>A</b><i class="dots"></i><em>ARTE</em></div></div><div class="face front">' + cromo(r.e, { owned: 1, tag: "div" }) + "</div></div></div>" + (r.isNew ? '<span class="nw">¡Nuevo!</span>' : '<span class="nw rp">Repetido · +' + r.dust + " ✦</span>") + "</div>";
+    return '<div class="pkc g' + rar(r.e) + '" style="--i:' + i + '"><div class="fl" data-i="' + i + '" role="button" tabindex="0" aria-label="Voltear el cromo ' + (i + 1) + '"><div class="in"><div class="face back"><div class="cback"><b>A</b><i class="dots"></i><em>ARTE</em></div></div><div class="face front">' + cromo(r.e, { owned: 1, tag: "div" }) + "</div></div></div>" + (r.isNew ? '<span class="nw">¡Nuevo!</span>' : '<span class="nw rp">Repetido, +' + r.dust + " ✦</span>") + "</div>";
   }).join("") + '</div></div><div class="row pkact" style="justify-content:center"><button class="btn ghost" id="pkall" type="button">Voltear todos</button></div>';
   function flip(el) {
     if (el.classList.contains("on")) return; el.classList.add("on"); el.setAttribute("aria-label", "Ver grande"); PK.n++;
@@ -410,7 +408,7 @@ function pkDeal(res) {
 }
 function pkDone() {
   if (!PK) return; var nw = PK.res.filter(function (r) { return r.isNew; }).length, gd = PK.res.reduce(function (t, r) { return t + (r.dust || 0); }, 0), n = alPacks();
-  $("pkfb").innerHTML = (nw ? "<b>" + nw + (nw === 1 ? " cromo nuevo" : " cromos nuevos") + "</b>" : "Ninguno nuevo esta vez") + (gd ? " · +" + gd + " de polvo" : "") + ". Llevas " + alCount() + " de " + CARDS.length + ".";
+  $("pkfb").innerHTML = (nw ? "<b>" + nw + (nw === 1 ? " cromo nuevo" : " cromos nuevos") + "</b>" : "Ninguno nuevo esta vez") + (gd ? ", +" + gd + " de polvo" : "") + ". Llevas " + alCount() + " de " + CARDS.length + ".";
   $("pkb").querySelector(".pkact").innerHTML = (n > 0 ? '<button class="btn" id="pknext" type="button">Abrir otro sobre (' + n + ')</button>' : "") + (n >= PK_LOTE ? '<button class="btn ghost" id="pknext5" type="button">Abrir ' + PK_LOTE + " de golpe</button>" : "") + '<button class="btn ghost" id="pkend" type="button">Ver el álbum</button>';
   var x = $("pknext"); if (x) { x.onclick = pkSealed; x.focus({ preventScroll: true }); } var x5 = $("pknext5"); if (x5) x5.onclick = function () { pkSealed(); pkTear(PK_LOTE); };
   $("pkend").onclick = function () { close($("pk")); };
@@ -490,19 +488,19 @@ function craftOne(e, c) { var b = G.album; if (b.own[e.id] || b.dust < c) return
 function alCraftAsk(e) {
   var a = G.album, r = rar(e), c = COST[r];
   if (a.dust < c) { toast("Te faltan " + (c - a.dust) + " de polvo"); return; }
-  alConfirm("Forjar con polvo", "<p><b>" + esc(e.nombre) + "</b> · " + "★".repeat(r) + " " + RARN[r] + '</p><p class="jg-note">' + c + " ✦ · te quedan " + (a.dust - c) + "</p>", "Forjar", function () { craftOne(e, c); });
+  alConfirm("Forjar con polvo", "<p><b>" + esc(e.nombre) + "</b> " + "★".repeat(r) + " " + RARN[r] + '</p><p class="jg-note">' + c + " ✦, te quedan " + (a.dust - c) + "</p>", "Forjar", function () { craftOne(e, c); });
 }
 function forjaElegir(r) {
   var a = G.album, c = FORJA.elegir[r]; if (a.dust < c) { toast("Te faltan " + (c - a.dust) + " de polvo"); return; }
-  alPicker({ title: "Forjar un cromo " + RARN[r], sub: c + " ✦ · tienes " + a.dust, r: r, btn: "Forjar", ask: c + " ✦ · te quedan " + (a.dust - c), onPick: function (e) { craftOne(e, c); } });
+  alPicker({ title: "Forjar un cromo " + RARN[r], sub: c + " ✦, tienes " + a.dust, r: r, btn: "Forjar", ask: c + " ✦, te quedan " + (a.dust - c), onPick: function (e) { craftOne(e, c); } });
 }
 function forjaAzar(r) {
   var a = G.album, c = FORJA.azar[r], pool = alMiss(r); if (!pool.length) { toast("Ya los tienes todos"); return; } if (a.dust < c) { toast("Te faltan " + (c - a.dust) + " de polvo"); return; }
-  alConfirm("Forja al azar", "<p><b>Un cromo " + RARN[r] + '</b> que no tengas</p><p class="jg-note">' + c + " ✦ · te quedan " + (a.dust - c) + "</p>", "Forjar", function () { var pl = alMiss(r); if (!pl.length) return; craftOne(pl[Math.floor(Math.random() * pl.length)], c); });
+  alConfirm("Forja al azar", "<p><b>Un cromo " + RARN[r] + '</b> que no tengas</p><p class="jg-note">' + c + " ✦, te quedan " + (a.dust - c) + "</p>", "Forjar", function () { var pl = alMiss(r); if (!pl.length) return; craftOne(pl[Math.floor(Math.random() * pl.length)], c); });
 }
 function forjaSobre() {
   var a = G.album, c = FORJA.sobre; if (a.dust < c) { toast("Te faltan " + (c - a.dust) + " de polvo"); return; }
-  alConfirm("Forjar un sobre", "<p><b>Un sobre</b> de " + PK_N + ' cromos</p><p class="jg-note">' + c + " ✦ · te quedan " + (a.dust - c) + "</p>", "Forjar", function () { var b = G.album; if (b.dust < c) return; b.dust -= c; b.bonus++; b.crafted = (b.crafted || 0) + 1; save(); toast("Sobre forjado"); renderAlbum(); });
+  alConfirm("Forjar un sobre", "<p><b>Un sobre</b> de " + PK_N + ' cromos</p><p class="jg-note">' + c + " ✦, te quedan " + (a.dust - c) + "</p>", "Forjar", function () { var b = G.album; if (b.dust < c) return; b.dust -= c; b.bonus++; b.crafted = (b.crafted || 0) + 1; save(); toast("Sobre forjado"); renderAlbum(); });
 }
 /* temporadas del pase: cada una empieza de cero; sobres cada pocos niveles y cromos a elegir en el 8, 15, 22 y 25 */
 var PASS = (function () { var t = [], S = { 3: 1, 6: 1, 10: 2, 13: 1, 17: 1, 20: 2 }, P = { 8: 2, 15: 2, 22: 3, 25: 3 }; for (var n = 1; n <= PASS_N; n++) t.push(P[n] ? { n: n, k: "pick", r: P[n] } : S[n] ? { n: n, k: "pack", q: S[n] } : { n: n, k: "dust", q: 10 + 5 * Math.floor((n - 1) / 7) }); return t; })();
@@ -567,7 +565,7 @@ function passIntro() {
     if (document.querySelector("dialog[open]") || document.body.classList.contains("nav-open") || ["juegos", "album", "clasif"].indexOf(A.route.last) < 0) { setTimeout(passIntro, 4000); return; }
     var dl = $("pzi"); if (!dl) { dl = document.createElement("dialog"); dl.id = "pzi"; dl.className = "pzi"; dl.setAttribute("aria-label", "Pase de batalla"); document.body.appendChild(dl); }
     var d = passDays(S);
-    dl.innerHTML = '<form method="dialog"><span class="pz-tag">Temporada ' + S.id + "</span><h2>" + (S.id === 1 ? "Empieza el pase de batalla" : "Nuevo pase de batalla") + '</h2><p class="pzi-d">' + pFmt(S.ini) + " – " + pFmt(S.fin) + '</p><p class="pzi-c"><b>' + d + "</b> " + (d === 1 ? "día" : "días") + ' restantes</p><p class="pzi-r">' + PASS_N + " niveles · uno cada " + PASS_XP + " XP</p>" + (p.note ? '<p class="pzi-x">' + esc(p.note) + "</p>" : "") +
+    dl.innerHTML = '<form method="dialog"><span class="pz-tag">Temporada ' + S.id + "</span><h2>" + (S.id === 1 ? "Empieza el pase de batalla" : "Nuevo pase de batalla") + '</h2><p class="pzi-d">' + pFmt(S.ini) + " – " + pFmt(S.fin) + '</p><p class="pzi-c"><b>' + d + "</b> " + (d === 1 ? "día" : "días") + ' restantes</p><p class="pzi-r">' + PASS_N + " niveles, uno cada " + PASS_XP + " XP</p>" + (p.note ? '<p class="pzi-x">' + esc(p.note) + "</p>" : "") +
       '<div class="row"><button class="btn" value="go">Ver el pase</button><button class="btn ghost" value="no">Luego</button></div></form>';
     dl.onclose = function () { p.seen = S.id; p.note = ""; save(); if (dl.returnValue === "go") { ALT = "pass"; if (A.route.last === "album") renderAlbum(); else location.hash = "#album"; } };
     dl.returnValue = ""; dl.showModal(); fxConfetti(dl);
@@ -576,7 +574,7 @@ function passIntro() {
 function passStrip() {
   try {
     var ph = passPhase(); if (ph.k !== "on") return ""; var S = ph.S, l = passLvl(), rd = passRdy(), d = passDays(S);
-    return '<button type="button" class="pzs" data-go-pass="1"><span class="pzs-n" aria-hidden="true">' + l + '</span><span class="pzs-t"><b>Pase de batalla</b><small>Temporada ' + S.id + " · " + d + (d === 1 ? " día" : " días") + '</small></span><span class="' + (rd ? "pzs-b" : "pzs-g") + '">' + (rd ? rd + " por reclamar" : "Ver") + "</span></button>";
+    return '<button type="button" class="pzs" data-go-pass="1"><span class="pzs-n" aria-hidden="true">' + l + '</span><span class="pzs-t"><b>Pase de batalla</b><small>Temporada ' + S.id + ", " + d + (d === 1 ? " día" : " días") + '</small></span><span class="' + (rd ? "pzs-b" : "pzs-g") + '">' + (rd ? rd + " por reclamar" : "Ver") + "</span></button>";
   } catch (e) { return ""; }
 }
 function bindPzs(root) { [].slice.call((root || document).querySelectorAll("[data-go-pass]")).forEach(function (b) { b.onclick = function () { ALT = "pass"; if (A.route.last === "album") renderAlbum(); else location.hash = "#album"; }; }); }
@@ -595,7 +593,7 @@ function passHTML() {
   }
   return '<section class="pz-hero"><div class="pz-top"><div class="pz-id"><span class="pz-tag">Temporada ' + S.id + '</span><h2>Pase de batalla</h2><p class="pz-dt">' + pFmt(S.ini) + " – " + pFmt(S.fin) + '</p></div><div class="pz-cd"><b>' + d + "</b><span>" + (d === 1 ? "día" : "días") + "<br>restantes</span></div></div>" +
     '<div class="pz-tb" role="img" aria-label="Tiempo de la temporada"><i style="width:' + (passFrac(S) * 100).toFixed(1) + '%"></i></div>' +
-    '<div class="pz-lv"><div class="pz-n"><small>Nivel</small><b>' + l + "</b><em>/ " + PASS_N + '</em></div><div class="pz-xp"><div class="pz-xb"><i style="width:' + (full ? 100 : into / PASS_XP * 100).toFixed(1) + '%"></i></div><p>' + (full ? "Completado" : "<b>" + into + "</b> / " + PASS_XP + " XP") + (nx ? " · Nivel " + nx.n + ": " + passLbl(nx) : "") + "</p></div>" +
+    '<div class="pz-lv"><div class="pz-n"><small>Nivel</small><b>' + l + "</b><em>/ " + PASS_N + '</em></div><div class="pz-xp"><div class="pz-xb"><i style="width:' + (full ? 100 : into / PASS_XP * 100).toFixed(1) + '%"></i></div><p>' + (full ? "Completado" : "<b>" + into + "</b> / " + PASS_XP + " XP") + (nx ? ", Nivel " + nx.n + ": " + passLbl(nx) : "") + "</p></div>" +
     (rd ? '<button class="btn pz-claim" id="passall" type="button">Reclamar ' + rd + "</button>" : "") + "</div></section>" +
     (p.pend.length ? '<div class="pz-pend"><span class="pz-tag y">Por elegir</span>' + p.pend.map(function (r, i) { return '<button type="button" class="btn jg-sm" data-pp="' + i + '">' + stars(r) + " " + RARN[r] + "</button>"; }).join("") + "</div>" : "") +
     '<div class="pz-railw"><button class="pz-arr" type="button" data-ra="-1" aria-label="Niveles anteriores">‹</button><div class="pz-rail" id="pzrail">' + PASS.map(tile).join("") + '</div><button class="pz-arr" type="button" data-ra="1" aria-label="Niveles siguientes">›</button></div>';
@@ -626,14 +624,14 @@ function renderAlbum() {
   var temas = {}; L.forEach(function (e) { (temas[e.tema] = temas[e.tema] || []).push(e); });
   var groups = Object.keys(temas).map(Number).sort(function (x, y) { return x - y; }).map(function (tn) {
     var all = CARDS.filter(function (e) { return e.tema === tn; }), got = all.filter(function (e) { return own[e.id]; }).length;
-    return '<div class="al-t' + (got === all.length ? " done" : "") + '"><h3>' + esc(A.temaLabel(tn)) + '</h3><span class="k' + (got === all.length ? " full" : "") + '">' + (got === all.length ? "✓ Completo · " + all.length : got + " / " + all.length) + '</span></div><div class="al-grid">' + temas[tn].sort(function (x, y) { return ALN[x.id] - ALN[y.id]; }).map(function (e) { return cromo(e, { owned: !!own[e.id] }); }).join("") + "</div>";
+    return '<div class="al-t' + (got === all.length ? " done" : "") + '"><h3>' + esc(A.temaLabel(tn)) + '</h3><span class="k' + (got === all.length ? " full" : "") + '">' + (got === all.length ? "✓ Completo, " + all.length : got + " / " + all.length) + '</span></div><div class="al-grid">' + temas[tn].sort(function (x, y) { return ALN[x.id] - ALN[y.id]; }).map(function (e) { return cromo(e, { owned: !!own[e.id] }); }).join("") + "</div>";
   }).join("");
   var body = ALT === "pass" ? passHTML() : ALT === "forja" ? forjaHTML() :
     '<div class="al-f"><label>Mostrar<select id="ale"><option value="">Todos</option><option value="si">Conseguidos</option><option value="no">Por descubrir</option></select></label><label>Rareza<select id="alr"><option value="">Todas</option><option value="1">★ Común</option><option value="2">★★ Rara</option><option value="3">★★★ Legendaria</option></select></label><span class="jg-note">' + L.length + " cromos a la vista</span></div>" +
     (groups || '<p class="lead">Ningún cromo con esos filtros.</p>') +
     '<p class="jg-note al-leg"><b>Sobres.</b> Cada sobre trae ' + PK_N + " cromos. Con " + PK_LOTE + " sobres o más puedes abrirlos de golpe: se gastan los " + PK_LOTE + " y salen también " + PK_N + " cromos, pero con muchas más probabilidades de raras y legendarias (al menos 1 legendaria y " + PK_MIN + " raras o mejores). Un cromo repetido se convierte en polvo, que gastas en la Forja. También puedes forjar un cromo pulsando su casilla gris.</p>" +
     '<p class="jg-note al-leg"><b>Cómo se reparten las rarezas.</b> ★★★ legendaria: los grandes maestros del temario. ★★ rara: figuras decisivas de cada época. ★ común: el resto del dossier. Los cromos siguen el orden cronológico.</p><p class="jg-note al-leg"><b>Qué dice cada carta.</b> Los seis datos salen del dossier: OBR (obras citadas), TEM (tema), SIG (siglo), VID (años de vida), DIS (disciplinas) y CIU (ciudades donde trabajó). La nota grande es solo de juego: depende de la rareza, de las obras citadas y de lo extensa que es la semblanza. Toca un cromo volteado para verlo en grande.</p>';
-  V.innerHTML = '<h2 id="h-al">Álbum de artistas</h2><p class="lead">Los ' + tot + ' artistas del dossier, en cromos.</p>' +
+  V.innerHTML = '<div class="vh"><h2 id="h-al">Álbum de artistas</h2><p class="lead">Los ' + tot + ' artistas del dossier, en cromos.</p></div>' +
     '<div class="jg-card al-sum"><div class="al1"><div class="big">' + k + "<small>/ " + tot + ' cromos</small></div><div class="jg-bar" role="progressbar" aria-valuemin="0" aria-valuemax="' + tot + '" aria-valuenow="' + k + '"><i style="width:' + (k / tot * 100).toFixed(1) + '%"></i></div>' +
     '<div class="rars"><span><b>' + c1[0] + "/" + c1[1] + '</b> ★ comunes</span><span><b>' + c2[0] + "/" + c2[1] + '</b> ★★ raras</span><span><b>' + c3[0] + "/" + c3[1] + "</b> ★★★ legendarias</span></div></div>" +
     '<div class="al2"><h4>' + n + (n === 1 ? " sobre" : " sobres") + ' por abrir</h4><p>Uno cada ' + AL_XP + ' XP, más uno de regalo cada día.</p><div class="row"><button class="btn" id="alopen" type="button"' + (n ? "" : " disabled") + '>Abrir un sobre</button>' + (n >= PK_LOTE ? '<button class="btn ghost" id="alopen5" type="button">Abrir ' + PK_LOTE + " de golpe</button>" : "") + (canDaily ? '<button class="btn ghost" id="aldaily" type="button">Sobre del día</button>' : '<span class="jg-note">Hoy ya has cogido el de regalo.</span>') + "</div></div></div>" +
@@ -667,50 +665,35 @@ function loadImg(src) { return new Promise(function (res) { if (!src) return res
 function rrect(x, a, b, w, h, r) { x.beginPath(); x.moveTo(a + r, b); x.arcTo(a + w, b, a + w, b + h, r); x.arcTo(a + w, b + h, a, b + h, r); x.arcTo(a, b + h, a, b, r); x.arcTo(a, b, a + w, b, r); x.closePath(); }
 function wrapTxt(x, t, maxW, maxL) { var ws = String(t).split(" "), L = [], l = ""; ws.forEach(function (w) { var q = l ? l + " " + w : w; if (x.measureText(q).width > maxW && l) { L.push(l); l = w; } else l = q; }); if (l) L.push(l); if (L.length > maxL) { L.length = maxL; L[maxL - 1] = L[maxL - 1].replace(/\s*\S*$/, "") + "…"; } return L; }
 async function perfilCanvas() {
-  try { await Promise.all([document.fonts.load('700 60px "Bricolage Grotesque"'), document.fonts.load('700 30px Inter'), document.fonts.load('600 30px Inter')]); } catch (e) {}
-  var W = 1080, H = 1350, r = rankInfo(), a = G.album, own = a.own, tot = CARDS.length, got = alCount();
-  var legAll = CARDS.filter(function (e) { return own[e.id] && rar(e) === 3; }), leg = legAll.slice().sort(function (p, q) { return own[q.id] - own[p.id]; }).slice(0, 4);
-  var cv = document.createElement("canvas"); cv.width = W; cv.height = H; var x = cv.getContext("2d");
-  var bg = x.createLinearGradient(0, 0, 0, H); bg.addColorStop(0, "#2a1450"); bg.addColorStop(1, "#0e0818"); x.fillStyle = bg; rrect(x, 0, 0, W, H, 56); x.fill();
-  var lm = "#b8f03a", vi = "#a78bfa";
-  x.strokeStyle = lm; x.lineWidth = 10; rrect(x, 10, 10, W - 20, H - 20, 50); x.stroke(); x.globalAlpha = 0.4; x.lineWidth = 2; rrect(x, 34, 34, W - 68, H - 68, 36); x.stroke(); x.globalAlpha = 1;
-  var sp = function (px) { if ("letterSpacing" in x) x.letterSpacing = px + "px"; };
-  x.textAlign = "center"; x.textBaseline = "alphabetic";
-  x.font = '600 26px Inter, system-ui, sans-serif'; x.fillStyle = vi; sp(6); x.fillText("HISTORIA DEL ARTE · PAU", W / 2, 104); sp(0);
-  var cx = W / 2, cy = 270, rg = x.createRadialGradient(cx - 30, cy - 30, 10, cx, cy, 120); rg.addColorStop(0, "#3b1c70"); rg.addColorStop(1, "#140a26");
-  x.shadowColor = "rgba(184,240,58,.55)"; x.shadowBlur = 50; x.fillStyle = rg; x.beginPath(); x.arc(cx, cy, 118, 0, 7); x.fill(); x.shadowBlur = 0;
-  x.strokeStyle = lm; x.lineWidth = 8; x.beginPath(); x.arc(cx, cy, 118, 0, 7); x.stroke();
-  x.font = '110px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif'; x.fillStyle = "#fff"; x.fillText(RK_IC[r.i], cx, cy + 38);
-  var fs = 112, nm = r.name; x.font = "700 " + fs + 'px "Bricolage Grotesque", Inter, sans-serif'; while (x.measureText(nm).width > W - 160 && fs > 54) { fs -= 4; x.font = "700 " + fs + 'px "Bricolage Grotesque", Inter, sans-serif'; }
-  x.fillStyle = "#fff"; x.fillText(nm, cx, 500);
-  x.font = '700 30px Inter, system-ui, sans-serif'; x.fillStyle = lm; sp(4); x.fillText(nf(G.xp) + " XP", cx, 552); sp(0);
-  [[String(streak()), "días seguidos"], [got + " / " + tot, "cromos"], [String(G.hoy.n || 0), "sesiones"]].forEach(function (c, i) {
-    var px = W / 2 + (i - 1) * 300; x.font = '700 66px Inter, system-ui, sans-serif'; x.fillStyle = "#fff"; x.fillText(c[0], px, 690); x.font = '600 22px Inter, system-ui, sans-serif'; x.fillStyle = vi; sp(3); x.fillText(c[1].toUpperCase(), px, 730); sp(0);
-  });
-  var bx = 120, bw = W - 240, by = 790; x.fillStyle = "rgba(255,255,255,.12)"; rrect(x, bx, by, bw, 16, 8); x.fill(); x.fillStyle = lm; rrect(x, bx, by, Math.max(16, bw * got / Math.max(1, tot)), 16, 8); x.fill();
-  x.font = '700 24px Inter, system-ui, sans-serif'; x.fillStyle = lm; sp(5); x.fillText(legAll.length ? "★★★ MIS LEGENDARIAS · " + legAll.length : "★★★ LEGENDARIAS", cx, 886); sp(0);
-  var cw = 216, chh = 290, gap = 24, x0 = (W - (4 * cw + 3 * gap)) / 2, y0 = 920;
-  for (var i = 0; i < 4; i++) {
-    var e = leg[i], ax = x0 + i * (cw + gap);
-    x.save(); rrect(x, ax, y0, cw, chh, 18); x.clip();
-    if (e) {
-      var im = await loadImg(e.ret || e.img);
-      if (im) { var sc = Math.max(cw / im.width, chh / im.height), w = im.width * sc, h = im.height * sc; x.drawImage(im, ax + (cw - w) / 2, y0, w, h); }
-      else { x.fillStyle = "#2a1450"; x.fillRect(ax, y0, cw, chh); x.fillStyle = lm; x.font = '700 90px "Bricolage Grotesque", Inter, sans-serif'; x.fillText(e.nombre.replace(/[^A-ZÁÉÍÓÚÑ]/g, "").slice(0, 2) || "A", ax + cw / 2, y0 + chh / 2 + 26); }
-      var sh = x.createLinearGradient(0, y0 + chh * 0.55, 0, y0 + chh); sh.addColorStop(0, "rgba(0,0,0,0)"); sh.addColorStop(1, "rgba(8,4,16,.92)"); x.fillStyle = sh; x.fillRect(ax, y0 + chh * 0.45, cw, chh * 0.55);
-      x.fillStyle = "#fff"; x.font = '700 25px "Bricolage Grotesque", Inter, sans-serif'; var L = wrapTxt(x, e.nombre, cw - 24, 2); L.forEach(function (t, k) { x.fillText(t, ax + cw / 2, y0 + chh - 16 - (L.length - 1 - k) * 28); });
-    } else { x.fillStyle = "rgba(255,255,255,.05)"; x.fillRect(ax, y0, cw, chh); x.fillStyle = "rgba(184,240,58,.35)"; x.font = '700 44px Inter, system-ui, sans-serif'; x.fillText("★", ax + cw / 2, y0 + chh / 2 + 14); }
-    x.restore(); x.strokeStyle = e ? lm : "rgba(184,240,58,.3)"; x.lineWidth = e ? 5 : 2; if (!e) x.setLineDash([8, 8]); rrect(x, ax, y0, cw, chh, 18); x.stroke(); x.setLineDash([]);
-  }
-  x.font = '600 24px Inter, system-ui, sans-serif'; x.fillStyle = vi; sp(5); x.fillText("ARTEPAU.PAGES.DEV", W / 2, H - 62); sp(0);
-  return cv;
+  try{await Promise.all(["900 60px Archivo","700 30px Archivo","600 30px Archivo"].map(function(f){return document.fonts.load(f)}))}catch(e){}
+  var r = rankInfo(), own = G.album.own, tot = CARDS.length, got = alCount(), todas = CARDS.filter(function (e) { return own[e.id] && rar(e) === 3; }), NLEG = todas.length, leg = todas.sort(function (a, b) { return own[b.id] - own[a.id]; }).slice(0, 4);
+  var W=1080,H=1350,M=72,cv=document.createElement("canvas");cv.width=W;cv.height=H;var x=cv.getContext("2d");
+  var F=function(w,s,an){x.font=w+(an?" extra-condensed ":" ")+s+"px Archivo, Arial, sans-serif"};
+  x.fillStyle="#0c5a44";x.fillRect(0,0,W,H);x.fillStyle="#fff";x.textAlign="left";x.textBaseline="alphabetic";
+  F(600,34);x.fillText("Historia del Arte, PAU Madrid",M,110);
+  var fs=230;F(900,fs,1);while(x.measureText(r.name).width>W-2*M&&fs>70){fs-=6;F(900,fs,1)}
+  x.fillText(r.name,M-4,170+fs*.84);var y=170+fs*.84+76;
+  F(600,38);x.fillText(nf(G.xp)+" XP",M,y);
+  y=600;x.fillRect(M,y,W-2*M,6);
+  [[String(streak()), "días seguidos"], [got + "/" + tot, "cromos"], [String(G.hoy.n || 0), "sesiones"]].forEach(function(c,i){var px=M+i*(W-2*M)/3;F(900,118,1);x.fillText(c[0],px,y+128,(W-2*M)/3-24);F(500,28);x.fillText(c[1],px,y+172)});
+  y=836;x.globalAlpha=.3;x.fillRect(M,y,W-2*M,12);x.globalAlpha=1;x.fillRect(M,y,Math.max(12,(W-2*M)*got/Math.max(1,tot)),12);
+  F(700,30);x.fillText(NLEG?"Mis legendarias: "+NLEG:"Todavía sin cromos legendarios",M,908);
+  var gap=20,cw=(W-2*M-3*gap)/4,chh=290,y0=938;
+  for(var i=0;i<4;i++){var p=leg[i],ax=M+i*(cw+gap);
+    if(!p){x.strokeStyle="rgba(255,255,255,.55)";x.lineWidth=2;x.strokeRect(ax+1,y0+1,cw-2,chh-2);continue}
+    x.save();x.beginPath();x.rect(ax,y0,cw,chh);x.clip();x.fillStyle="#000";x.fillRect(ax,y0,cw,chh);
+    var im=await loadImg(p.ret || p.img);if(im){var s=Math.max(cw/im.width,chh/im.height);x.drawImage(im,ax+(cw-im.width*s)/2,y0,im.width*s,im.height*s)}else{F(900,110,1);x.fillStyle="#fff";x.fillText(p.nombre.charAt(0),ax+16,y0+120)}
+    F(700,24);var L=wrapTxt(x,p.nombre,cw-24,2),al=L.length*28+22;x.fillStyle="#fff";x.fillRect(ax,y0+chh-al,cw,al);x.fillStyle="#000";
+    L.forEach(function(t,k){x.fillText(t,ax+12,y0+chh-al+32+k*28)});x.restore();x.fillStyle="#fff"}
+  F(600,28);x.fillText("artepau.pages.dev",M,H-56);
+  return cv
 }
 async function compartirPerfil(btn) {
   if (btn) { btn.disabled = true; btn.dataset.t = btn.textContent; btn.textContent = "Preparando…"; }
   try {
     var cv = await perfilCanvas(), r = rankInfo(), blob = await new Promise(function (res) { cv.toBlob(res, "image/png"); }); if (!blob) throw 0;
     var f = new File([blob], "mi-perfil-arte.png", { type: "image/png" });
-    if (navigator.canShare && navigator.canShare({ files: [f] })) { try { await navigator.share({ files: [f], title: "Historia del Arte · PAU", text: "Soy " + r.name + " en Historia del Arte · PAU" }); return; } catch (e) { if (e && e.name === "AbortError") return; } }
+    if (navigator.canShare && navigator.canShare({ files: [f] })) { try { await navigator.share({ files: [f], title: "Historia del Arte, PAU", text: "Soy " + r.name + " en Historia del Arte, PAU" }); return; } catch (e) { if (e && e.name === "AbortError") return; } }
     var a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = f.name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(a.href); }, 5000);
     toast("Perfil guardado como imagen");
   } catch (e) { toast("No se ha podido crear la imagen."); }
@@ -755,8 +738,8 @@ function lbRow(r, i, tab, me, mx) {
   var mine = !!(me && r.xp === me.xp && r.streak === me.streak && r.cards === me.cards && r.mins === me.mins && r.wxp === me.wxp);
   var v = { xpT: r.xp, wk: r.wxp, streak: r.streak, cards: r.cards }[tab];
   var main = { xpT: nf(r.xp) + " XP", wk: "+" + nf(r.wxp) + " esta semana", streak: r.streak + (r.streak === 1 ? " día" : " días"), cards: r.cards + " cromos" }[tab];
-  var sub = { xpT: "racha " + r.streak + " · " + r.cards + " cromos", wk: nf(r.xp) + " XP en total", streak: nf(r.xp) + " XP", cards: nf(r.xp) + " XP" }[tab];
-  return '<li class="lbr' + (mine ? " me" : "") + (i < 3 ? " top" : "") + '"><span class="lbn">' + (i + 1) + '</span><span class="lba"><span class="jg-bar" aria-hidden="true"><i style="width:' + (mx ? Math.max(3, Math.round(100 * v / mx)) : 3) + '%"></i></span><small>' + (mine ? "<b>Tú</b> · " : "") + sub + '</small></span><span class="lbv">' + main + "</span></li>";
+  var sub = { xpT: "racha " + r.streak + ", " + r.cards + " cromos", wk: nf(r.xp) + " XP en total", streak: nf(r.xp) + " XP", cards: nf(r.xp) + " XP" }[tab];
+  return '<li class="lbr' + (mine ? " me" : "") + (i < 3 ? " top" : "") + '"><span class="lbn">' + (i + 1) + '</span><span class="lba"><span class="jg-bar" aria-hidden="true"><i style="width:' + (mx ? Math.max(3, Math.round(100 * v / mx)) : 3) + '%"></i></span><small>' + (mine ? "<b>Tú</b> " : "") + sub + '</small></span><span class="lbv">' + main + "</span></li>";
 }
 function lbPodium(list, tab, me) {
   var val = function (r) { return { xpT: nf(r.xp) + " XP", wk: "+" + nf(r.wxp) + " XP", streak: r.streak + (r.streak === 1 ? " día" : " días"), cards: r.cards + " cromos" }[tab]; };
@@ -770,8 +753,8 @@ function renderClasif() {
   var rk = { xpT: me && me.rank, wk: me && me.rankW, streak: me && me.rankS, cards: me && me.rankC }[tab];
   var val = function (x) { return { xpT: x.xp, wk: x.wxp, streak: x.streak, cards: x.cards }[tab]; };
   var mx = Math.max.apply(null, [1].concat(list.map(val)));
-  V.innerHTML = '<h2 id="h-cl">Clasificación</h2><div id="pulso"></div>' +
-    (on ? '<div class="jg-card cl-me"><div><small>Estás en el ranking</small><h3>' + (me ? "Puesto " + me.rank : "…") + "</h3><p>" + (me ? "De " + d.n + " participantes · " + nf(me.xp) + " XP · +" + nf(me.wxp) + " esta semana" : (LBS.busy ? "Sincronizando…" : "Aún sin sincronizar")) + '</p></div><div class="row"><button class="btn" id="lbup" type="button">Actualizar mis puntos</button><button class="btn ghost" id="lbout" type="button">Salir del ranking</button></div></div>'
+  V.innerHTML = '<div class="vh"><h2 id="h-cl">Clasificación</h2></div><div id="pulso"></div>' +
+    (on ? '<div class="jg-card cl-me"><div><small>Estás en el ranking</small><h3>' + (me ? "Puesto " + me.rank : "…") + "</h3><p>" + (me ? "De " + d.n + " participantes, " + nf(me.xp) + " XP, +" + nf(me.wxp) + " esta semana" : (LBS.busy ? "Sincronizando…" : "Aún sin sincronizar")) + '</p></div><div class="row"><button class="btn" id="lbup" type="button">Actualizar mis puntos</button><button class="btn ghost" id="lbout" type="button">Salir del ranking</button></div></div>'
       : '<div class="jg-card cl-join"><h3>Ranking opcional</h3><p>El ranking con puestos es opcional: si entras, se publican tus puntos (XP), tu racha y tus cromos con un identificador aleatorio, sin nombre ni alias. Puedes salir cuando quieras y tu fila se borra.</p><div class="row"><button class="btn" id="lbjoin" type="button">Entrar en el ranking</button><span class="jg-note" id="lbmsg" role="alert"></span></div></div>') +
     (LBS.err && (!d || LBS.stale) ? '<p class="jg-warn">' + esc(LBS.err) + (d ? " Se muestran los últimos datos guardados (hace " + lbAgo(LBS.stale) + ")." : "") + ' <button class="btn ghost jg-sm" id="lbretry" type="button">Reintentar</button></p>' : "") +
     (d ? '<div class="jg-s4" style="margin-top:16px"><div><b>' + d.n + "</b><span>participantes</span></div><div><b>" + nf(d.xp) + "</b><span>XP entre todos</span></div><div><b>" + Math.round(d.mins / 60) + " h</b><span>de estudio sumadas</span></div><div><b>" + weekLabel(d.week) + "</b><span>inicio de la semana</span></div></div>" : "") +

@@ -22,7 +22,7 @@ function progreso() {
   var tests = rows.map(function (r) { var s = A.getStat(r[0]); return '<li><span>' + r[1] + '</span><b>' + (s.n ? Math.round(100 * s.ok / s.n) + " %" : "—") + '</b><small>' + s.ok + " de " + s.n + "</small></li>"; }).join("");
   function avg(key, max) { var h = store(key) || []; if (!h.length) return null; return { n: h.length, m: h.reduce(function (a, x) { return a + x.s; }, 0) / h.length, last: h[0].s, max: max }; }
   var sims = [["Simulacro de términos", avg("p1hist", 2)], ["Simulacro de temas", avg("p2hist", 2)], ["Simulacro de semblanzas", avg("pau3hist", 3)], ["Comentario de obra", avg("p4hist", 3)], ["Una semblanza, una nota", avg("pau1hist", 1)], ["Examen completo", avg("exhist", 10)]].map(function (r) {
-    return '<li><span>' + r[0] + "</span><b>" + (r[1] ? A.num(r[1].m) + " / " + r[1].max : "—") + "</b><small>" + (r[1] ? r[1].n + " intentos · último " + A.num(r[1].last) : "sin intentos") + "</small></li>";
+    return '<li><span>' + r[0] + "</span><b>" + (r[1] ? A.num(r[1].m) + " / " + r[1].max : "—") + "</b><small>" + (r[1] ? r[1].n + " intentos, último " + A.num(r[1].last) : "sin intentos") + "</small></li>";
   }).join("");
   var any = Object.keys(box).length || rows.some(function (r) { return A.getStat(r[0]).n; });
   var temas = Object.keys(per).map(function (k) { return +k; }).map(function (n) {
@@ -32,7 +32,7 @@ function progreso() {
   var weak = Object.keys(per).map(function (k) { return +k; }).filter(function (n) { return per[n].n >= 3; }).sort(function (a, b) { return per[a].ok / per[a].n - per[b].ok / per[b].n; }).slice(0, 3);
   $("pgBox").innerHTML = (any ? "" : '<p class="lead">Aún no has practicado nada en este navegador. Prueba el <a href="#test">test con imágenes</a> o el <a href="#repaso">repaso con tarjetas</a> y vuelve aquí.</p>') +
     '<div class="pg-cols"><section><h3 class="fi-s">Tests</h3><ul class="pg-list">' + tests + '</ul></section><section><h3 class="fi-s">Simulacros</h3><ul class="pg-list">' + sims + "</ul></section></div>" +
-    (weak.length ? '<h3 class="fi-s">Para reforzar</h3><p class="rel">' + weak.map(function (n) { return '<a class="semchip" href="#repaso?t=' + n + '&m=term">' + esc(A.temaLabel(n)) + " · " + Math.round(100 * per[n].ok / per[n].n) + " %</a>"; }).join("") + "</p>" : "") +
+    (weak.length ? '<h3 class="fi-s">Para reforzar</h3><p class="rel">' + weak.map(function (n) { return '<a class="semchip" href="#repaso?t=' + n + '&m=term">' + esc(A.temaLabel(n)) + ", " + Math.round(100 * per[n].ok / per[n].n) + " %</a>"; }).join("") + "</p>" : "") +
     (uniqFails.length ? '<h3 class="fi-s">Lo último que has fallado</h3><p class="rel">' + uniqFails.slice(-14).reverse().map(function (f) { return '<a class="semchip" href="' + f.href + '">' + esc(f.nom) + "</a>"; }).join("") + "</p>" : "") +
     '<h3 class="fi-s">Por tema</h3><p class="stats">«Dominado» = acertado varias veces seguidas. Cuenta tests, fichas y tarjetas.</p><ul class="pg-temas">' + temas + "</ul>";
 }
@@ -45,7 +45,7 @@ var PRESETS = [["Velázquez y Goya", "diego-velazquez", "francisco-de-goya"], ["
 function y1of(e) { return e.y1 === null || e.y1 === undefined ? 2026 : e.y1; }
 function cmpCol(e) {
   var head = e.ret ? A.face(e, false) : (e.img ? A.img(e, false) : "");
-  return '<article class="cmp-col">' + head + "<h3>" + esc(e.nombre) + '</h3><p class="fi-dates">' + esc(e.yl || "") + '</p><p class="stats">' + esc(A.temaLabel(e.tema)) + "<br>" + esc(e.cab) + '</p><div class="body">' + A.sections(e.texto) + "</div></article>";
+  return '<article class="cmp-col">' + head + "<h3>" + esc(e.nombre) + '</h3><p class="fi-dates">' + esc(e.yl || "") + '</p><p class="stats">' + esc(A.temaLabel(e.tema)) + "<br>" + esc(A.dot(e.cab)) + '</p><div class="body">' + A.sections(e.texto) + "</div></article>";
 }
 function cmpShow() {
   var a = A.sById[$("cmpA").value], b = A.sById[$("cmpB").value];
@@ -64,7 +64,7 @@ function cmpShow() {
 }
 function initCmp() {
   var list = A.SEMB.slice().sort(function (x, y) { return x.tema - y.tema || (norm(x.nombre) < norm(y.nombre) ? -1 : 1); });
-  var opts = '<option value="">Elige un artista…</option>' + list.map(function (e) { return '<option value="' + e.id + '">' + esc(e.nombre) + " · T" + e.tema + "</option>"; }).join("");
+  var opts = '<option value="">Elige un artista…</option>' + list.map(function (e) { return '<option value="' + e.id + '">' + esc(e.nombre) + ", T" + e.tema + "</option>"; }).join("");
   $("cmpA").innerHTML = opts; $("cmpB").innerHTML = opts;
   $("cmpA").onchange = cmpShow; $("cmpB").onchange = cmpShow;
   $("cmpSwap").onclick = function () { var t = $("cmpA").value; $("cmpA").value = $("cmpB").value; $("cmpB").value = t; cmpShow(); };
@@ -85,13 +85,13 @@ function esqShow() {
   var obras = A.OBRAS.filter(function (o) { return +o.tema === n && o.th; }).slice(0, 18);
   var rows = arts.concat(compl).map(function (e) {
     var seg = e.cab.split(" · "), place = seg.length > 2 ? seg[1] : "", style = seg[seg.length - 1];
-    return '<tr><th scope="row"><a href="#a-' + e.id + '">' + esc(e.nombre) + (e.compl ? " (compl.)" : "") + "</a><small>" + esc(e.yl) + (place ? " · " + esc(place) : "") + "</small></th><td>" + esc(charLine(e)) + '</td><td><div class="esq-obras">' + e.obras.replace(/\.$/, "").split(/;|, (?=[A-ZÁÉÍÓÚÑ])| y (?=[A-ZÁÉÍÓÚÑ])/).slice(0, 4).map(function (o) { return '<span class="cartela">' + esc(o.trim()) + "</span>"; }).join("") + "</div></td></tr>";
+    return '<tr><th scope="row"><a href="#a-' + e.id + '">' + esc(e.nombre) + (e.compl ? " (compl.)" : "") + "</a><small>" + esc(e.yl) + (place ? ", " + esc(place) : "") + "</small></th><td>" + esc(charLine(e)) + '</td><td><div class="esq-obras">' + e.obras.replace(/\.$/, "").split(/;|, (?=[A-ZÁÉÍÓÚÑ])| y (?=[A-ZÁÉÍÓÚÑ])/).slice(0, 4).map(function (o) { return '<span class="cartela">' + esc(o.trim()) + "</span>"; }).join("") + "</div></td></tr>";
   }).join("");
   $("esqBox").innerHTML = '<article class="esq"><h3>' + esc(A.temaLabel(n)) + "</h3>" +
     (rows ? '<h4>Artistas, características y obras</h4><table class="esq-t"><thead><tr><th>Artista</th><th>Características</th><th>Obras clave</th></tr></thead><tbody>' + rows + "</tbody></table>" : "") +
     (obras.length ? "<h4>Obras de las presentaciones</h4><div class=\"esq-gal\">" + obras.map(function (o) { return '<figure><img src="' + esc(o.th) + '" alt="' + esc(o.pie || o.nombre) + '" loading="lazy" decoding="async"><figcaption>' + esc(o.pie || o.nombre) + "</figcaption></figure>"; }).join("") + "</div>" : "") +
     '<h4>Términos del tema (' + terms.length + ')</h4><p class="esq-terms">' + terms.map(function (t) { return '<a class="termchip" href="#glosario?id=' + t.id + '">' + esc(t.t) + "</a>"; }).join("") + "</p></article>";
-  document.title = "Hoja de repaso · " + A.temaLabel(n);
+  document.title = "Hoja de repaso, " + A.temaLabel(n);
 }
 function initEsq() {
   var o = ""; for (var n = 1; n <= 18; n++) o += '<option value="' + n + '">' + esc(A.temaLabel(n)) + "</option>";
@@ -116,7 +116,7 @@ function mapDraw() {
   var svg = '<svg class="mp-svg" viewBox="0 0 ' + d.w + " " + d.h + '" role="group" aria-label="Mapa de lugares de trabajo de los artistas"><rect width="' + d.w + '" height="' + d.h + '" class="mp-sea"/><path class="mp-land" d="' + d.land + '"/><path class="mp-bord" d="' + d.borders + '"/>';
   names.slice().reverse().forEach(function (n) {
     var c = M.lug[n][key], k = byPlace[n].length, r = 4.5 + 2.2 * Math.sqrt(k), sel = MP.sel === n;
-    svg += '<g class="mp-dot' + (M.lug[n].gen ? " gen" : "") + (sel ? " sel" : "") + '" data-p="' + esc(n) + '" tabindex="0" role="button" aria-label="' + esc(n + ": " + k + (k === 1 ? " artista" : " artistas")) + '" transform="translate(' + c[0] + " " + c[1] + ')"><title>' + esc(n + " · " + k) + '</title><circle r="' + r.toFixed(1) + '"/></g>';
+    svg += '<g class="mp-dot' + (M.lug[n].gen ? " gen" : "") + (sel ? " sel" : "") + '" data-p="' + esc(n) + '" tabindex="0" role="button" aria-label="' + esc(n + ": " + k + (k === 1 ? " artista" : " artistas")) + '" transform="translate(' + c[0] + " " + c[1] + ')"><title>' + esc(n + ", " + k) + '</title><circle r="' + r.toFixed(1) + '"/></g>';
   });
   var placed = [];
   names.slice(0, MP.v === "eu" ? 26 : 14).forEach(function (n) {
@@ -126,15 +126,15 @@ function mapDraw() {
   });
   svg += "</svg>";
   $("mpBox").innerHTML = svg;
-  $("mpNote").textContent = names.length + " lugares" + (outside ? " · " + outside + " lugares fuera de este mapa (cambia a «Mundo»)" : "") + ". Los círculos huecos son países o regiones, no ciudades concretas.";
+  $("mpNote").textContent = names.length + " lugares" + (outside ? ", " + outside + " lugares fuera de este mapa (cambia a «Mundo»)" : "") + ". Los círculos huecos son países o regiones, no ciudades concretas.";
   MP.by = byPlace; mapPanel();
 }
 function mapPanel() {
   var n = MP.sel, list = (MP.by || {})[n];
   if (!n || !list) { $("mpPanel").innerHTML = '<p class="stats">Elige un círculo.</p>'; return; }
   list = list.slice().sort(function (a, b) { return a.y0 - b.y0; });
-  $("mpPanel").innerHTML = '<h3>' + esc(n) + " · " + list.length + (list.length === 1 ? " artista" : " artistas") + '</h3><ul class="mp-list">' + list.map(function (e) {
-    return '<li><a href="#a-' + e.id + '">' + (e.rth ? '<img src="' + esc(e.rth) + '" alt="" loading="lazy" decoding="async">' : '<span class="tl-ph"></span>') + "<span><strong>" + esc(e.nombre) + "</strong><small>" + esc(e.yl) + " · T" + e.tema + "</small></span></a></li>";
+  $("mpPanel").innerHTML = '<h3>' + esc(n) + ", " + list.length + (list.length === 1 ? " artista" : " artistas") + '</h3><ul class="mp-list">' + list.map(function (e) {
+    return '<li><a href="#a-' + e.id + '">' + (e.rth ? '<img src="' + esc(e.rth) + '" alt="" loading="lazy" decoding="async">' : '<span class="tl-ph"></span>') + "<span><strong>" + esc(e.nombre) + "</strong><small>" + esc(e.yl) + ", T" + e.tema + "</small></span></a></li>";
   }).join("") + "</ul>";
 }
 function initMap() {
@@ -156,15 +156,8 @@ function dayCount() {
   return Math.round((t - a) / 86400000);
 }
 function homeExtra() {
-  var box = $("homeExtra"); if (!box) return;
-  var n = dayCount(), fecha = A.PAU_DATE.d + " de junio de " + A.PAU_DATE.y;
-  var cd = n > 0 ? '<div class="hx-card hx-cd"><b>' + n + '</b><span>días para la PAU<small>' + (A.PAU_DATE.estimada ? "Fecha estimada (" + fecha + "); se ajustará cuando se publique el calendario oficial de Madrid." : fecha) + "</small></span></div>" : "";
-  var d = new Date(), seed = d.getFullYear() * 400 + d.getMonth() * 31 + d.getDate();
-  var C = A.COM || [], c = C.length ? C[(seed * 7919) % C.length] : null, o = c && A.sById[c.id];
-  var ad = o ? '<a class="hx-card hx-ad" href="#comentario?id=' + c.id + '&m=esc"><img src="' + esc(o.th || o.img) + '" alt="" loading="lazy" decoding="async"><span><small>Obra del día</small><b>¿Sabrías comentarla?</b><em>Identifícala y analízala en 10 líneas</em></span></a>' : "";
-  var bx = A.boxAll(), ks = Object.keys(bx), dom = ks.filter(function (k) { return bx[k] >= 3; }).length;
-  var pg = '<a class="hx-card hx-pg" href="#progreso"><span class="hx-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span><span><small>Mi progreso</small><b>' + (ks.length ? dom + " dominadas" : "Empieza a practicar") + "</b><em>" + (ks.length ? ks.length + " elementos practicados" : "Tests, fichas y tarjetas") + "</em></span></a>";
-  box.innerHTML = cd + ad + pg;
+  var box = $("homeExtra"); if (!box) return; var n = dayCount();
+  box.innerHTML = n > 0 ? "Quedan <b>" + n + "</b> días para la PAU" + (A.PAU_DATE.estimada ? " (fecha estimada)." : ".") : "";
 }
 var mosTimer = null;
 function homeMosaic() {

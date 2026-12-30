@@ -1,13 +1,13 @@
 {
-  "name": "Historia del Arte · PAU",
+  "name": "Historia del Arte, PAU",
   "short_name": "Historia del Arte",
-  "description": "Historia del Arte · 2.º de Bachillerato · Semblanzas, glosario y pruebas con imágenes para la PAU",
+  "description": "Historia del Arte, 2.º de Bachillerato. Semblanzas, glosario y pruebas con imágenes para la PAU",
   "lang": "es",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#f6f7f4",
-  "theme_color": "#2e5e3e",
+  "background_color": "#0c5a44",
+  "theme_color": "#0c5a44",
   "icons": [
     {
       "src": "icon-192.png",

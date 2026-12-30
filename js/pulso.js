@@ -131,16 +131,16 @@ function body(d) {
   var live = '<span class="pu-live"><i aria-hidden="true"></i>En directo</span>';
   return '<div class="pu-h"><h2>La clase en cifras</h2>' + live + "</div>" +
     '<div class="pu-big"><div><b data-c="' + pk + '">0</b><span>sobres abiertos</span>' + delta(hoy.pk) + "</div>" +
-    '<div><b data-c="' + qn + '">0</b><span>preguntas respondidas' + (qn ? " · " + Math.round(qo / qn * 100) + " % de aciertos" : "") + "</span>" + delta(hoy.q) + "</div>" +
+    '<div><b data-c="' + qn + '">0</b><span>preguntas respondidas' + (qn ? ", " + Math.round(qo / qn * 100) + " % de aciertos" : "") + "</span>" + delta(hoy.q) + "</div>" +
     '<div><b data-c="' + Math.round(mn / 60) + '">0</b><span>horas de estudio entre todos</span>' + delta(hoy.mn, " min") + "</div>" +
-    '<div><b data-c="' + nw + '">0</b><span>cromos distintos conseguidos' + (lg ? " · " + nf(lg) + " legendarios" : "") + "</span>" + delta(hoy.nw) + "</div></div>" +
+    '<div><b data-c="' + nw + '">0</b><span>cromos distintos conseguidos' + (lg ? ", " + nf(lg) + " legendarios" : "") + "</span>" + delta(hoy.nw) + "</div></div>" +
     '<div class="pu-row"><div class="pu-c"><h3>Meta de la clase: ' + nf(next) + ' sobres</h3><div class="pu-goal" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + pct + '"><i style="width:0" data-w="' + Math.max(2, pct) + '%"></i></div>' +
-    "<p><b>" + nf(next - pk) + "</b> para llegar a " + nf(next) + (st > 1 ? " · la clase lleva <b>" + st + " días seguidos</b> estudiando" : "") + "</p>" +
+    "<p><b>" + nf(next - pk) + "</b> para llegar a " + nf(next) + (st > 1 ? ", la clase lleva <b>" + st + " días seguidos</b> estudiando" : "") + "</p>" +
     '<h3 style="margin-top:16px">Preguntas por día</h3>' + chart(days, "q") + "</div>" +
     '<div class="pu-c"><h3>Aciertos por tema</h3><div class="pu-tm">' + rows + "</div>" +
     '<p style="margin-top:10px">' + (hard ? "Lo más difícil ahora: <b>tema " + hard.n + "</b> (" + Math.round(hard.p * 100) + " %)." : "Aparecerán cuando haya al menos 25 respuestas por tema.") + (best ? " Lo más dominado: <b>tema " + best.n + "</b> (" + Math.round(best.p * 100) + " %)." : "") + "</p></div></div>" +
     '<div class="pu-row" style="grid-template-columns:1fr">' + pos(d) + "</div>" +
-    '<div class="pu-k"><span><b>' + nf(d.players || 0) + "</b> en el ranking · <b>" + nf(d.activeToday || 0) + "</b> activos hoy</span>" +
+    '<div class="pu-k"><span><b>' + nf(d.players || 0) + "</b> en el ranking, <b>" + nf(d.activeToday || 0) + "</b> activos hoy</span>" +
     '<span class="tg"><button type="button" class="pu-off" data-off>' + (on() ? "No contar mi actividad" : "Volver a contar mi actividad") + "</button></span></div>";
 }
 function paint(el, d) {
@@ -170,7 +170,7 @@ function ticker(el, href) {
     if (h.q) parts.push("<b>" + nf(h.q) + "</b> preguntas");
     if (h.mn >= 5) parts.push("<b>" + (h.mn >= 90 ? nf(h.mn / 60) + " h" : nf(h.mn) + " min") + "</b> de estudio");
     if (!parts.length && !(t.pk || 0)) { el.hidden = true; return; }
-    var txt = parts.length ? "Hoy en clase: " + parts.join(" · ") : "La clase lleva <b>" + nf(t.pk) + "</b> sobres abiertos";
+    var txt = parts.length ? "Hoy en clase: " + parts.join(", ") : "La clase lleva <b>" + nf(t.pk) + "</b> sobres abiertos";
     el.className = "pu-tick"; el.href = href || C.link || "#clasif"; el.hidden = false;
     el.innerHTML = '<span class="pu-live"><i aria-hidden="true"></i></span><span>' + txt + '</span><span class="go">Ver la clase en cifras →</span>';
   });

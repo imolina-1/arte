@@ -160,7 +160,7 @@ function p1card(r, i) {
     if (g.found && g.dr) defMsg = (g.dr.hits.length ? "Palabras clave de la definición modelo que has usado: " + g.dr.hits.map(function (w) { return '<span class="tag ok">' + esc(w) + "</span>"; }).join("") : '<span class="tag miss">tu definición no recoge ideas clave del modelo</span>') + (g.words < 8 ? ' <span class="small">(definición muy breve)</span>' : "");
     else if (g.dr && g.dr.maybe) defMsg = '<span class="tag miss">tu definición se parece a la de «' + esc(g.dr.maybe.t) + "», pero no escribes ese término</span>";
     var model = g.found || g.cands[0];
-    return '<article class="res"><div class="res-h">' + A.img(e, true) + '<div><h3>' + LET[i] + ") " + esc(e.pie) + '</h3><div class="stats">' + (e.obra ? esc(e.cab) : semOf(e.id)) + " · " + esc(A.temaLabel(e.tema)) + '</div><div class="stats">Tu término: ' + (esc(r.tv) || "<em>(en blanco)</em>") + "</div></div>" +
+    return '<article class="res"><div class="res-h">' + A.img(e, true) + '<div><h3>' + LET[i] + ") " + esc(e.pie) + '</h3><div class="stats">' + (e.obra ? esc(A.dot(e.cab)) : semOf(e.id)) + ", " + esc(A.temaLabel(e.tema)) + '</div><div class="stats">Tu término: ' + (esc(r.tv) || "<em>(en blanco)</em>") + "</div></div>" +
       A.ring(g.tot, 0.5, "0,5") + "</div>" +
       '<div class="notes"><p><strong>Término:</strong> ' + termMsg + "</p>" + (defMsg ? "<p><strong>Definición:</strong> " + defMsg + "</p>" : "") + "</div>" +
       '<details><summary>Definición modelo de «' + esc(model.t) + '»</summary><div class="model"><p class="justify">' + esc(model.def) + "</p>" + (model.obras.length ? "<div>" + cartelas(model.obras) + "</div>" : "") + "</div></details>" +
@@ -186,7 +186,7 @@ function p1result(ev) {
 }
 function p1hist() {
   var h = store("p1hist") || [], el = $("p1Hist");
-  el.innerHTML = h.length ? "<strong>Tus últimos simulacros en este navegador</strong><ul>" + h.map(function (x) { return "<li>" + esc(x.d) + " · " + num(x.s) + " / 2</li>"; }).join("") + "</ul>" : "";
+  el.innerHTML = h.length ? "<strong>Tus últimos simulacros en este navegador</strong><ul>" + h.map(function (x) { return "<li>" + esc(x.d) + ", " + num(x.s) + " / 2</li>"; }).join("") + "</ul>" : "";
 }
 function initP1() {
   p1.picker = A.temaPicker($("p1Chips"), 17, function () { $("p1Gen").disabled = !p1pool().length; $("p1Note").hidden = !!p1pool().length; }, A.temasImg);
@@ -243,7 +243,7 @@ function related(t, e) {
   return (t.obras || []).some(function (o) { var n = norm(o); return n.length >= 5 && (p.indexOf(n) >= 0 || n.indexOf(p) >= 0); });
 }
 function imgClash(t, e) { return (A.termsOfImg[e.id] || []).some(function (i) { return A.clash(GLOS[i], t); }); }
-function caption(e) { return esc(e.pie) + (e.nombre ? " · " + esc(e.nombre) : ""); }
+function caption(e) { return esc(e.pie) + (e.nombre ? ", " + esc(e.nombre) : ""); }
 function nextQ() {
   var v = $("tTema").value, box = $("tArea"); tst.cur = null;
   if (tst.mode === "img2term") {
@@ -262,7 +262,7 @@ function nextQ() {
         if (oc.dataset.done) return; oc.dataset.done = "1"; var good = ok.indexOf(t.id) >= 0; tdone("m1:" + e.id, e.id, good);
         oc.querySelectorAll(".opt").forEach(function (x) { if (ok.indexOf(+x.dataset.id) >= 0) x.classList.add("right"); else if (x === b) x.classList.add("wrong"); });
         var shown = good ? t : corr, others = ok.filter(function (i) { return i !== shown.id; });
-        $("qFb").innerHTML = '<div class="fb' + (good ? "" : " bad") + '"><p><strong>' + esc(shown.t) + "</strong> (" + esc(A.temaLabel(shown.tema)) + "). " + esc(shown.def) + '</p><p class="small">' + caption(e) + (e.obra ? " · " + esc(e.cab) : ' · <a href="#semblanzas?id=' + e.id + '">ver semblanza</a>') + "</p>" +
+        $("qFb").innerHTML = '<div class="fb' + (good ? "" : " bad") + '"><p><strong>' + esc(shown.t) + "</strong> (" + esc(A.temaLabel(shown.tema)) + "). " + esc(shown.def) + '</p><p class="small">' + caption(e) + (e.obra ? ", " + esc(A.dot(e.cab)) : ', <a href="#semblanzas?id=' + e.id + '">ver semblanza</a>') + "</p>" +
           (others.length ? '<p class="rel"><strong>También en esta obra:</strong> ' + A.termChips(others, 12) + "</p>" : "") + '</div><button class="btn" type="button" id="qNext">Siguiente <kbd>↵</kbd></button>';
         $("qNext").onclick = nextQ; $("qNext").focus({ preventScroll: true }); $("qNext").scrollIntoView({ block: "nearest", behavior: "smooth" });
       };
@@ -324,10 +324,6 @@ function initTest() {
 A.hooks.test = function () { if (!tst.cur) { tst.cur = 1; nextQ(); } };
 
 /* ---------- Inicio ---------- */
-function initInicio() {
-  var nT = GLOS.length, nS = A.SEMB.length, nI = A.imgs.length;
-  $("counts").innerHTML = [[nT, "términos del glosario (T1‑T18)"], [nS, "semblanzas de artistas (T1‑T17)"], [nI, "obras con imagen y términos enlazados"]].map(function (x) { return "<div><b>" + x[0] + "</b><span>" + x[1] + "</span></div>"; }).join("");
-}
 A.hooks.inicio = function () {
   var rows = [["fichas", "Fichas de obras (autor)"], ["img2term", "Imagen → término"], ["term2img", "Término → imagen"], ["def2term", "Definición → término"]];
   var any = false, h = rows.map(function (r) { var s = A.getStat(r[0]); if (!s.n) return ""; any = true; return "<li>" + r[1] + ": " + s.ok + " aciertos de " + s.n + " (" + Math.round(100 * s.ok / s.n) + " %)</li>"; }).join("");
@@ -346,5 +342,5 @@ function initPrint() {
     window.addEventListener("afterprint", done); A.track("glosario/imprimir", "Imprimir glosario"); setTimeout(function () { window.print(); }, 150);
   };
 }
-A.inits.push(initGlosario, initP1, initTest, initInicio, initPrint);
+A.inits.push(initGlosario, initP1, initTest, initPrint);
 })();

@@ -32,7 +32,7 @@ function qDetalle() {
     tag: "Detalle de obra", prompt: "¿De qué obra es este detalle?", key: e.id, kind: "detalle",
     media: '<div class="jg-crop" role="img" aria-label="Recorte ampliado de una obra" style="background-image:url(\'' + e.img + '\');background-size:' + zoom + '%;background-position:' + px + '% ' + py + '%"></div>',
     opts: opts.map(function (o) { return { t: o.pie, ok: o === e }; }),
-    why: function () { return "<p><strong>" + esc(e.pie) + "</strong>" + (e.nombre ? " · " + esc(e.nombre) : "") + ".</p>" + '<p class="jg-full">' + A.img(e, true) + "</p>"; }
+    why: function () { return "<p><strong>" + esc(e.pie) + "</strong>" + (e.nombre ? ", " + esc(e.nombre) : "") + ".</p>" + '<p class="jg-full">' + A.img(e, true) + "</p>"; }
   };
 }
 var MAPA = { a: "[aáàäâ]", e: "[eéèëê]", i: "[iíìïî]", o: "[oóòöô]", u: "[uúùüû]", n: "[nñ]", c: "[cç]" };
@@ -56,7 +56,7 @@ function qQuien() {
     tag: "¿Quién soy?", prompt: "Esta semblanza no lleva nombre. ¿De quién es?", key: e.id, kind: "quien",
     media: '<blockquote class="jg-txt">' + esc(snippet(e)) + "</blockquote>" + (style ? '<p class="stats">Pista: ' + esc(style) + "</p>" : ""),
     opts: opts.map(function (o) { return { t: o.nombre, ok: o === e }; }),
-    why: function () { return "<p><strong>" + esc(e.nombre) + "</strong> · " + esc(e.yl || "") + ' · <a href="#a-' + e.id + '">Leer su semblanza</a></p>'; }
+    why: function () { return "<p><strong>" + esc(e.nombre) + "</strong> " + esc(e.yl || "") + ', <a href="#a-' + e.id + '">Leer su semblanza</a></p>'; }
   };
 }
 function qOrden() {
@@ -81,7 +81,7 @@ function qEstilo() {
     tag: "Estilo", prompt: "¿A qué estilo corresponde esta característica?", key: "t2:" + e.id, kind: "estilo",
     media: '<blockquote class="jg-txt">' + esc(p[0].split(" @@ ")[0]) + "</blockquote>",
     opts: opts.map(function (o) { return { t: o.t, ok: o === e }; }),
-    why: function () { return "<p><strong>" + esc(e.t) + "</strong> · " + esc(e.cr) + ' · <a href="#temas?id=' + e.id + '">Ver la ficha</a></p>'; }
+    why: function () { return "<p><strong>" + esc(e.t) + "</strong> " + esc(e.cr) + ', <a href="#temas?id=' + e.id + '">Ver la ficha</a></p>'; }
   };
 }
 var MAKE = { detalle: qDetalle, quien: qQuien, orden: qOrden, estilo: qEstilo };
@@ -105,7 +105,7 @@ function start(k) {
 }
 function head() {
   var g = GAMES[ST.k];
-  return '<div class="jg-head"><button class="linkbtn" id="jgExit" type="button">← Juegos</button><span class="stats" role="status">' + esc(g.n) + " · " + Math.min(ST.i + 1, ST.qs.length) + " / " + ST.qs.length + " · " + ST.pts + " puntos</span></div>" +
+  return '<div class="jg-head"><button class="linkbtn" id="jgExit" type="button">← Juegos</button><span class="stats" role="status">' + esc(g.n) + ", " + Math.min(ST.i + 1, ST.qs.length) + " / " + ST.qs.length + ", " + ST.pts + " puntos</span></div>" +
     '<div class="rp-prog" aria-hidden="true"><div style="width:' + Math.round(100 * ST.i / ST.qs.length) + '%"></div></div>';
 }
 function draw() {
@@ -146,7 +146,7 @@ function ordUndo() {
 function ordCheck() {
   var q = ST.qs[ST.i], ok = q.right.every(function (e, i) { return e.id === ST.picked[i]; });
   Array.prototype.forEach.call(document.querySelectorAll("#jgOrd .opt"), function (b) { b.disabled = true; });
-  finish(q, ok, "<p>Orden correcto:</p><ol class=\"jg-sol\">" + q.right.map(function (e) { return '<li><a href="#a-' + e.id + '">' + esc(e.nombre) + "</a> · " + esc(e.yl || "") + "</li>"; }).join("") + "</ol>");
+  finish(q, ok, "<p>Orden correcto:</p><ol class=\"jg-sol\">" + q.right.map(function (e) { return '<li><a href="#a-' + e.id + '">' + esc(e.nombre) + "</a>, " + esc(e.yl || "") + "</li>"; }).join("") + "</ol>");
 }
 function end() {
   var k = ST.k, mx = ST.qs.length * 10, pct = ST.pts / mx; setBest(k, ST.pts);

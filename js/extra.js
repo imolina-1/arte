@@ -55,7 +55,7 @@ function repDraw() {
     var face = mode === "face";
     front = face ? A.face(e, false).replace("data-zoom", "") : '<div class="rp-name">' + esc(e.nombre) + "</div>";
     q = face ? "¿Quién es y de qué época?" : "¿Época, estilo y obras?";
-    back = '<h3>' + esc(e.nombre) + '</h3><p class="stats">' + esc(e.cab) + "</p><p><strong>" + esc(e.yl) + "</strong> · " + esc(A.temaLabel(e.tema)) + (e.compl ? " · complementaria" : "") + '</p><div class="rp-works">' + cartelasOf(e.obras) + '</div><p><a href="#a-' + e.id + '">Abrir la ficha completa →</a></p>';
+    back = '<h3>' + esc(e.nombre) + '</h3><p class="stats">' + esc(A.dot(e.cab)) + "</p><p><strong>" + esc(e.yl) + "</strong> " + esc(A.temaLabel(e.tema)) + (e.compl ? ", complementaria" : "") + '</p><div class="rp-works">' + cartelasOf(e.obras) + '</div><p><a href="#a-' + e.id + '">Abrir la ficha completa →</a></p>';
   }
   $("rpCard").innerHTML = '<div class="rp-front">' + front + '<p class="rp-q">' + q + "</p></div>" + (rep.shown ? '<div class="rp-back" aria-live="polite">' + back + "</div>" : "");
   $("rpFlip").classList.toggle("hidden", rep.shown); $("rpRate").classList.toggle("hidden", !rep.shown);
@@ -64,7 +64,7 @@ function repDraw() {
 }
 function repStats() {
   var p = rep.pool.length ? rep.pool : repPool(), m = A.mastered(p, rkey);
-  $("rpStat").textContent = m + " de " + p.length + " dominadas · " + rep.seen + " vistas en esta sesión";
+  $("rpStat").textContent = m + " de " + p.length + " dominadas, " + rep.seen + " vistas en esta sesión";
   var pct = p.length ? Math.round(100 * m / p.length) : 0; $("rpBar").style.width = pct + "%"; $("rpBar").parentNode.setAttribute("aria-valuenow", pct);
 }
 function repRate(ok) { if (!rep.cur) return; A.setBox(rkey(rep.cur), ok); rep.seen++; repNext(); }
@@ -124,7 +124,7 @@ function fichaArt(id) {
   var gal = worksGallery(e);
   var head = e.ret ? A.face(e, false) : (e.img ? A.img(e, false) : "");
   $("fiBox").innerHTML =
-    '<article class="fi"><header class="fi-h">' + head + '<div><p class="eyebrow">' + esc(A.temaLabel(e.tema)) + (e.compl ? " · complementaria" : "") + "</p><h2>" + esc(e.nombre) + '</h2><p class="fi-dates">' + esc(e.yl) + '</p><p class="stats">' + esc(e.cab) + "</p></div></header>" +
+    '<article class="fi"><header class="fi-h">' + head + '<div><p class="eyebrow">' + esc(A.temaLabel(e.tema)) + (e.compl ? ", complementaria" : "") + "</p><h2>" + esc(e.nombre) + '</h2><p class="fi-dates">' + esc(e.yl) + '</p><p class="stats">' + esc(A.dot(e.cab)) + "</p></div></header>" +
     (e.y0 !== undefined && e.y0 !== null ? '<h3 class="fi-s">En la línea del tiempo</h3>' + A.miniTl(e) : "") +
     '<h3 class="fi-s">Semblanza</h3><div class="body">' + A.sections(e.texto) + "</div>" +
     (gal.length ? '<h3 class="fi-s">Obras</h3><div class="fi-gal">' + gal.map(function (g) { return '<figure><img src="' + esc(g.src) + '" data-zoom data-full="' + esc(g.full) + '" data-cap="' + esc(g.cap) + '" data-cr="' + esc(g.cr || "") + '" alt="' + esc(g.cap) + '" loading="lazy" decoding="async"><figcaption>' + esc(g.cap) + "</figcaption></figure>"; }).join("") + "</div>" : "") +
@@ -132,7 +132,7 @@ function fichaArt(id) {
     (cont.length ? '<h3 class="fi-s">Contemporáneos</h3><p class="rel">' + cont.map(function (o) { return '<a class="semchip" href="#a-' + o.id + '" title="' + esc(o.yl) + '">' + esc(o.nombre) + "</a>"; }).join("") + "</p>" : "") +
     '<div class="row fi-act"><a class="btn" href="#artista?id=' + e.id + '">Practicar esta semblanza</a><a class="btn ghost" href="#cronologia?t=' + e.tema + '">Ver su tema en la línea del tiempo</a>' + (function () { var h = A.esHref(e.y0 != null ? (e.y0 + y1of(e)) / 2 : null, e.id); return h ? '<a class="btn ghost" href="' + esc(h.u) + '" target="_blank" rel="noopener">' + esc(h.t) + " ↗</a>" : ""; })() + "</div>" +
     '<div class="fi-nav" role="navigation" aria-label="Artistas del mismo tema">' + (prev ? '<a href="#a-' + prev.id + '">← ' + esc(prev.nombre) + "</a>" : "<span></span>") + (next ? '<a href="#a-' + next.id + '">' + esc(next.nombre) + " →</a>" : "<span></span>") + "</div></article>";
-  document.title = e.nombre + " · Historia del Arte · PAU " + A.pauYear();
+  document.title = e.nombre + ", Historia del Arte, PAU " + A.pauYear();
   A.track("ficha/" + e.id, "Ficha: " + e.nombre);
 }
 A.hooks.ficha = function (p) { fichaArt(p.id); };

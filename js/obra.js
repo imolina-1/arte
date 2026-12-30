@@ -55,7 +55,7 @@ function styleHit(c, ans) {
   return sig(c.s).some(function (t) { return t.length >= 6 && t !== "italiano" && wordHit(ws, t); }) ? 0.6 : 0;
 }
 var IDL = [["t", "Título"], ["a", "Autor"], ["f", "Cronología"], ["s", "Estilo o movimiento"]];
-/* a) 4 × 0,25 · b) análisis formal 0,9 + estilo 0,5 + tema y contexto 0,6 */
+/* a) 4 × 0,25, b) análisis formal 0,9 + estilo 0,5 + tema y contexto 0,6 */
 function grade(c, id, txt) {
   var g = { id: { t: titleHit(c.t, id.t) ? 1 : 0, a: authHit(c.a, id.a) ? 1 : 0, f: chronoHit(c, id.f), s: styleHit(c, id.s) }, b: {}, ans: id, txt: txt };
   g.p1 = Object.keys(g.id).reduce(function (s, k) { return s + 0.25 * g.id[k]; }, 0);
@@ -75,16 +75,16 @@ function idTable(c) {
 }
 function authLinks(c) {
   var h = esc(c.a), e = A.SEMB.filter(function (s) { return !s.obra && (norm(c.a) === norm(s.nombre) || norm(s.nombre).indexOf(norm(c.a)) === 0 || (norm(c.a).split(" ").length > 1 && norm(c.a).indexOf(norm(s.nombre)) >= 0)); })[0];
-  return e ? h + ' · <a href="#a-' + e.id + '">semblanza</a>' : h;
+  return e ? h + ', <a href="#a-' + e.id + '">semblanza</a>' : h;
 }
 function bar(v, max, lab) { var c = v >= 0.7 ? "" : v >= 0.4 ? "mid" : "low"; return "<span>" + lab + '</span><div class="bar ' + c + '"><i style="width:' + Math.round(v * 100) + '%"></i></div><span class="stats">' + num(v * max) + " / " + num(max) + "</span>"; }
 function card(c, g) {
   var o = A.sById[c.id], real = { t: c.t, a: c.a || "Desconocido", f: c.f, s: c.s };
-  return '<article class="res ob-res"><div class="res-h">' + A.img(o, true) + "<div><h3>" + esc(c.t) + '</h3><div class="stats">' + esc(A.temaLabel(c.tema)) + '</div><div class="stats">' + g.words + " palabras · ≈ " + Math.round(g.words / 11) + " líneas" + (g.pen < 1 ? " · respuesta breve" : "") + "</div></div>" + A.ring(g.tot, 3, "3") + "</div>" +
-    '<div class="notes"><h4>a) Identificación · ' + num(g.p1) + ' / 1</h4><ul class="ob-chk">' + IDL.map(function (l) {
+  return '<article class="res ob-res"><div class="res-h">' + A.img(o, true) + "<div><h3>" + esc(c.t) + '</h3><div class="stats">' + esc(A.temaLabel(c.tema)) + '</div><div class="stats">' + g.words + " palabras, ≈ " + Math.round(g.words / 11) + " líneas" + (g.pen < 1 ? ", respuesta breve" : "") + "</div></div>" + A.ring(g.tot, 3, "3") + "</div>" +
+    '<div class="notes"><h4>a) Identificación, ' + num(g.p1) + ' / 1</h4><ul class="ob-chk">' + IDL.map(function (l) {
       var v = g.id[l[0]]; return '<li class="' + (v === 1 ? "y" : v ? "p" : "n") + '"><b>' + l[1] + "</b><span>" + (esc(g.ans[l[0]]) || "<em>en blanco</em>") + "</span><small>" + (v === 1 ? "" : (v ? "Incompleto: " : "")) + esc(real[l[0]]) + "</small></li>";
     }).join("") + "</ul>" +
-    "<h4>b) Comentario formal y estilístico · " + num(g.p2) + ' / 2</h4><div class="crit">' + bar(g.r.f * g.pen, 0.9, "Análisis formal") + bar(g.r.e * g.pen, 0.5, "Estilo") + bar(g.r.x * g.pen, 0.6, "Tema y contexto") + "</div>" +
+    "<h4>b) Comentario formal y estilístico, " + num(g.p2) + ' / 2</h4><div class="crit">' + bar(g.r.f * g.pen, 0.9, "Análisis formal") + bar(g.r.e * g.pen, 0.5, "Estilo") + bar(g.r.x * g.pen, 0.6, "Tema y contexto") + "</div>" +
     BL.map(function (b) { var L = g.b[b[0]]; return "<p><strong>" + b[1] + ":</strong> " + L.map(function (x) { return '<span class="tag ' + (x.ok ? "ok" : "miss") + '">' + esc(x.k) + "</span>"; }).join("") + "</p>"; }).join("") + "</div>" +
     '<details open><summary>Comentario modelo</summary><div class="model">' + model(c) + "</div></details>" +
     (g.txt.trim() ? '<details><summary>Tu comentario</summary><div class="model"><p>' + esc(g.txt).replace(/\n/g, "<br>") + "</p></div></details>" : "") + "</article>";
@@ -92,10 +92,10 @@ function card(c, g) {
 var NOTE = '<p class="disclaimer">Nota orientativa: busca datos y vocabulario, no valora la redacción ni detecta errores. En verde, lo que has usado; en gris, lo que podrías añadir. No hace falta ponerlo todo para tener el máximo.</p>';
 function fields(px) {
   return '<fieldset class="ob-f"><legend>a) Identificación <small>1 punto</small></legend>' + IDL.map(function (l) { return '<label for="' + px + l[0] + '">' + l[1] + '</label><input id="' + px + l[0] + '" type="text" autocomplete="off" spellcheck="false"' + (l[0] === "a" ? ' placeholder="Si no se conoce, escribe «desconocido»"' : l[0] === "f" ? ' placeholder="Fecha o siglo"' : "") + ">"; }).join("") +
-    '</fieldset><label class="ob-l" for="' + px + 'x">b) Comentario formal y estilístico <small>2 puntos</small></label><p class="ob-g">Tema · técnica y materiales · composición, luz y color (o planta, soportes y cubierta) · por qué es de ese estilo · función y contexto</p><textarea id="' + px + 'x" rows="12" spellcheck="true"></textarea><div class="meter" id="' + px + 'm">0 palabras</div>';
+    '</fieldset><label class="ob-l" for="' + px + 'x">b) Comentario formal y estilístico <small>2 puntos</small></label><p class="ob-g">Tema, técnica y materiales, composición, luz y color (o planta, soportes y cubierta), por qué es de ese estilo, función y contexto</p><textarea id="' + px + 'x" rows="12" spellcheck="true"></textarea><div class="meter" id="' + px + 'm">0 palabras</div>';
 }
 function read(px) { var r = {}; IDL.forEach(function (l) { r[l[0]] = $(px + l[0]).value; }); return r; }
-function meter(px) { var ta = $(px + "x"), m = $(px + "m"); function f() { var n = words(ta.value).length; m.textContent = n + " palabras · ≈ " + Math.round(n / 11) + " líneas manuscritas"; } ta.addEventListener("input", f); f(); }
+function meter(px) { var ta = $(px + "x"), m = $(px + "m"); function f() { var n = words(ta.value).length; m.textContent = n + " palabras, ≈ " + Math.round(n / 11) + " líneas manuscritas"; } ta.addEventListener("input", f); f(); }
 function best(id) { return (store("p4best") || {})[id]; }
 function saveBest(c, tot) {
   var b = store("p4best") || {}; if (!(b[c.id] >= tot)) b[c.id] = tot; store("p4best", b);
@@ -114,7 +114,7 @@ function lista() {
     h += '<a class="ob-c" href="#comentario?id=' + c.id + '"><span class="ob-i"><img src="' + esc(o.th || o.img) + '" alt="" loading="lazy" decoding="async"></span><b>' + esc(c.t) + "</b><small>" + esc(c.a ? c.a.split(";")[0] : c.f) + "</small>" + (s != null ? '<em class="' + (s >= 2.1 ? "ok" : "") + '">' + num(s) + " / 3</em>" : "") + "</a>";
   });
   $("obBox").innerHTML = '<div class="ob-top"><a class="btn" href="#comentario?m=sim">Simulacro: elige una de dos</a><a class="btn ghost" href="#comentario?m=azar">Una al azar</a><label class="sr" for="obF">Temas</label><select id="obF">' + A.temaOptions(17) + "</select></div>" +
-    '<p class="stats">' + L.length + " obras con comentario modelo · " + dom + (dom === 1 ? " dominada" : " dominadas") + "</p>" + h + "</div>";
+    '<p class="stats">' + L.length + " obras con comentario modelo, " + dom + (dom === 1 ? " dominada" : " dominadas") + "</p>" + h + "</div>";
   $("obF").value = v; $("obF").onchange = function () { store("p4f", this.value); lista(); };
 }
 function around(c) { var L = COM.slice().sort(function (a, b) { return a.tema - b.tema; }), i = L.indexOf(c); return [L[i - 1], L[i + 1]]; }
@@ -183,7 +183,7 @@ function xIntro() {
   $("exBox").innerHTML = '<div class="ex-in"><table class="ex-tb"><tbody>' + [["1", "Cuatro términos, uno por imagen", "2"], ["2", "Un tema de dos: características, artistas y obras", "2"], ["3", "Tres artistas de cinco", "3"], ["4", "Una obra de dos: identificación y comentario", "3"]].map(function (r) { return "<tr><th>" + r[0] + "</th><td>" + r[1] + "</td><td><b>" + r[2] + "</b> puntos</td></tr>"; }).join("") + "</tbody></table>" +
     '<div class="row"><label for="exV">Temario</label><select id="exV"><option value="all">Todo (T1-T17)</option><option value="e1">1.ª evaluación (T1-T5)</option><option value="e2">2.ª evaluación (T6-T12)</option><option value="e3">3.ª evaluación (T13-T17)</option></select><button class="btn" id="exGo" type="button">Empezar un examen</button>' + (d && !d.done ? '<button class="btn ghost" id="exCont" type="button">Seguir con el que dejaste</button>' : "") + "</div>" +
     '<p class="small">Lo que escribes se guarda en este navegador. También puedes imprimirlo y hacerlo a mano.</p></div>' +
-    (h.length ? '<div class="hist"><strong>Tus exámenes</strong><ul>' + h.map(function (x) { return "<li>" + esc(x.d) + " · " + num(x.s) + " / 10 · " + x.p.map(function (n, i) { return "P" + (i + 1) + " " + num(n); }).join(" · ") + "</li>"; }).join("") + "</ul></div>" : "");
+    (h.length ? '<div class="hist"><strong>Tus exámenes</strong><ul>' + h.map(function (x) { return "<li>" + esc(x.d) + ", " + num(x.s) + " / 10, " + x.p.map(function (n, i) { return "P" + (i + 1) + " " + num(n); }).join(", ") + "</li>"; }).join("") + "</ul></div>" : "");
   $("exGo").onclick = function () { xGen($("exV").value); xDraw(); window.scrollTo(0, 0); };
   if ($("exCont")) $("exCont").onclick = function () { X = d; X.end = Math.max(X.end, Date.now() + 6e4 * 10); xDraw(); window.scrollTo(0, 0); };
 }
@@ -246,7 +246,7 @@ A.hooks.inicio = function (p) {
   var bx = A.boxAll(), b4 = store("p4best") || {}, cnt = function (f) { return Object.keys(bx).filter(function (k) { return bx[k] >= 3 && f(k); }).length; };
   var tg = {}; Object.keys(bx).forEach(function (k) { if (bx[k] >= 3 && /^(rt|rd|m2|m3):/.test(k)) tg[k.split(":")[1]] = 1; });
   var d = [[Object.keys(tg).length, A.GLOS.length, "términos"], [cnt(function (k) { return k.indexOf("t2:") === 0; }), window.ARTE_TEMAS.length, "temas"], [cnt(function (k) { return k.indexOf("r:") === 0; }), A.SEMB.length, "artistas"], [COM.filter(function (c) { return b4[c.id] >= 2.1; }).length, COM.length, "obras"]];
-  [].forEach.call(box.querySelectorAll(".pt-b"), function (el, i) { var x = d[i]; el.innerHTML = '<span class="ex-b"><u style="width:' + (100 * x[0] / x[1]) + '%"></u></span><small>' + x[0] + " de " + x[1] + " " + x[2] + " dominad" + (i === 1 || i === 2 || i === 0 ? "os" : "as") + "</small>"; });
+  [].forEach.call(box.querySelectorAll(".pt-b"), function (el, i) { var x = d[i]; el.innerHTML = "<b>" + x[0] + "</b> de " + x[1] + " " + x[2] + (i === 3 ? " dominadas" : " dominados"); });
 };
 A.p4grade = grade;
 })();

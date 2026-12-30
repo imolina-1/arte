@@ -95,9 +95,14 @@ La experiencia (XP), la racha y los cromos se guardan solo en el navegador (`loc
 
 Comparte servidor con la web de Historia de España: la función `/api/lb?b=arte` de https://historiapau.pages.dev (Cloudflare Pages Function + D1, tabla `lbA`). Si esa función cae, la clasificación de Arte deja de cargar, pero el resto de la web funciona. La URL está en `LB_URL`, en `js/juego.js`. El profesor puede retirar filas desde «Moderación (profesor)» en la clasificación con su clave de administración. Las cifras se calculan en el dispositivo; el servidor limita subidas anormales, así que es orientativo, no a prueba de trampas.
 
-## Identidad visual (v20)
+## Diseño
 
-Titulares en Bricolage Grotesque (variable, ancho 75-100 %, `fonts/bricolage-latin-wdth-normal.woff2`, licencia OFL), texto de estudio en Spectral e interfaz en Inter. Paleta: ciruela (`--green`, la marca), lima (`--hl`, el resaltador), violeta (`--gold`), tinta y papel; el verde queda solo para «acierto» (`--ok`). Se descartó azul + rojo porque, con luminancias casi iguales (razón 1,9), vibran; ciruela y lima tienen una razón de luminancia de ≈11 y no vibran. Todo lo visual de esta capa está en `css/identidad.css`, que se carga la última y pisa a `style.css` y `juego.css`. La portada usa un índice numerado en lugar de tarjetas; los textos de las vistas están en `index.html` y `js/juego.js`.
+Cartel impreso a dos tintas sobre blanco. Las dos webs comparten sistema y cambian la tinta: almagre `#a1241c` en Historia de España, verde de sala de museo `#0c5a44` en Historia del Arte.
+
+- Archivo (ancho 62-125 por ciento) para todo; Ibarra Real Nova solo para textos históricos, títulos de obra y cartelas. Ambas con licencia SIL OFL, en `fonts/`.
+- La portada dibuja el examen a escala: cada parte ocupa el ancho de sus puntos.
+- No se usan sombras duras, inclinaciones, rótulos en mayúsculas encima de los títulos, emojis de adorno ni tarjetas donde basta una lista. Los cromos y los sobres son la excepción.
+- `css/cartel.css` se carga la última y **no se edita a mano**: se cambia `herramientas/diseno/` (`comun.css`, `es.css`, `ar.css`, y los colores en `tok.py`) y se ejecuta `python3 tok.py` desde esa carpeta. La carpeta es idéntica en los dos repositorios: un cambio en `comun.css` hay que copiarlo al otro.
 
 ## Buscador y línea del tiempo (v20)
 

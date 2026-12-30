@@ -97,25 +97,25 @@ function resultCard(r) {
   var epTxt = (g.centHit ? '<span class="tag ok">siglo o fecha</span>' : '<span class="tag miss">falta el siglo o una fecha</span>') +
     (g.styleHit.length ? '<span class="tag ok">estilo: ' + esc(g.styleHit.join(", ")) + "</span>" : '<span class="tag miss">nombra el estilo: ' + esc(g.ep.styleLabel) + "</span>");
   return '<article class="res"><div class="res-h">' + A.face(e, true) +
-    "<div><h3>" + esc(e.nombre) + '</h3><div class="stats">' + esc(e.cab) + '</div><div class="stats">' + g.words + " palabras · ≈ " + Math.round(g.words / 11) + " líneas" + (g.pen < 1 ? ' · <span style="color:var(--ochre)">respuesta breve</span>' : "") + "</div></div>" +
+    "<div><h3>" + esc(e.nombre) + '</h3><div class="stats">' + esc(A.dot(e.cab)) + '</div><div class="stats">' + g.words + " palabras, ≈ " + Math.round(g.words / 11) + " líneas" + (g.pen < 1 ? ', <span style="color:var(--ochre)">respuesta breve</span>' : "") + "</div></div>" +
     A.ring(g.total, 1, "1") + "</div>" +
     '<div class="crit">' +
     "<span>Época</span><div class=\"bar " + barCls(g.sEp) + '"><i style="width:' + Math.round(g.sEp * 100) + '%"></i></div><span class="stats">' + num(0.3 * g.sEp * g.pen) + " / 0,30</span>" +
     "<span>Características</span><div class=\"bar " + barCls(g.sCar) + '"><i style="width:' + Math.round(g.sCar * 100) + '%"></i></div><span class="stats">' + num(0.35 * g.sCar * g.pen) + " / 0,35</span>" +
     "<span>Obras</span><div class=\"bar " + barCls(g.sOb) + '"><i style="width:' + Math.round(g.sOb * 100) + '%"></i></div><span class="stats">' + num(0.35 * g.sOb * g.pen) + " / 0,35</span>" +
-    '</div><p class="small" style="padding:0 18px">Reparto orientativo del punto: época 0,30 · características 0,35 · obras 0,35' + (g.pen < 1 ? " · descuento por respuesta breve (" + Math.round((1 - g.pen) * 100) + " %)" : "") + ". La nota se redondea a 0,05.</p>" + '<div class="notes">' +
+    '</div><p class="small" style="padding:0 18px">Reparto orientativo del punto: época 0,30, características 0,35, obras 0,35' + (g.pen < 1 ? ", descuento por respuesta breve (" + Math.round((1 - g.pen) * 100) + " %)" : "") + ". La nota se redondea a 0,05.</p>" + '<div class="notes">' +
     "<p><strong>Época:</strong> " + epTxt + "</p>" +
     "<p><strong>Rasgos que has usado:</strong> " + (g.tHit.length ? g.tHit.map(function (t) { return '<span class="tag ok">' + esc(t) + "</span>"; }).join("") : '<span class="stats">ninguno del modelo</span>') + (tMiss.length ? "<br><strong>Podrías añadir:</strong> " + tMiss.map(function (t) { return '<span class="tag miss">' + esc(t) + "</span>"; }).join("") : "") + "</p>" +
     "<p><strong>Obras citadas:</strong> " + (g.wHit.length ? g.wHit.map(function (t) { return '<span class="tag ok">' + esc(t) + "</span>"; }).join("") : '<span class="stats">ninguna reconocida</span>') + (miss.length ? "<br><strong>Te faltan:</strong> " + miss.map(function (t) { return '<span class="tag miss">' + esc(t) + "</span>"; }).join("") : "") + "</p>" +
     relTerms(e, 12).replace('class="rel"', 'class="rel" style="margin:6px 0"') +
-    '</div><details><summary>Comparar con la semblanza modelo</summary><div class="model"><p class="cab">' + esc(e.cab) + '</p><div class="body">' + A.sections(e.texto) + "</div>" + cartelas(e) + "</div></details>" +
+    '</div><details><summary>Comparar con la semblanza modelo</summary><div class="model"><p class="cab">' + esc(A.dot(e.cab)) + '</p><div class="body">' + A.sections(e.texto) + "</div>" + cartelas(e) + "</div></details>" +
     '<details><summary>Tu respuesta</summary><div class="model"><p>' + (esc(r.ans).replace(/\n/g, "<br>") || "<em>(en blanco)</em>") + "</p></div></details></article>";
 }
 A.p3grade = grade; A.p3card = resultCard;
 function drawHist() {
   var h = store("pau3hist") || [], el = $("hist");
   if (!h.length) { el.innerHTML = ""; return; }
-  el.innerHTML = "<strong>Tus últimos simulacros en este navegador</strong><ul>" + h.map(function (x) { return "<li>" + esc(x.d) + " · " + num(x.s) + " / 3 · " + esc(x.a.join(", ")) + "</li>"; }).join("") + "</ul>";
+  el.innerHTML = "<strong>Tus últimos simulacros en este navegador</strong><ul>" + h.map(function (x) { return "<li>" + esc(x.d) + ", " + num(x.s) + " / 3, " + esc(x.a.join(", ")) + "</li>"; }).join("") + "</ul>";
 }
 function initSim() {
   picker = A.temaPicker($("temaChips"), 17, function () { $("gen").disabled = !pool().length; });
@@ -129,12 +129,12 @@ function initSim() {
     var f = $("writeForm"); f.innerHTML = "";
     chosen.forEach(function (e, i) {
       var d = document.createElement("div"); d.className = "answer";
-      d.innerHTML = '<label for="ans' + i + '">' + (i + 1) + ". " + esc(e.nombre) + '</label><textarea id="ans' + i + '" spellcheck="true" placeholder="Época… Características… Obras…"></textarea><button type="button" class="scaffold">Insertar guion: época, características, obras</button><div class="meter" id="m' + i + '">0 palabras · ≈ 0 líneas manuscritas</div>';
+      d.innerHTML = '<label for="ans' + i + '">' + (i + 1) + ". " + esc(e.nombre) + '</label><textarea id="ans' + i + '" spellcheck="true" placeholder="Época… Características… Obras…"></textarea><button type="button" class="scaffold">Insertar guion: época, características, obras</button><div class="meter" id="m' + i + '">0 palabras, ≈ 0 líneas manuscritas</div>';
       f.appendChild(d);
       d.querySelector(".scaffold").onclick = function () { var ta = $("ans" + i); if (!ta.value.trim()) ta.value = "Época: \n\nCaracterísticas: \n\nObras: "; ta.focus(); ta.setSelectionRange(8, 8); };
       d.querySelector("textarea").addEventListener("input", function (ev) {
         var n = norm(ev.target.value) ? norm(ev.target.value).split(" ").length : 0;
-        $("m" + i).textContent = n + " palabras · ≈ " + Math.round(n / 11) + " líneas manuscritas";
+        $("m" + i).textContent = n + " palabras, ≈ " + Math.round(n / 11) + " líneas manuscritas";
       });
     });
     var sub = document.createElement("div"); sub.className = "row"; sub.innerHTML = '<button class="btn" type="submit">Entregar y corregir</button>'; f.appendChild(sub);
@@ -179,7 +179,7 @@ function ficPool() {
 var fses = { ok: 0, n: 0 };
 function showStat() {
   var p = ficPool(), dom = A.mastered(p, function (x) { return x.id; });
-  $("ficStats").textContent = fses.ok + " aciertos de " + fses.n + " en esta sesión · " + dom + " de " + p.length + " obras dominadas";
+  $("ficStats").textContent = fses.ok + " aciertos de " + fses.n + " en esta sesión, " + dom + " de " + p.length + " obras dominadas";
 }
 function nextFic() {
   var p = ficPool();
@@ -224,9 +224,9 @@ function drawList() {
   $("conBanner").classList.toggle("hidden", !one);
   $("list").innerHTML = items.length ? items.map(function (e) {
     return '<article class="entry" id="s-' + e.id + '">' + (e.img || e.ret ? A.face(e, true) : '<div class="noimg" aria-hidden="true">' + A.esc(e.nombre.replace(/\([^)]*\)/g, "").split(/[ -]+/).filter(function (w) { return /^[A-ZÁÉÍÓÚÑ]/.test(w); }).slice(0, 2).map(function (w) { return w[0]; }).join("")) + '</div>') +
-      '<div><div class="t">' + esc(A.temaLabel(e.tema)) + (e.compl ? " · complementaria" : "") + "</div><h3>" + esc(e.nombre) + '</h3><div class="stats">' + esc(e.cab) + "</div>" +
+      '<div><div class="t">' + esc(A.temaLabel(e.tema)) + (e.compl ? ", complementaria" : "") + "</div><h3>" + esc(e.nombre) + '</h3><div class="stats">' + esc(A.dot(e.cab)) + "</div>" +
       '<details style="border:0"' + (one ? " open" : "") + '><summary style="padding:8px 0">Leer la semblanza</summary><div class="body">' + A.sections(e.texto) + "</div></details>" + cartelas(e) + relTerms(e, 16) +
-      '<div style="margin-top:8px"><button type="button" class="linkbtn" data-link="' + e.id + '">Copiar enlace a esta semblanza</button> <span class="stats" role="status"></span> · <a class="linkbtn" href="#artista?id=' + e.id + '">Practicar esta semblanza (nota sobre 1)</a></div></div></article>';
+      '<div style="margin-top:8px"><button type="button" class="linkbtn" data-link="' + e.id + '">Copiar enlace a esta semblanza</button> <span class="stats" role="status"></span> <a class="linkbtn" href="#artista?id=' + e.id + '">Practicar esta semblanza (nota sobre 1)</a></div></div></article>';
   }).join("") : '<p class="lead">No hay semblanzas con esa búsqueda. Prueba con otro nombre u obra.</p>';
 }
 function initConsulta() {
@@ -253,18 +253,18 @@ var art = { cur: null };
 function artFill(sel) {
   var v = $("aTema").value, list = DATA.filter(function (e) { return A.inFilter(e.tema, v); });
   list.sort(function (a, b) { return a.tema - b.tema || (norm(a.nombre) < norm(b.nombre) ? -1 : 1); });
-  $("aSel").innerHTML = '<option value="">Elige un artista…</option>' + list.map(function (e) { return '<option value="' + e.id + '">' + esc(e.nombre) + " · T" + e.tema + (e.compl ? " (compl.)" : "") + "</option>"; }).join("");
+  $("aSel").innerHTML = '<option value="">Elige un artista…</option>' + list.map(function (e) { return '<option value="' + e.id + '">' + esc(e.nombre) + ", T" + e.tema + (e.compl ? " (compl.)" : "") + "</option>"; }).join("");
   if (sel) $("aSel").value = sel;
 }
 function artShow(e) {
   art.cur = e; $("aSel").value = e.id; $("aWork").classList.remove("hidden"); $("aResult").innerHTML = "";
-  $("aName").textContent = e.nombre; $("aAns").value = ""; $("aMeter").textContent = "0 palabras · ≈ 0 líneas manuscritas";
-  $("aHint").textContent = A.temaLabel(e.tema) + (e.compl ? " · complementaria (no entra en el examen)" : "") + ". Escribe unas diez líneas: época, características y obras más significativas.";
+  $("aName").textContent = e.nombre; $("aAns").value = ""; $("aMeter").textContent = "0 palabras, ≈ 0 líneas manuscritas";
+  $("aHint").textContent = A.temaLabel(e.tema) + (e.compl ? ", complementaria (no entra en el examen)" : "") + ". Escribe unas diez líneas: época, características y obras más significativas.";
   A.track("artista/elegido/" + e.id, "Un artista: " + e.nombre);
 }
 function artHist() {
   var h = store("pau1hist") || [], el = $("aHist");
-  el.innerHTML = h.length ? "<strong>Tus últimos intentos en este navegador</strong><ul>" + h.map(function (x) { return "<li>" + esc(x.d) + " · " + esc(x.a) + " · " + num(x.s) + " / 1</li>"; }).join("") + "</ul>" : "";
+  el.innerHTML = h.length ? "<strong>Tus últimos intentos en este navegador</strong><ul>" + h.map(function (x) { return "<li>" + esc(x.d) + ", " + esc(x.a) + ", " + num(x.s) + " / 1</li>"; }).join("") + "</ul>" : "";
 }
 function initArtista() {
   $("aTema").innerHTML = A.temaOptions(17); artFill();
@@ -276,7 +276,7 @@ function initArtista() {
   };
   $("aAns").addEventListener("input", function (ev) {
     var n = norm(ev.target.value) ? norm(ev.target.value).split(" ").length : 0;
-    $("aMeter").textContent = n + " palabras · ≈ " + Math.round(n / 11) + " líneas manuscritas";
+    $("aMeter").textContent = n + " palabras, ≈ " + Math.round(n / 11) + " líneas manuscritas";
   });
   $("aScaf").onclick = function () { var ta = $("aAns"); if (!ta.value.trim()) ta.value = "Época: \n\nCaracterísticas: \n\nObras: "; ta.focus(); ta.setSelectionRange(8, 8); };
   $("aForm").addEventListener("submit", function (ev) {
@@ -284,7 +284,7 @@ function initArtista() {
     var ans = $("aAns").value, g = grade(e, ans);
     $("aResult").innerHTML = resultCard({ e: e, g: g, ans: ans }) + '<div class="row"><button type="button" class="btn" id="aAgain">Otro artista al azar</button><button type="button" class="btn ghost" id="aRetry">Reescribir este</button></div>';
     var h = store("pau1hist") || []; h.unshift({ d: new Date().toLocaleDateString("es-ES"), a: e.nombre, s: g.total }); store("pau1hist", h.slice(0, 10)); artHist();
-    A.track("artista/nota/" + e.id + "/" + A.bucket(g.total), "Un artista · nota " + A.bucket(g.total) + ": " + e.nombre);
+    A.track("artista/nota/" + e.id + "/" + A.bucket(g.total), "Un artista, nota " + A.bucket(g.total) + ": " + e.nombre);
     $("aAgain").onclick = function () { $("aRand").click(); $("aAns").focus(); };
     $("aRetry").onclick = function () { $("aResult").innerHTML = ""; $("aAns").focus(); };
     $("aResult").scrollIntoView({ behavior: "smooth", block: "start" });

@@ -49,7 +49,7 @@ function tarjeta() {
   var e = ST.tar, list = filtered();
   if (!e) { $("t2Box").innerHTML = '<p class="lead">No hay fichas para ese filtro.</p>'; return; }
   var dom = A.mastered(list, function (x) { return "t2:" + x.id; });
-  $("t2Box").innerHTML = '<p class="stats" role="status">Dominadas: ' + dom + " de " + list.length + '</p><div class="rp-card t2-card" id="t2Card" tabindex="-1"><p class="k">' + esc(DISC[e.d]) + " · " + esc(A.temaLabel(e.tema)) + "</p><h3>" + esc(e.t) + "</h3><p class=\"t2-q\">Di sus características generales, los artistas y las obras principales.</p>" +
+  $("t2Box").innerHTML = '<p class="stats" role="status">Dominadas: ' + dom + " de " + list.length + '</p><div class="rp-card t2-card" id="t2Card" tabindex="-1"><p class="k">' + esc(DISC[e.d]) + ", " + esc(A.temaLabel(e.tema)) + "</p><h3>" + esc(e.t) + "</h3><p class=\"t2-q\">Di sus características generales, los artistas y las obras principales.</p>" +
     '<div class="t2-back hidden" id="t2Back"><h4>Características</h4><ol class="t2-c">' + e.c.map(function (c) { return "<li>" + esc(c[0]) + "</li>"; }).join("") + "</ol>" +
     (e.a.length ? "<h4>Artistas</h4><p>" + e.a.map(artChip).join("") + "</p>" : "") + (e.o.length ? "<h4>Obras</h4>" + obrasList(e) : "") + "</div></div>" +
     '<div class="row rp-act"><button class="btn" id="t2Flip" type="button">Girar la tarjeta</button><div id="t2Rate" class="row hidden"><button class="btn ghost" id="t2No" type="button">No me la sabía (1)</button><button class="btn" id="t2Yes" type="button">Me la sabía (2)</button></div></div>';
@@ -70,7 +70,7 @@ function simulacro() {
   if (!ST.sim) ST.sim = { opts: twoOptions(), pick: null, t0: 0 };
   var s = ST.sim;
   if (!s.pick) {
-    $("t2Box").innerHTML = '<div class="jg-card"><p class="k">2 puntos · elige una</p><h3>Elige un tema</h3><p class="lead">En el examen se pide: (1) características generales y (2) artistas y obras.</p><div class="t2-opts">' +
+    $("t2Box").innerHTML = '<div class="jg-card"><p class="k">2 puntos, elige una</p><h3>Elige un tema</h3><p class="lead">En el examen se pide: (1) características generales y (2) artistas y obras.</p><div class="t2-opts">' +
       s.opts.map(function (e, i) { return '<button class="t2-opt" type="button" data-i="' + i + '"><b>' + esc(e.t) + "</b><small>" + esc(e.cr) + '</small></button>'; }).join("") + '</div><p><button class="linkbtn" id="t2Redo" type="button">Otros dos temas ↻</button></p></div>';
     Array.prototype.forEach.call(document.querySelectorAll(".t2-opt"), function (b) { b.onclick = function () { s.pick = s.opts[+b.dataset.i]; s.t0 = Date.now(); simulacro(); }; });
     $("t2Redo").onclick = function () { ST.sim = null; simulacro(); };
@@ -87,7 +87,7 @@ function simulacro() {
 }
 function clock() {
   clearInterval(ST.timer);
-  ST.timer = setInterval(function () { var el = $("t2Clock"); if (!el || !ST.sim || !ST.sim.t0 || ST.sim.done) return clearInterval(ST.timer); el.textContent = "Tiempo recomendado: 22 min · llevas " + A.fmt(Date.now() - ST.sim.t0); }, 1000);
+  ST.timer = setInterval(function () { var el = $("t2Clock"); if (!el || !ST.sim || !ST.sim.t0 || ST.sim.done) return clearInterval(ST.timer); el.textContent = "Tiempo recomendado: 22 min, llevas " + A.fmt(Date.now() - ST.sim.t0); }, 1000);
 }
 var STOP = { de: 1, la: 1, del: 1, los: 1, las: 1, van: 1, von: 1, el: 1, y: 1, san: 1, fray: 1 };
 function nameHit(name, txt) {
@@ -110,7 +110,7 @@ function t2grade(e, ta, tb) {
   var mA = Math.min(2, e.a.length), mO = Math.min(mA ? 2 : 3, e.o.length), wA = mA ? (mO ? 0.6 : 1) : 0;   // hay fichas con un solo artista o sin nombres conocidos
   var n2 = (mA ? wA * Math.min(nA, mA) / mA : 0) + (mO ? (1 - wA) * Math.min(nO, mO) / mO : 0);
   var tot = n1 + n2;
-  return { tot: tot, html: '<p class="t2-nota"><b>' + A.num(tot) + " / 2</b> · características " + A.num(n1) + " · artistas y obras " + A.num(n2) + "</p>" +
+  return { tot: tot, html: '<p class="t2-nota"><b>' + A.num(tot) + " / 2</b> características " + A.num(n1) + ", artistas y obras " + A.num(n2) + "</p>" +
     "<h4>Características (" + nGot + " de " + e.c.length + ")</h4><ul class=\"t2-r\">" + e.c.map(function (c, i) { return '<li class="' + (got[i] ? "y" : "n") + '"><span aria-hidden="true">' + (got[i] ? "✓" : "✗") + "</span> " + esc(c[0]) + "</li>"; }).join("") + "</ul>" +
     (arts.length ? "<h4>Artistas</h4><p>" + arts.map(function (r) { return '<span class="t2-t ' + (r.ok ? "y" : "n") + '">' + (r.ok ? "✓ " : "") + esc(artName(r.x)) + "</span>"; }).join("") + "</p>" : "") +
     "<h4>Obras</h4><p>" + obs.map(function (r) { return '<span class="t2-t ' + (r.ok ? "y" : "n") + '">' + (r.ok ? "✓ " : "") + esc(r.o) + "</span>"; }).join("") + "</p>" };

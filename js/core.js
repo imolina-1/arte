@@ -232,19 +232,19 @@ A.routeNow = function () {
   if (cur.length > 1) cur[/^(sim|esc|azar)$/.test(r.p.m || "") ? 0 : 1].classList.remove("has-cur");
   document.body.classList.toggle("vf", r.view === "ficha"); document.body.classList.toggle("ve", r.view === "esquema");
   if (A.hooks[r.view]) A.hooks[r.view](r.p);
-  document.title = (r.view === "inicio" ? "" : (r.view === "acerca" ? "Créditos y derechos" : (function (a) { return a ? (a.querySelector("b") || a).textContent : ""; })(document.querySelector('nav a[data-view="' + r.view + '"]'))) + " · ") + "Historia del Arte · PAU " + A.pauYear();
+  document.title = (r.view === "inicio" ? "" : (r.view === "acerca" ? "Créditos y derechos" : (function (a) { return a ? (a.querySelector("b") || a).textContent : ""; })(document.querySelector('nav a[data-view="' + r.view + '"]'))) + ", ") + "Historia del Arte, PAU " + A.pauYear();
   if (!A.noScroll) window.scrollTo(0, 0);
 };
 window.addEventListener("hashchange", function () { A.route(); });
 
 /* ---------- Imágenes: etiqueta con ampliación, anillo de nota, tema, portada ---------- */
-A.capOf = function (e) { return (e.pie || "") + (e.nombre ? " · " + e.nombre : "") + (e.cab ? " · " + e.cab.split(" · ").slice(-2).join(" · ") : ""); };
+A.capOf = function (e) { return (e.pie || "") + (e.nombre ? ", " + e.nombre : "") + (e.cab ? ", " + e.cab.split(" · ").slice(-2).join(", ") : ""); };
 A.img = function (e, thumb, extra) {
   return '<img src="' + A.esc(thumb && e.th ? e.th : e.img) + '" data-zoom data-full="' + A.esc(e.img) + '" data-cap="' + A.esc(A.capOf(e)) + '" data-cr="' + A.esc(A.crOf(e)) + '" alt="' + A.esc(e.pie || "Obra") + '" loading="lazy" decoding="async"' + (extra || "") + ">";
 };
 A.face = function (e, thumb) {
   if (!e.ret) return e.img ? A.img(e, thumb) : "";
-  var cap = (e.nombre || "") + (e.cab ? " · " + e.cab.split(" · ")[0] : "");
+  var cap = (e.nombre || "") + (e.cab ? ", " + e.cab.split(" · ")[0] : "");
   return '<img class="face" src="' + A.esc(thumb && e.rth ? e.rth : e.ret) + '" data-zoom data-full="' + A.esc(e.ret) + '" data-cap="' + A.esc(cap) + '" data-cr="' + A.esc(A.CRR[e.id] || "") + '" alt="Retrato de ' + A.esc(e.nombre || "") + '" loading="lazy" decoding="async">';
 };
 A.ring = function (score, max, label) {
@@ -253,7 +253,7 @@ A.ring = function (score, max, label) {
 };
 A.CR = {"o-opera-sidney":["W. Bulach","CC BY-SA 4.0"],"o-guggenheim-bilbao":["Naotake Murayama","CC BY 2.0"],"o-heydar-aliyev":["Robot8A","CC BY-SA 4.0"],"o-hsbc":["WiNG","CC BY 3.0"],"o-seagram":["Max Hermus at Dutch Wikipedia","Public domain"],"o-guggenheim-nueva-york":["Jean-Christophe BENOIST","CC BY 3.0"],"o-casa-kaufmann":["Carol M. Highsmith","Public domain"],"o-pompidou":["Guilhem Vellut from Annecy, France","CC BY 2.0"],"giotto-di-bondone":["José Luiz","CC BY-SA 4.0"]};
 A.CRR = {"gil-de-siloe":"Retrato ilustrativo generado con IA: no se conserva ninguno de época","maestro-mateo-complementaria":"Retrato ilustrativo generado con IA: no se conserva ninguno de época"};
-A.crOf = function (e) { var c = A.CR[e.id]; return c ? "Foto: " + c[0] + " · " + c[1] + " · Wikimedia Commons" : ""; };
+A.crOf = function (e) { var c = A.CR[e.id]; return c ? "Foto: " + c[0] + ", " + c[1] + ", Wikimedia Commons" : ""; };
 var PRE = {}, zTok = 0;
 A.pre = function (src) { if (!src) return null; if (!PRE[src]) { var i = new Image(); i.decoding = "async"; i.src = src; PRE[src] = i; } return PRE[src]; };
 A.zoom = function (src, cap, cr, ph) {
@@ -296,20 +296,19 @@ document.addEventListener("keydown", function (ev) { if (ev.key === "Escape") { 
     };
   });
 })();
+A.dot = function (s) { return String(s || "").replace(/ · /g, ", "); };
+/* portada: una obra comentada, colgada en la pared, con su cartela */
 A.heroInit = function () {
-  var pool = A.SEMB.concat(A.OBRAS).filter(function (e) { return e.u !== false && e.img && !/origen del mundo/i.test(e.pie || ""); }); // portada apta para todos los públicos
-  var last = null;
-  function show() {
-    var e = A.pick(pool); if (e === last && pool.length > 1) e = A.pick(pool); last = e;
-    var im = A.$("heroImg"); im.src = e.img; im.alt = e.pie || "Obra"; im.dataset.full = e.img; im.dataset.cap = A.capOf(e); im.dataset.cr = A.crOf(e); im.dataset.zoom = "";
-    A.$("heroCap").textContent = (e.pie || "") + (e.nombre ? " · " + e.nombre : "") + (e.cab ? " · " + e.cab.split(" · ").slice(-2).join(" · ") : "");
-  }
   if (!A.$("heroImg")) return;
+  var pool = (A.COM || []).filter(function (c) { return A.sById[c.id].u !== false; }), last = null;
+  function show() {
+    var c = A.pick(pool); if (c === last && pool.length > 1) c = A.pick(pool); last = c;
+    var e = A.sById[c.id], im = A.$("heroImg"); im.src = e.img; im.alt = c.t; im.dataset.full = e.img; im.dataset.cap = A.capOf(e); im.dataset.cr = A.crOf(e); im.dataset.zoom = "";
+    A.$("heroCap").innerHTML = "<i>" + A.esc(c.t) + "</i>" + (c.a ? A.esc(c.a) + "<br>" : "") + A.esc(c.f);
+    A.$("heroGo").href = "#comentario?id=" + c.id + "&m=esc";
+  }
   A.$("heroNext").onclick = show; show();
   A.$("heroFrame").addEventListener("click", function (ev) { if (ev.target.id !== "heroImg") A.zoom(A.$("heroImg").src, A.$("heroImg").dataset.cap, A.$("heroImg").dataset.cr); });
-  document.querySelectorAll("[data-art]").forEach(function (c) {
-    var e = A.sById[c.dataset.art]; if (e && e.img) c.querySelector(".hc-img,.pt-i").style.backgroundImage = "url(" + (e.th || e.img) + ")";
-  });
 };
 A.start = function () {
   document.querySelectorAll(".pauy").forEach(function (e) { e.textContent = A.pauYear(); });
