@@ -66,7 +66,7 @@ function generate() {
   A.track("simulacro/generado", "Simulacro generado");
   out.forEach(function (e) { A.track("propuesto/" + e.id, "Propuesto: " + e.nombre); });
   $("stageWrite").classList.add("hidden"); $("stageResult").classList.add("hidden");
-  $("stagePick").classList.remove("hidden"); $("copyQ").disabled = false;
+  $("stagePick").classList.remove("hidden");
   drawFive();
 }
 function drawFive() {
@@ -74,11 +74,11 @@ function drawFive() {
   five.forEach(function (e) {
     var b = document.createElement("button"); b.type = "button"; b.className = "pick";
     b.setAttribute("aria-pressed", chosen.indexOf(e) >= 0 ? "true" : "false");
-    b.innerHTML = '<div class="ph" aria-hidden="true">' + esc(e.nombre.charAt(0)) + '</div><div class="nm">' + esc(e.nombre) + '</div><div class="tm">' + esc(A.temaLabel(e.tema)) + "</div>";
+    b.innerHTML = '<div class="nm">' + esc(e.nombre) + '</div><div class="tm">' + esc(A.temaLabel(e.tema)) + "</div>";
     b.onclick = function () { var i = chosen.indexOf(e); if (i >= 0) chosen.splice(i, 1); else if (chosen.length < 3) chosen.push(e); drawFive(); };
     g.appendChild(b);
   });
-  $("pickMsg").textContent = chosen.length === 3 ? "Listo: has elegido 3 artistas" : "Selecciona 3 de los 5 artistas (" + chosen.length + "/3)";
+  $("pickMsg").textContent = chosen.length === 3 ? "Tres elegidos" : "Elige tres";
   $("start").disabled = chosen.length !== 3;
 }
 function tick() { var left = endAt - Date.now(), el = $("timer"); el.textContent = fmt(left); el.className = "timer" + (left < 0 ? " over" : (left < 5 * 60000 ? " warn" : "")); }
@@ -103,11 +103,11 @@ function resultCard(r) {
     "<span>Época</span><div class=\"bar " + barCls(g.sEp) + '"><i style="width:' + Math.round(g.sEp * 100) + '%"></i></div><span class="stats">' + num(0.3 * g.sEp * g.pen) + " / 0,30</span>" +
     "<span>Características</span><div class=\"bar " + barCls(g.sCar) + '"><i style="width:' + Math.round(g.sCar * 100) + '%"></i></div><span class="stats">' + num(0.35 * g.sCar * g.pen) + " / 0,35</span>" +
     "<span>Obras</span><div class=\"bar " + barCls(g.sOb) + '"><i style="width:' + Math.round(g.sOb * 100) + '%"></i></div><span class="stats">' + num(0.35 * g.sOb * g.pen) + " / 0,35</span>" +
-    '</div><p class="small" style="padding:0 18px">Reparto orientativo del punto: época 0,30, características 0,35, obras 0,35' + (g.pen < 1 ? ", descuento por respuesta breve (" + Math.round((1 - g.pen) * 100) + " %)" : "") + ". La nota se redondea a 0,05.</p>" + '<div class="notes">' +
+    '</div><p class="small" style="padding:0 16px">Reparto orientativo del punto: época 0,30, características 0,35, obras 0,35' + (g.pen < 1 ? ", descuento por respuesta breve (" + Math.round((1 - g.pen) * 100) + " %)" : "") + ". La nota se redondea a 0,05.</p>" + '<div class="notes">' +
     "<p><strong>Época:</strong> " + epTxt + "</p>" +
     "<p><strong>Rasgos que has usado:</strong> " + (g.tHit.length ? g.tHit.map(function (t) { return '<span class="tag ok">' + esc(t) + "</span>"; }).join("") : '<span class="stats">ninguno del modelo</span>') + (tMiss.length ? "<br><strong>Podrías añadir:</strong> " + tMiss.map(function (t) { return '<span class="tag miss">' + esc(t) + "</span>"; }).join("") : "") + "</p>" +
     "<p><strong>Obras citadas:</strong> " + (g.wHit.length ? g.wHit.map(function (t) { return '<span class="tag ok">' + esc(t) + "</span>"; }).join("") : '<span class="stats">ninguna reconocida</span>') + (miss.length ? "<br><strong>Te faltan:</strong> " + miss.map(function (t) { return '<span class="tag miss">' + esc(t) + "</span>"; }).join("") : "") + "</p>" +
-    relTerms(e, 12).replace('class="rel"', 'class="rel" style="margin:6px 0"') +
+    relTerms(e, 12).replace('class="rel"', 'class="rel" style="margin:4px 0"') +
     '</div><details><summary>Comparar con la semblanza modelo</summary><div class="model"><p class="cab">' + esc(A.dot(e.cab)) + '</p><div class="body">' + A.sections(e.texto) + "</div>" + cartelas(e) + "</div></details>" +
     '<details><summary>Tu respuesta</summary><div class="model"><p>' + (esc(r.ans).replace(/\n/g, "<br>") || "<em>(en blanco)</em>") + "</p></div></details></article>";
 }
@@ -115,29 +115,23 @@ A.p3grade = grade; A.p3card = resultCard;
 function drawHist() {
   var h = store("pau3hist") || [], el = $("hist");
   if (!h.length) { el.innerHTML = ""; return; }
-  el.innerHTML = "<strong>Tus últimos simulacros en este navegador</strong><ul>" + h.map(function (x) { return "<li>" + esc(x.d) + ", " + num(x.s) + " / 3, " + esc(x.a.join(", ")) + "</li>"; }).join("") + "</ul>";
+  el.innerHTML = "<h3>Hechos</h3><ul>" + h.map(function (x) { return "<li>" + esc(x.d) + ", " + num(x.s) + " / 3, " + esc(x.a.join(", ")) + "</li>"; }).join("") + "</ul>";
 }
 function initSim() {
   picker = A.temaPicker($("temaChips"), 17, function () { $("gen").disabled = !pool().length; });
   $("gen").onclick = generate;
-  $("copyQ").onclick = function () {
-    var t = "3. De los 5 artistas que se proponen, elija 3, explicando su época, características y obras más significativas (se recomienda no más de diez líneas para cada uno): " + five.map(function (e) { return e.nombre; }).join(", ") + "\n(Puntuación máxima: 3 puntos; 1 por cada respuesta correcta)";
-    var msg = $("copyMsg");
-    try { navigator.clipboard.writeText(t).then(function () { msg.textContent = "Enunciado copiado."; }, function () { msg.textContent = t; }); } catch (e) { msg.textContent = t; }
-  };
   $("start").onclick = function () {
     var f = $("writeForm"); f.innerHTML = "";
     chosen.forEach(function (e, i) {
       var d = document.createElement("div"); d.className = "answer";
-      d.innerHTML = '<label for="ans' + i + '">' + (i + 1) + ". " + esc(e.nombre) + '</label><textarea id="ans' + i + '" spellcheck="true" placeholder="Época… Características… Obras…"></textarea><button type="button" class="scaffold">Insertar guion: época, características, obras</button><div class="meter" id="m' + i + '">0 palabras, ≈ 0 líneas manuscritas</div>';
+      d.innerHTML = '<label for="ans' + i + '">' + (i + 1) + ". " + esc(e.nombre) + '</label><textarea id="ans' + i + '" spellcheck="true" ></textarea><div class="meter" id="m' + i + '">0 palabras, ≈ 0 líneas manuscritas</div>';
       f.appendChild(d);
-      d.querySelector(".scaffold").onclick = function () { var ta = $("ans" + i); if (!ta.value.trim()) ta.value = "Época: \n\nCaracterísticas: \n\nObras: "; ta.focus(); ta.setSelectionRange(8, 8); };
       d.querySelector("textarea").addEventListener("input", function (ev) {
         var n = norm(ev.target.value) ? norm(ev.target.value).split(" ").length : 0;
         $("m" + i).textContent = n + " palabras, ≈ " + Math.round(n / 11) + " líneas manuscritas";
       });
     });
-    var sub = document.createElement("div"); sub.className = "row"; sub.innerHTML = '<button class="btn" type="submit">Entregar y corregir</button>'; f.appendChild(sub);
+    var sub = document.createElement("div"); sub.className = "row"; sub.innerHTML = '<button class="btn" type="submit">Corregir</button>'; f.appendChild(sub);
     $("stagePick").classList.add("hidden"); $("stageWrite").classList.remove("hidden");
     endAt = Date.now() + 27 * 60000; stopTimer(); tick(); timerId = setInterval(tick, 1000);
     A.track("simulacro/empezado", "Simulacro empezado");
@@ -161,7 +155,7 @@ function initSim() {
     var box = $("stageResult");
     var h = '<div class="total"><div><div class="stats">Estimación de la nota</div><b>' + num(tot) + ' / 3</b></div><div class="stats">Tiempo empleado: ' + fmt(used) + ' de 27:00</div><button class="btn" type="button" id="again">Otro simulacro</button></div>';
     res.forEach(function (r) { h += resultCard(r); });
-    h += '<p class="disclaimer">La nota es orientativa: el simulador comprueba si aparecen la época (siglo o fecha y estilo), los rasgos característicos del modelo y las obras del currículo, y penaliza las respuestas muy breves. No valora la redacción, la precisión de las ideas ni los errores, que debe revisar el profesor.</p>';
+    h += '<p class="disclaimer">Nota orientativa: busca época, rasgos y obras. No juzga la redacción.</p>';
     box.innerHTML = h; box.classList.remove("hidden");
     $("stageWrite").classList.add("hidden"); $("again").onclick = generate;
     var hist = store("pau3hist") || []; hist.unshift({ d: new Date().toLocaleDateString("es-ES"), a: chosen.map(function (e) { return e.nombre; }), s: tot }); store("pau3hist", hist.slice(0, 10)); drawHist();
@@ -179,7 +173,7 @@ function ficPool() {
 var fses = { ok: 0, n: 0 };
 function showStat() {
   var p = ficPool(), dom = A.mastered(p, function (x) { return x.id; });
-  $("ficStats").textContent = fses.ok + " aciertos de " + fses.n + " en esta sesión, " + dom + " de " + p.length + " obras dominadas";
+  $("ficStats").textContent = (fses.n ? fses.ok + " de " + fses.n + " bien" : "");
 }
 function nextFic() {
   var p = ficPool();
@@ -221,31 +215,18 @@ A.hooks.fichas = function () { if (!fic.cur) { nextFic(); showStat(); } };
 function drawList() {
   var q = norm($("q").value), t = $("conTema").value, one = A.params.id && A.sById[A.params.id];
   var items = one ? [one] : DATA.filter(function (e) { return A.inFilter(e.tema, t) && (!q || norm(e.nombre + " " + e.cab + " " + e.obras + " " + e.texto).indexOf(q) >= 0); });
-  $("conBanner").classList.toggle("hidden", !one);
-  $("list").innerHTML = items.length ? items.map(function (e) {
-    return '<article class="entry" id="s-' + e.id + '">' + (e.img || e.ret ? A.face(e, true) : '<div class="noimg" aria-hidden="true">' + A.esc(e.nombre.replace(/\([^)]*\)/g, "").split(/[ -]+/).filter(function (w) { return /^[A-ZÁÉÍÓÚÑ]/.test(w); }).slice(0, 2).map(function (w) { return w[0]; }).join("")) + '</div>') +
-      '<div><div class="t">' + esc(A.temaLabel(e.tema)) + (e.compl ? ", complementaria" : "") + "</div><h3>" + esc(e.nombre) + '</h3><div class="stats">' + esc(A.dot(e.cab)) + "</div>" +
-      '<details style="border:0"' + (one ? " open" : "") + '><summary style="padding:8px 0">Leer la semblanza</summary><div class="body">' + A.sections(e.texto) + "</div></details>" + cartelas(e) + relTerms(e, 16) +
-      '<div style="margin-top:8px"><button type="button" class="linkbtn" data-link="' + e.id + '">Copiar enlace a esta semblanza</button> <span class="stats" role="status"></span> <a class="linkbtn" href="#artista?id=' + e.id + '">Practicar esta semblanza (nota sobre 1)</a></div></div></article>';
-  }).join("") : '<p class="lead">No hay semblanzas con esa búsqueda. Prueba con otro nombre u obra.</p>';
+  var last = 0; $("list").innerHTML = items.length ? '<ul class="dir">' + items.map(function (e) {
+    var sg = A.dot(e.cab).split(", "), ob = e.obras.replace(/\.$/, "").split(/;|, (?=[A-ZÁÉÍÓÚÑ])| y (?=[A-ZÁÉÍÓÚÑ])/).map(function (o) { return o.trim(); });
+    var h = e.tema !== last ? '<li class="dir-t"><h3>' + esc(A.temaLabel(e.tema)) + "</h3></li>" : ""; last = e.tema;
+    return h + '<li><a href="#a-' + e.id + '">' + (e.rth || e.ret || e.th || e.img ? '<img src="' + esc(e.rth || e.ret || e.th || e.img) + '" alt="" loading="lazy" decoding="async">' : "<i></i>") + "<span><b>" + esc(e.nombre) + "</b><small>" + esc(e.yl || sg[0]) + (e.compl ? ", no entra en el examen" : "") + "</small><em>" + esc(ob.slice(0, 3).join(", ")) + "</em></span></a></li>";
+  }).join("") + "</ul>" : '<p>Ningún artista con esa búsqueda.</p>';
 }
 function initConsulta() {
   $("conTema").innerHTML = A.temaOptions(17);
   $("q").addEventListener("input", function () { A.params = {}; drawList(); });
   $("conTema").addEventListener("change", function () { A.params = {}; drawList(); });
-  $("conAll").onclick = function () { location.hash = "#semblanzas"; };
-  $("list").addEventListener("toggle", function (ev) {
-    var d = ev.target; if (!d.open) return; var art = d.closest(".entry"); if (!art) return;
-    var b = art.querySelector("[data-link]"); if (b && A.sById[b.dataset.link]) A.track("leida/" + b.dataset.link, "Semblanza leída: " + A.sById[b.dataset.link].nombre);
-  }, true);
-  window.addEventListener("beforeprint", function () { document.querySelectorAll("#v-semblanzas details").forEach(function (d) { d.open = true; }); });
-  $("list").addEventListener("click", function (ev) {
-    var b = ev.target.closest("[data-link]"); if (!b) return;
-    var url = location.href.split("#")[0] + "#a-" + b.dataset.link, st = b.nextElementSibling;
-    try { navigator.clipboard.writeText(url).then(function () { st.textContent = "Enlace copiado."; }, function () { st.textContent = url; }); } catch (x) { st.textContent = url; }
-  });
 }
-A.hooks.semblanzas = function (p) { if (!p.id && p.q) $("q").value = p.q; drawList(); };
+A.hooks.semblanzas = function (p) { if (p.id && A.sById[p.id]) { location.replace("#a-" + p.id); return; } if (!p.id && p.q) $("q").value = p.q; drawList(); };
 
 
 /* ---------- Una semblanza, una nota (pregunta 3: 1 punto) ---------- */

@@ -62,12 +62,10 @@ function glEntry(t) {
     return '<a href="#semblanzas?id=' + id + '" title="' + esc(e.pie + " — " + e.nombre) + '"><img src="' + (e.th || e.img) + '" alt="' + esc(e.pie) + '" loading="lazy" decoding="async"></a>';
   }).join("");
   var same = (byName[norm(t.t)] || []).filter(function (i) { return i !== t.id; });
-  var sems = t.semb.slice(0, 6).map(semOf).filter(Boolean).map(function (s) { return '<span class="semchip">' + s.replace("<a ", '<a style="text-decoration:none;color:inherit" ') + "</span>"; }).join("");
   return '<article class="gl' + (thumbs ? " has-img" : "") + '" id="t-' + t.id + '"><div>' +
     "<h3>" + esc(t.t) + ' <a class="tl" href="#glosario?t=' + t.tema + '">' + esc(A.temaLabel(t.tema)) + "</a></h3>" +
     '<p class="justify">' + esc(t.def) + "</p>" +
     (t.obras.length ? "<div>" + cartelas(t.obras) + "</div>" : "") +
-    (sems ? '<p class="rel"><strong>Semblanzas:</strong> ' + sems + "</p>" : "") +
     (same.length ? '<p class="rel"><strong>También se define en:</strong> ' + same.map(function (i) { return '<a class="semchip" href="#glosario?id=' + i + '">T' + GLOS[i].tema + "</a>"; }).join("") + "</p>" : "") +
     "</div>" + (thumbs ? '<div class="thumbs">' + thumbs + "</div>" : "") + "</article>";
 }
@@ -93,7 +91,7 @@ function glDraw() {
   $("glList").innerHTML = shown.length ? shown.map(glEntry).join("") : '<p class="lead">No hay términos con esa búsqueda. Prueba con otra palabra o con «Todos los temas».</p>';
   var rest = items.length - shown.length;
   $("glMore").classList.toggle("hidden", rest <= 0);
-  $("glMore").textContent = "Mostrar más (" + rest + " restantes)";
+  $("glMore").textContent = "Mostrar más";
 }
 function initGlosario() {
   $("gTema").innerHTML = A.temaOptions(18);
@@ -126,11 +124,11 @@ function p1gen() {
   var grid = f.firstChild;
   out.forEach(function (e, i) {
     var d = document.createElement("div"); d.className = "p1card";
-    d.innerHTML = '<img src="' + e.img + '" data-zoom data-full="' + e.img + '" data-cap="" alt="Imagen ' + LET[i] + ') para identificar un término"><label for="p1t' + i + '"><span class="letter">' + LET[i] + ')</span>Término artístico</label><input type="text" id="p1t' + i + '" autocomplete="off" spellcheck="false" placeholder="Nombre del término">' +
-      '<label for="p1d' + i + '">Breve definición (máximo cinco líneas)</label><textarea id="p1d' + i + '" spellcheck="true"></textarea>';
+    d.innerHTML = '<img src="' + e.img + '" data-zoom data-full="' + e.img + '" data-cap="" alt="Imagen ' + LET[i] + ') para identificar un término"><label for="p1t' + i + '"><span class="letter">' + LET[i] + ')</span>Término artístico</label><input type="text" id="p1t' + i + '" autocomplete="off" spellcheck="false" >' +
+      '<label for="p1d' + i + '">Definición</label><textarea id="p1d' + i + '" spellcheck="true"></textarea>';
     grid.appendChild(d);
   });
-  var sub = document.createElement("div"); sub.className = "row"; sub.innerHTML = '<button class="btn" type="submit">Entregar y corregir</button><span class="small">Cada imagen es una obra del currículo: busca un elemento, material, técnica o recurso que la defina.</span>'; f.appendChild(sub);
+  var sub = document.createElement("div"); sub.className = "row"; sub.innerHTML = '<button class="btn" type="submit">Corregir</button>'; f.appendChild(sub);
   $("p1Stage").classList.remove("hidden");
   p1.end = Date.now() + 18 * 60000; p1stop(); p1tick(); p1.timer = setInterval(p1tick, 1000);
 }
@@ -178,7 +176,7 @@ function p1result(ev) {
   var used = 18 * 60000 - (p1.end - Date.now());
   var h = '<div class="total"><div><div class="stats">Estimación de la nota</div><b>' + num(tot) + ' / 2</b></div><div class="stats">Tiempo empleado: ' + fmt(used) + " de 18:00</div>" + '<button class="btn" type="button" id="p1Again">Otro simulacro</button></div>';
   res.forEach(function (r, i) { h += p1card(r, i); });
-  h += '<p class="disclaimer">La nota es orientativa: da 0,25 si el término escrito coincide con alguno del glosario vinculado a la obra y hasta 0,25 según las ideas clave de la definición modelo. No valora la redacción ni las ideas que no estén en el glosario; si propones un término válido que no aparece aquí, consúltalo con el profesor.</p>';
+  h += '<p class="disclaimer">Nota orientativa: 0,25 por el término y hasta 0,25 por la definición. Si propones un término válido que no está en el glosario, pregunta al profesor.</p>';
   var box = $("p1Result"); box.innerHTML = h; box.classList.remove("hidden"); $("p1Stage").classList.add("hidden");
   $("p1Again").onclick = p1gen;
   var hist = store("p1hist") || []; hist.unshift({ d: new Date().toLocaleDateString("es-ES"), s: tot }); store("p1hist", hist.slice(0, 10)); p1hist();
@@ -186,7 +184,7 @@ function p1result(ev) {
 }
 function p1hist() {
   var h = store("p1hist") || [], el = $("p1Hist");
-  el.innerHTML = h.length ? "<strong>Tus últimos simulacros en este navegador</strong><ul>" + h.map(function (x) { return "<li>" + esc(x.d) + ", " + num(x.s) + " / 2</li>"; }).join("") + "</ul>" : "";
+  el.innerHTML = h.length ? "<h3>Hechos</h3><ul>" + h.map(function (x) { return "<li>" + esc(x.d) + ", " + num(x.s) + " / 2</li>"; }).join("") + "</ul>" : "";
 }
 function initP1() {
   p1.picker = A.temaPicker($("p1Chips"), 17, function () { $("p1Gen").disabled = !p1pool().length; $("p1Note").hidden = !!p1pool().length; }, A.temasImg);
@@ -201,7 +199,7 @@ function initP1() {
 /* ---------- Tests de términos ---------- */
 var tst = { mode: "img2term", cur: null, last: null };
 function tdone(key, id, ok) { tst.streak = ok ? (tst.streak || 0) + 1 : 0; if (ok && tst.streak % 10 === 0 && A.fx) A.fx.confetti(document.body); A.stat(tst.mode, ok); A.setBox(key, ok); A.track("test/" + tst.mode + "/" + (ok ? "acierto" : "fallo") + "/" + id, "Test " + tst.mode + (ok ? " acertado" : " fallado")); tStat(); }
-var MODES = [["img2term", "Imagen → término"], ["term2img", "Término → imagen"], ["def2term", "Definición → término"]];
+var MODES = [["img2term", "Ver la imagen y decir el término"], ["term2img", "Buscar la imagen de un término"], ["def2term", "Reconocer la definición"]];
 function dedupeNames(list, avoid) {
   var seen = {}; (avoid || []).forEach(function (n) { seen[norm(n)] = 1; });
   return list.filter(function (t) { var k = norm(t.t); if (seen[k]) return false; seen[k] = 1; return true; });
@@ -225,7 +223,7 @@ function buildModes() {
 }
 function tStat() {
   var s = A.getStat(tst.mode), el = $("tStats");
-  el.innerHTML = s.n ? '<span class="ts-n"><b>' + s.ok + "</b>/" + s.n + '</span><i class="ts-bar"><u style="width:' + Math.round(100 * s.ok / s.n) + '%"></u></i>' + (tst.streak >= 2 ? '<span class="ts-st" title="Aciertos seguidos">🔥 ×' + tst.streak + "</span>" : "") : "";
+  el.innerHTML = s.n ? '<span class="ts-n"><b>' + s.ok + "</b>/" + s.n + '</span><i class="ts-bar"><u style="width:' + Math.round(100 * s.ok / s.n) + '%"></u></i>' + "" : "";
   el.setAttribute("aria-label", s.ok + " aciertos de " + s.n);
 }
 function blank(def, name) {
@@ -263,7 +261,7 @@ function nextQ() {
         oc.querySelectorAll(".opt").forEach(function (x) { if (ok.indexOf(+x.dataset.id) >= 0) x.classList.add("right"); else if (x === b) x.classList.add("wrong"); });
         var shown = good ? t : corr, others = ok.filter(function (i) { return i !== shown.id; });
         $("qFb").innerHTML = '<div class="fb' + (good ? "" : " bad") + '"><p><strong>' + esc(shown.t) + "</strong> (" + esc(A.temaLabel(shown.tema)) + "). " + esc(shown.def) + '</p><p class="small">' + caption(e) + (e.obra ? ", " + esc(A.dot(e.cab)) : ', <a href="#semblanzas?id=' + e.id + '">ver semblanza</a>') + "</p>" +
-          (others.length ? '<p class="rel"><strong>También en esta obra:</strong> ' + A.termChips(others, 12) + "</p>" : "") + '</div><button class="btn" type="button" id="qNext">Siguiente <kbd>↵</kbd></button>';
+          (others.length ? '<p class="rel"><strong>También en esta obra:</strong> ' + A.termChips(others, 12) + "</p>" : "") + '</div><button class="btn" type="button" id="qNext">Siguiente</button>';
         $("qNext").onclick = nextQ; $("qNext").focus({ preventScroll: true }); $("qNext").scrollIntoView({ block: "nearest", behavior: "smooth" });
       };
       oc.appendChild(b);
@@ -290,7 +288,7 @@ function nextQ() {
           var ee = sById[x.dataset.id]; x.querySelector(".cap").innerHTML = caption(ee); x.querySelector("img").alt = ee.pie;
           if (t.img.indexOf(ee.id) >= 0) x.classList.add("right"); else if (x === b) x.classList.add("wrong");
         });
-        $("qFb").innerHTML = '<div class="fb' + (ok ? "" : " bad") + '"><p><strong>' + esc(t.t) + "</strong> se aplica a: " + t.img.map(function (i) { return esc(sById[i].pie); }).join("; ") + ".</p>" + (t.obras.length ? "<div>" + cartelas(t.obras) + "</div>" : "") + '</div><button class="btn" type="button" id="qNext">Siguiente <kbd>↵</kbd></button>';
+        $("qFb").innerHTML = '<div class="fb' + (ok ? "" : " bad") + '"><p><strong>' + esc(t.t) + "</strong> se aplica a: " + t.img.map(function (i) { return esc(sById[i].pie); }).join("; ") + ".</p>" + (t.obras.length ? "<div>" + cartelas(t.obras) + "</div>" : "") + '</div><button class="btn" type="button" id="qNext">Siguiente</button>';
         $("qNext").onclick = nextQ; $("qNext").focus({ preventScroll: true }); $("qNext").scrollIntoView({ block: "nearest", behavior: "smooth" });
       };
       oc.appendChild(b);
@@ -309,7 +307,7 @@ function nextQ() {
         if (oc.dataset.done) return; oc.dataset.done = "1"; var ok = t.id === c.id; tdone("m3:" + c.id, c.id, ok);
         oc.querySelectorAll(".opt").forEach(function (x) { if (x.textContent === c.t) x.classList.add("right"); else if (x === b) x.classList.add("wrong"); });
         $("qFb").innerHTML = '<div class="fb' + (ok ? "" : " bad") + '"><p><strong>' + esc(c.t) + ".</strong> " + esc(c.def) + "</p>" + (c.obras.length ? "<div>" + cartelas(c.obras) + "</div>" : "") +
-          (c.img.length ? '<p class="small">Se ve en: ' + c.img.map(function (i) { var o = sById[i]; return o.obra ? esc(o.pie) : semOf(i); }).filter(Boolean).slice(0, 6).join(", ") + ".</p>" : "") + '</div><button class="btn" type="button" id="qNext">Siguiente <kbd>↵</kbd></button>';
+          (c.img.length ? '<p class="small">Se ve en: ' + c.img.map(function (i) { var o = sById[i]; return o.obra ? esc(o.pie) : semOf(i); }).filter(Boolean).slice(0, 6).join(", ") + ".</p>" : "") + '</div><button class="btn" type="button" id="qNext">Siguiente</button>';
         $("qNext").onclick = nextQ; $("qNext").focus({ preventScroll: true }); $("qNext").scrollIntoView({ block: "nearest", behavior: "smooth" });
       };
       oc.appendChild(b);

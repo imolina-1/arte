@@ -61,51 +61,26 @@ A.temaOptions = function (max) {
   return o;
 };
 
-/* Selector de temas con chips (simulacros) */
+/* Selector de temas de los simulacros: un único desplegable */
 A.temaPicker = function (box, max, onchange, initial) {
-  var sel = new Set(initial || []);
-  for (var n = 1; n <= max; n++) if (!initial) sel.add(n);
-  var api = { sel: sel };
-  function draw() {
-    box.innerHTML = "";
-    var pre = document.createElement("div"); pre.className = "row"; pre.style.marginBottom = "10px";
-    [["e1", "1.ª evaluación (T1-T5)"], ["e2", "2.ª evaluación (T6-T12)"], ["e3", "3.ª evaluación (T13-T" + max + ")"], ["all", "Todo"]].forEach(function (p) {
-      var b = document.createElement("button"); b.type = "button"; b.className = "chip"; b.textContent = p[1];
-      b.onclick = function () {
-        sel.clear();
-        for (var i = 1; i <= max; i++) if (p[0] === "all" || A.inFilter(i, p[0])) sel.add(i);
-        draw(); onchange && onchange(sel);
-      };
-      pre.appendChild(b);
-    });
-    var chips = document.createElement("div"); chips.className = "row"; chips.setAttribute("role", "group"); chips.setAttribute("aria-label", "Temas que entran");
-    for (var k = 1; k <= max; k++) (function (k) {
-      var b = document.createElement("button"); b.type = "button"; b.className = "chip"; b.textContent = "T" + k; b.title = A.temaLabel(k);
-      b.setAttribute("aria-pressed", sel.has(k) ? "true" : "false");
-      b.onclick = function () { if (sel.has(k)) sel.delete(k); else sel.add(k); draw(); onchange && onchange(sel); };
-      chips.appendChild(b);
-    })(k);
-    box.appendChild(pre); box.appendChild(chips);
-  }
+  var sel = new Set(), api = { sel: sel }, id = box.id + "S";
+  box.innerHTML = '<label for="' + id + '">Qué entra</label><select id="' + id + '">' + A.temaOptions(max) + "</select>";
+  function draw() { var v = A.$(id).value; sel.clear(); for (var i = 1; i <= max; i++) if (A.inFilter(i, v) && (!initial || initial.indexOf(i) >= 0)) sel.add(i); }
+  A.$(id).onchange = function () { draw(); if (onchange) onchange(sel); };
   api.redraw = draw; draw();
   return api;
 };
 
 /* ---------- Enlaces entre glosario y semblanzas ---------- */
-A.termById = function (i) { return A.GLOS[i]; };
 A.short = function (s, n) { s = s || ""; var p = s.split(/(?<=\.)\s/)[0]; return (p.length > n ? p.slice(0, n - 1) + "…" : p); };
 A.termChip = function (i) {
   var t = A.GLOS[i];
   return '<a class="termchip" href="#glosario?id=' + t.id + '" title="' + A.esc(A.short(t.def, 160)) + '">' + A.esc(t.t) + "</a>";
 };
 A.termChips = function (ids, max) {
-  var s = ids.slice(0, max || 12).map(A.termChip).join("");
+  var s = ids.slice(0, max || 12).map(A.termChip).join(" ");
   if (ids.length > (max || 12)) s += '<span class="small"> y ' + (ids.length - (max || 12)) + " más</span>";
   return s;
-};
-A.semLink = function (id) {
-  var e = A.sById[id]; if (!e || e.obra) return "";
-  return '<a class="semchip" href="#a-' + e.id + '">' + A.esc(e.nombre) + "</a>";
 };
 // términos del glosario aplicables a una imagen concreta (obra mostrada)
 A.termsOfImg = {};
@@ -158,7 +133,7 @@ A.sections = function (t) {
   var parts = t.split(/\*\*(Época|Características|Obras)\.\*\*\s*/);
   if (parts.length < 3) return "<p>" + A.md(t) + "</p>";
   var out = "";
-  for (var i = 1; i < parts.length; i += 2) out += '<p class="sec"><span class="lbl">' + parts[i] + "</span>" + A.md(parts[i + 1].trim()) + "</p>";
+  for (var i = 1; i < parts.length; i += 2) out += '<p class="sec"><span class="lbl">' + parts[i] + "</span><span>" + A.md(parts[i + 1].trim()) + "</span></p>";
   return out;
 };
 
@@ -201,8 +176,8 @@ A.stat = function (key, ok) {
 A.getStat = function (key) { var s = A.store("arte_stats") || {}; return s[key] || { ok: 0, n: 0 }; };
 
 /* ---------- Rutas ---------- */
-var VIEWS = ["inicio", "simulacro", "artista", "fichas", "semblanzas", "cronologia", "repaso", "ficha", "progreso", "comparador", "esquema", "mapa", "glosario", "terminos", "test", "acerca", "album", "clasif", "temas", "juegos", "comentario", "examen"];
-var ALIAS = { consulta: "semblanzas" };
+var VIEWS = ["inicio", "simulacro", "artista", "fichas", "semblanzas", "cronologia", "repaso", "ficha", "progreso", "esquema", "glosario", "terminos", "test", "acerca", "album", "clasif", "temas", "juegos", "comentario", "examen"];
+var ALIAS = { consulta: "semblanzas", comparador: "semblanzas", mapa: "semblanzas" };
 A.hooks = {};
 A.params = {};
 function parse() {

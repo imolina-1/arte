@@ -70,8 +70,8 @@ function simulacro() {
   if (!ST.sim) ST.sim = { opts: twoOptions(), pick: null, t0: 0 };
   var s = ST.sim;
   if (!s.pick) {
-    $("t2Box").innerHTML = '<div class="jg-card"><p class="k">2 puntos, elige una</p><h3>Elige un tema</h3><p class="lead">En el examen se pide: (1) características generales y (2) artistas y obras.</p><div class="t2-opts">' +
-      s.opts.map(function (e, i) { return '<button class="t2-opt" type="button" data-i="' + i + '"><b>' + esc(e.t) + "</b><small>" + esc(e.cr) + '</small></button>'; }).join("") + '</div><p><button class="linkbtn" id="t2Redo" type="button">Otros dos temas ↻</button></p></div>';
+    $("t2Box").innerHTML = '<div class="jg-card"><h3>Elige uno</h3><div class="t2-opts">' +
+      s.opts.map(function (e, i) { return '<button class="t2-opt" type="button" data-i="' + i + '"><b>' + esc(e.t) + "</b><small>" + esc(e.cr) + '</small></button>'; }).join("") + '</div><p><button class="linkbtn" id="t2Redo" type="button">Otros dos temas</button></p></div>';
     Array.prototype.forEach.call(document.querySelectorAll(".t2-opt"), function (b) { b.onclick = function () { s.pick = s.opts[+b.dataset.i]; s.t0 = Date.now(); simulacro(); }; });
     $("t2Redo").onclick = function () { ST.sim = null; simulacro(); };
     return;
@@ -124,7 +124,7 @@ function corregir() {
   A.stat("t2sim", tot >= 1); A.track("t2/sim", "Simulacro P2");
   var h = store("p2hist") || []; h.unshift({ s: tot, t: e.id, d: Date.now() }); store("p2hist", h.slice(0, 30));
   $("t2Res").innerHTML = '<div class="answer"><p class="k">Nota orientativa</p>' + g.html +
-    '<p class="disclaimer">Corrección por palabras clave: busca ideas y nombres, no valora la redacción. Para tener el máximo basta con cubrir la mayoría de las ideas y dar al menos dos artistas y dos obras.</p>' +
+    '<p class="disclaimer">Nota orientativa: busca ideas y nombres. No juzga la redacción.</p>' +
     '<p class="row"><button class="btn" id="t2Again" type="button">Otro tema</button><a class="btn ghost" href="#temas?id=' + e.id + '">Ver la ficha</a></p></div>';
   $("t2Again").onclick = function () { ST.sim = null; simulacro(); window.scrollTo(0, 0); };
   $("t2Res").scrollIntoView({ block: "nearest" });

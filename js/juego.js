@@ -76,7 +76,7 @@ function rankUp() {
 }
 function rkShow(r, prev) {
   var d = $("rku"); if (!d) { d = document.createElement("dialog"); d.id = "rku"; d.className = "rku"; d.setAttribute("aria-label", "Nuevo rango"); document.body.appendChild(d); }
-  d.innerHTML = '<div class="rkw"><div class="rkr" aria-hidden="true"><span>' + RK_IC[r.i] + '</span></div><p class="rke">Nuevo rango</p><h2>' + esc(r.name) + "</h2>" + (prev ? '<p class="rkf">' + esc(prev) + ' <span aria-hidden="true">→</span> <b>' + esc(r.name) + "</b></p>" : "") + '<p class="jg-note">' + nf(G.xp) + " XP" + (r.next ? ", faltan " + nf(r.next[0] - G.xp) + " para «" + esc(r.next[1]) + "»" : ", rango máximo") + '</p><div class="row" style="justify-content:center;gap:10px"><button class="btn" id="rkok" type="button">Seguir</button><button class="btn ghost" type="button" data-sharep>Compartir</button></div></div>';
+  d.innerHTML = '<div class="rkw"><div class="rkr" aria-hidden="true"><span>' + RK_IC[r.i] + '</span></div><p class="rke">Nuevo rango</p><h2>' + esc(r.name) + "</h2>" + (prev ? '<p class="rkf">' + esc(prev) + ' <span aria-hidden="true">→</span> <b>' + esc(r.name) + "</b></p>" : "") + '<p class="jg-note">' + nf(G.xp) + " XP" + (r.next ? ", faltan " + nf(r.next[0] - G.xp) + " para «" + esc(r.next[1]) + "»" : ", rango máximo") + '</p><div class="row" style="justify-content:center;gap:8px"><button class="btn" id="rkok" type="button">Seguir</button><button class="btn ghost" type="button" data-sharep>Compartir</button></div></div>';
   d.onclose = function () { if (A.route.last === "inicio") renderHoy(); };
   $("rkok").onclick = function () { close(d); };
   if (d.showModal) { if (!d.open) d.showModal(); } else d.setAttribute("open", "");
@@ -179,64 +179,40 @@ function renderHoy() {
   var el = $("hoySec"); if (!el) return;
   var S = hoyState(), P = S.P, d = S.done, n = d.filter(Boolean).length;
   var first = d.indexOf(false);
-  function row(i, ic, t, sub, btn, href) {
-    return '<li class="hr' + (d[i] ? " ok" : "") + '"><span class="hk" aria-hidden="true">' + (d[i] ? "✓" : ic) + '</span><div class="ht"><b>' + t + "</b><small>" + sub + '</small></div><a class="btn small' + (i === first ? "" : " ghost") + '" href="' + href + '">' + (d[i] ? "Repetir" : btn) + "</a></li>";
+  function row(i, t, sub, btn, href) {
+    return '<li class="hr' + (d[i] ? " ok" : "") + '"><div class="ht"><b>' + t + "</b><small>" + sub + '</small></div><a class="btn' + (i === first ? "" : " ghost") + '" href="' + href + '">' + (d[i] ? "Repetir" : btn) + "</a></li>";
   }
+  function de(v, m) { return v ? Math.min(v, m) + " de " + m + " hechas" : ""; }
   var f = P.face;
-  el.innerHTML = '<div class="sech"><h2>Para hoy</h2></div><p class="hoyn">' + (n === 4 ? "Hecho. Mañana hay otras cuatro." : (n ? n + " de 4 hechas. " : "Unos 10 minutos. ") + "Al terminar las cuatro ganas " + HOY_XP + " puntos y un sobre.") + "</p>" +
-    '<ol class="hol">' +
-    row(0, "1", "Conoce a " + (f ? esc(f.nombre) : "un artista"), f ? esc(f.yl) + ". " + esc(A.temaName[f.tema] || "") : "", "Abrir", f ? "#a-" + f.id : "#semblanzas") +
-    row(1, "2", "Cinco fichas de obras", Math.min(S.fic, HOY_FIC) + " de " + HOY_FIC + " hechas. Ves la obra y eliges autor", "Empezar", "#fichas") +
-    row(2, "3", "Repasa " + HOY_N + " tarjetas", Math.min(S.rep, HOY_N) + " de " + HOY_N + " hechas", "Empezar", "#repaso") +
-    row(3, "4", "Practica el tema " + P.w, esc(A.temaName[P.w] || "") + ". " + esc(P.why) + " (" + Math.min(S.tm, HOY_TEMA) + " de " + HOY_TEMA + ")", "Practicar", "#repaso?t=" + P.w + "&m=term") +
-    '</ol><a id="pulsoH" hidden></a>';
-  if (window.PULSO) PULSO.ticker($("pulsoH"));
+  el.innerHTML = '<h2>Para hoy</h2><div><ul class="hol">' +
+    row(0, f ? esc(f.nombre) : "Un artista", f ? esc(f.yl) + ". " + esc(A.temaName[f.tema] || "") : "", "Leer", f ? "#a-" + f.id : "#semblanzas") +
+    row(1, "Cinco obras", de(S.fic, HOY_FIC) || "¿De quién son?", "Empezar", "#fichas") +
+    row(2, HOY_N + " tarjetas", de(S.rep, HOY_N) || "Artistas y términos", "Repasar", "#repaso") +
+    row(3, "El tema " + P.w, esc(A.temaName[P.w] || "") + (S.tm ? ". " + de(S.tm, HOY_TEMA) : ""), "Repasar", "#repaso?t=" + P.w + "&m=term") +
+    '</ul><p class="stats">' + (n === 4 ? "Hecho. Has ganado " + HOY_XP + " puntos y un sobre." : "Unos 10 minutos. Si haces las cuatro cosas, ganas " + HOY_XP + " puntos y un sobre.") + "</p></div>";
 }
 var _inicio = A.hooks.inicio;
-function renderPzs() {
-  var h = $("hoySec"); if (!h) return; var el = $("pzx");
-  if (!el) { el = document.createElement("div"); el.id = "pzx"; h.parentNode.insertBefore(el, h.nextSibling); }
-  el.innerHTML = passStrip(); bindPzs(el);
-}
-A.hooks.inicio = function (p) { if (_inicio) _inicio(p); renderHoy(); renderPzs(); };
+A.hooks.inicio = function (p) { if (_inicio) _inicio(p); renderHoy(); };
 
 /* ============================================================
    ESTADÍSTICAS (dentro de «Mi progreso»)
    ============================================================ */
 function statsHTML() {
-  var today = dayNum(), wk = 0, i, r = rankInfo(), s = streak();
+  var today = dayNum(), wk = 0, i, r = rankInfo(), s = streak(), days = 0;
   for (i = 0; i < 7; i++) wk += (G.sec[dayKey(today - i)] || 0) / 60;
-  var days = Object.keys(G.act).filter(function (k) { return G.act[k] > 0; }).length;
   var mon = today - ((today + 3) % 7), W = 20, cells = "";
   for (var c = 0; c < W; c++) for (var rr = 0; rr < 7; rr++) {
     var d = mon - (W - 1 - c) * 7 + rr, k = dayKey(d);
     if (d > today) { cells += '<i class="hz"></i>'; continue; }
     var m = (G.sec[k] || 0) / 60, a = (G.act[k] || 0) > 0, l = 0;
-    if (m > 0 || a) l = m > 45 ? 4 : m > 25 ? 3 : m > 8 ? 2 : 1;
+    if (m > 0 || a) l = m > 45 ? 4 : m > 25 ? 3 : m > 8 ? 2 : 1; if (l) days++;
     cells += '<i class="hl' + l + '" title="' + esc(new Date(d * 864e5).toLocaleDateString("es-ES", { day: "numeric", month: "short", timeZone: "UTC" })) + ": " + (m >= 1 ? Math.round(m) + " min" : (a ? "actividad" : "sin actividad")) + '"></i>';
   }
-  var keys = []; for (i = 29; i >= 0; i--) keys.push(dayKey(today - i));
-  var last = null, prior = Object.keys(G.snap).filter(function (k) { return k < keys[0]; }).sort().pop(); if (prior) last = G.snap[prior];
-  var pts = keys.map(function (k) { if (G.snap[k] != null) last = G.snap[k]; return last; }), have = pts.filter(function (v) { return v != null; }).length;
-  var xpc = '<p class="jg-note">La gráfica se dibuja a medida que estudies: cada día guarda tus puntos.</p>';
-  if (have >= 2) {
-    var first = pts.filter(function (v) { return v != null; })[0], vs = pts.map(function (v) { return v == null ? first : v; }), mn = Math.min.apply(null, vs), mx = Math.max.apply(null, vs), rg = Math.max(1, mx - mn);
-    var X = function (j) { return 6 + j * (288 / 29); }, Y = function (v) { return 70 - ((v - mn) / rg) * 56; };
-    var line = vs.map(function (v, j) { return (j ? "L" : "M") + X(j).toFixed(1) + " " + Y(v).toFixed(1); }).join("");
-    xpc = '<svg viewBox="0 0 300 84" width="100%" role="img" aria-label="Puntos de experiencia en los últimos 30 días" class="jg-xpc"><path d="' + line + "L" + X(29) + ' 76L6 76Z" class="ar"/><path d="' + line + '" class="ln"/><circle cx="' + X(29) + '" cy="' + Y(vs[29]).toFixed(1) + '" r="3"/></svg><div class="jg-xpl"><span>hace 30 días</span><span>hoy, ' + nf(G.xp) + " XP</span></div>";
-  }
-  var rows = []; for (var n = 1; n <= 18; n++) { var b = G.bt[n] || [0, 0]; rows.push({ n: n, o: b[0], m: b[1], p: b[1] ? b[0] / b[1] : null }); }
-  var weak = rows.filter(function (x) { return x.m >= 5; }).sort(function (a, b) { return a.p - b.p; })[0];
-  var tb = rows.map(function (x) {
-    return '<li class="jg-tb' + (weak && weak.n === x.n ? " weak" : "") + '"><span class="tn">T' + x.n + '</span><span class="tt">' + esc(A.temaName[x.n] || "") + '</span><span class="tbar"><i style="width:' + (x.m ? Math.round(x.p * 100) : 0) + '%"></i></span><span class="tv">' + (x.m ? Math.round(x.p * 100) + " %, " + x.o + "/" + x.m : "—") + "</span></li>";
-  }).join("");
-  var nx = r.next ? Math.min(100, Math.round(100 * (G.xp - r.from) / (r.next[0] - r.from))) : 100;
-  return '<section class="jg-stats" aria-label="Tu actividad"><h3 class="fi-s">Tu actividad</h3>' +
-    '<div class="jg-rank"><div><small>Rango</small><b>' + esc(r.name) + '</b><span class="jg-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + nx + '"><i style="width:' + nx + '%"></i></span><em>' + (r.next ? nf(r.next[0] - G.xp) + " XP para «" + esc(r.next[1]) + "»" : "Rango máximo") + '</em></div><button class="btn ghost jg-sm" type="button" data-sharep>Compartir mi perfil</button></div>' +
-    '<div class="jg-s4"><div><b>' + nf(G.xp) + "</b><span>puntos de experiencia</span></div><div><b>" + s + "</b><span>" + (s === 1 ? "día seguido" : "días seguidos") + "</span></div><div><b>" + fmtMin(minTot()) + "</b><span>de estudio, " + fmtMin(wk) + " esta semana</span></div><div><b>" + days + "</b><span>días con actividad</span></div></div>" +
-    '<div class="jg-two"><div class="jg-card"><h4>Calendario de actividad</h4><div class="jg-hm" role="img" aria-label="Calendario de las últimas 20 semanas">' + cells + '</div><p class="jg-note">Cada casilla es un día; cuanto más oscura, más minutos de estudio. De lunes a domingo.</p></div>' +
-    '<div class="jg-card"><h4>Evolución de la experiencia</h4>' + xpc + "</div></div>" +
-    '<div class="jg-card" style="margin-top:14px"><h4>Aciertos por tema</h4><p class="jg-note">Cuentan tests, fichas y tarjetas.' + (weak ? " Tu punto más débil ahora: <b>tema " + weak.n + "</b> (" + Math.round(weak.p * 100) + " %). <a href=\"#repaso?t=" + weak.n + '&m=term">Repasarlo</a>' : " Con 5 respuestas en un tema, te señalo el más flojo.") + '</p><ul class="jg-tbs">' + tb + "</ul></div></section>";
+  var ok = 0, tot = 0, rows = []; for (var n = 1; n <= 18; n++) { var b = G.bt[n] || [0, 0]; ok += b[0]; tot += b[1]; if (b[1] >= 5 && b[0] / b[1] < 0.8) rows.push({ n: n, p: b[0] / b[1] }); }
+  var weak = rows.sort(function (x, y) { return x.p - y.p; })[0], nx = r.next ? Math.min(100, Math.round(100 * (G.xp - r.from) / (r.next[0] - r.from))) : 100;
+  return '<section class="s"><h2>' + esc(r.name) + '</h2><div><div class="line"><p>' + nf(G.xp) + " XP" + (r.next ? ". Con " + nf(r.next[0]) + " serás " + esc(r.next[1]) + "." : ". Has llegado al último rango.") + '</p><button class="btn ghost" type="button" data-sharep>Compartir mi perfil</button></div><div class="pbar" role="progressbar" aria-label="Hasta el siguiente rango" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + nx + '"><i style="width:' + nx + '%"></i></div></div></section>' +
+    '<section class="s"><h2>Actividad</h2><div><dl class="nums"><div><dd>' + s + "</dd><dt>" + (s === 1 ? "día seguido" : "días seguidos") + "</dt></div><div><dd>" + fmtMin(wk) + "</dd><dt>esta semana</dt></div><div><dd>" + fmtMin(minTot()) + "</dd><dt>en total</dt></div><div><dd>" + (tot ? Math.round(100 * ok / tot) + " %" : "0") + "</dd><dt>" + (tot ? "de aciertos" : "preguntas") + '</dt></div></dl><div class="hm" role="img" aria-label="Veinte semanas: ' + days + ' días con estudio">' + cells + "</div>" +
+    (weak ? '<p>El tema en el que más fallas es <a class="lk" href="#repaso?t=' + weak.n + '&m=term">' + weak.n + ". " + esc(A.temaName[weak.n] || "") + "</a>: aciertas el " + Math.round(weak.p * 100) + " %.</p>" : "") + "</div></section>";
 }
 var _prog = A.hooks.progreso;
 A.hooks.progreso = function (p) { if (_prog) _prog(p); var b = $("pgBox"); if (b) b.insertAdjacentHTML("afterbegin", statsHTML()); };
@@ -324,8 +300,8 @@ function pkShow(np) { var d = pkEnsure(); if (d.showModal) { if (!d.open) d.show
 function pkSealed() {
   var n = alPacks(), a = G.album; $("pkfb").textContent = ""; $("pkb").removeAttribute("data-best");
   $("pkb").innerHTML = n > 0
-    ? '<div class="pkh"><span>Sobre nº ' + (a.opened + 1) + "</span><small>" + n + (n === 1 ? " sobre" : " sobres") + ' por abrir</small></div><button class="sobre" id="pkgo" type="button" aria-label="Abrir el sobre"><span class="sb"><span class="flap"></span><span class="sl"><i class="dots"></i><i class="band"></i><b>ARTE</b><em>Álbum de artistas</em><u>★ ★ ★</u></span></span></button><p class="pkn">Toca el sobre para abrirlo (' + PK_N + ' cromos).</p>' + (n >= PK_LOTE ? '<div class="row pkact" style="margin-top:14px;justify-content:center"><button class="btn ghost" id="pk5" type="button">Abrir ' + PK_LOTE + " de golpe (" + PK_N + ' cromos mejorados)</button></div><p class="pkn" style="margin-top:8px">Gastas ' + PK_LOTE + " sobres y salen " + PK_N + " cromos, con muchas más probabilidades de raras y legendarias: al menos 1 legendaria y " + PK_MIN + " raras o mejores.</p>" : "")
-    : '<div class="pkh"><span>No te quedan sobres</span><small>' + alCount() + " de " + CARDS.length + ' cromos</small></div><p class="pkn">Ganas un sobre por cada ' + AL_XP + ' puntos de experiencia: tests, fichas, repaso y simulacros. Cada día hay uno de regalo, y el pase de batalla da más.</p><div class="row pkact" style="margin-top:18px;justify-content:center"><button class="btn" id="pkclose" type="button">Volver al álbum</button></div>';
+    ? '<div class="pkh"><span>Sobre nº ' + (a.opened + 1) + "</span><small>" + n + (n === 1 ? " sobre" : " sobres") + ' por abrir</small></div><button class="sobre" id="pkgo" type="button" aria-label="Abrir el sobre"><span class="sb"><span class="flap"></span><span class="sl"><i class="dots"></i><i class="band"></i><b>ARTE</b><em>Álbum de artistas</em><u>★ ★ ★</u></span></span></button><p class="pkn">Toca el sobre para abrirlo (' + PK_N + ' cromos).</p>' + (n >= PK_LOTE ? '<div class="row pkact" style="margin-top:12px;justify-content:center"><button class="btn ghost" id="pk5" type="button">Abrir ' + PK_LOTE + " de golpe (" + PK_N + ' cromos mejorados)</button></div><p class="pkn" style="margin-top:8px">Gastas ' + PK_LOTE + " sobres y salen " + PK_N + " cromos, con muchas más probabilidades de raras y legendarias: al menos 1 legendaria y " + PK_MIN + " raras o mejores.</p>" : "")
+    : '<div class="pkh"><span>No te quedan sobres</span><small>' + alCount() + " de " + CARDS.length + ' cromos</small></div><p class="pkn">Ganas un sobre por cada ' + AL_XP + ' puntos de experiencia: tests, fichas, repaso y simulacros. Cada día hay uno de regalo, y el pase de batalla da más.</p><div class="row pkact" style="margin-top:16px;justify-content:center"><button class="btn" id="pkclose" type="button">Volver al álbum</button></div>';
   var g = $("pkgo"); if (g) { g.onclick = function () { pkTear(1); }; g.focus({ preventScroll: true }); } var g5 = $("pk5"); if (g5) g5.onclick = function () { pkTear(PK_LOTE); };
   var c = $("pkclose"); if (c) c.onclick = function () { close($("pk")); };
 }
@@ -479,8 +455,8 @@ function alReveal(cards) {
   var res = cards.map(function (e) { return { e: e, isNew: true, dust: 0 }; }); res.lote = false;
   var pk = pkEnsure(); if (!pk.open) pk.showModal();
   var q = reduced(), html = '<div class="crisol" aria-hidden="true"><i class="cg"></i>';
-  for (var i = 0; i < 12; i++) html += '<i class="cm" style="--a:' + (i * 30) + "deg;--d:" + ((i % 4) * 0.09) + 's"></i>';
-  $("pkb").innerHTML = html + '<i class="cf"></i></div><p class="pkn" style="margin-top:30px">Forjando…</p>'; $("pkfb").textContent = "";
+  for (var i = 0; i < 12; i++) html += '<i class="cm" style="--a:' + (i * 30) +"deg;--d:" + ((i % 4) * 0.09) + 's"></i>';
+  $("pkb").innerHTML = html + '<i class="cf"></i></div><p class="pkn" style="margin-top:32px">Forjando…</p>'; $("pkfb").textContent = "";
   Promise.all([new Promise(function (ok) { setTimeout(ok, q ? 60 : 1300); }), pkWarm(res)]).then(function () { if (pk.open) pkDeal(res); });
 }
 function craftOne(e, c) { var b = G.album; if (b.own[e.id] || b.dust < c) return; b.dust -= c; alGrant(e); b.crafted = (b.crafted || 0) + 1; save(); alReveal([e]); }
@@ -568,16 +544,9 @@ function passIntro() {
     dl.innerHTML = '<form method="dialog"><span class="pz-tag">Temporada ' + S.id + "</span><h2>" + (S.id === 1 ? "Empieza el pase de batalla" : "Nuevo pase de batalla") + '</h2><p class="pzi-d">' + pFmt(S.ini) + " – " + pFmt(S.fin) + '</p><p class="pzi-c"><b>' + d + "</b> " + (d === 1 ? "día" : "días") + ' restantes</p><p class="pzi-r">' + PASS_N + " niveles, uno cada " + PASS_XP + " XP</p>" + (p.note ? '<p class="pzi-x">' + esc(p.note) + "</p>" : "") +
       '<div class="row"><button class="btn" value="go">Ver el pase</button><button class="btn ghost" value="no">Luego</button></div></form>';
     dl.onclose = function () { p.seen = S.id; p.note = ""; save(); if (dl.returnValue === "go") { ALT = "pass"; if (A.route.last === "album") renderAlbum(); else location.hash = "#album"; } };
-    dl.returnValue = ""; dl.showModal(); fxConfetti(dl);
+    dl.returnValue = ""; dl.showModal();
   } catch (e) {}
 }
-function passStrip() {
-  try {
-    var ph = passPhase(); if (ph.k !== "on") return ""; var S = ph.S, l = passLvl(), rd = passRdy(), d = passDays(S);
-    return '<button type="button" class="pzs" data-go-pass="1"><span class="pzs-n" aria-hidden="true">' + l + '</span><span class="pzs-t"><b>Pase de batalla</b><small>Temporada ' + S.id + ", " + d + (d === 1 ? " día" : " días") + '</small></span><span class="' + (rd ? "pzs-b" : "pzs-g") + '">' + (rd ? rd + " por reclamar" : "Ver") + "</span></button>";
-  } catch (e) { return ""; }
-}
-function bindPzs(root) { [].slice.call((root || document).querySelectorAll("[data-go-pass]")).forEach(function (b) { b.onclick = function () { ALT = "pass"; if (A.route.last === "album") renderAlbum(); else location.hash = "#album"; }; }); }
 
 /* ---------- la página del álbum ---------- */
 var ALT = "col", ALF = { e: "", r: "" };
@@ -629,12 +598,11 @@ function renderAlbum() {
   var body = ALT === "pass" ? passHTML() : ALT === "forja" ? forjaHTML() :
     '<div class="al-f"><label>Mostrar<select id="ale"><option value="">Todos</option><option value="si">Conseguidos</option><option value="no">Por descubrir</option></select></label><label>Rareza<select id="alr"><option value="">Todas</option><option value="1">★ Común</option><option value="2">★★ Rara</option><option value="3">★★★ Legendaria</option></select></label><span class="jg-note">' + L.length + " cromos a la vista</span></div>" +
     (groups || '<p class="lead">Ningún cromo con esos filtros.</p>') +
-    '<p class="jg-note al-leg"><b>Sobres.</b> Cada sobre trae ' + PK_N + " cromos. Con " + PK_LOTE + " sobres o más puedes abrirlos de golpe: se gastan los " + PK_LOTE + " y salen también " + PK_N + " cromos, pero con muchas más probabilidades de raras y legendarias (al menos 1 legendaria y " + PK_MIN + " raras o mejores). Un cromo repetido se convierte en polvo, que gastas en la Forja. También puedes forjar un cromo pulsando su casilla gris.</p>" +
-    '<p class="jg-note al-leg"><b>Cómo se reparten las rarezas.</b> ★★★ legendaria: los grandes maestros del temario. ★★ rara: figuras decisivas de cada época. ★ común: el resto del dossier. Los cromos siguen el orden cronológico.</p><p class="jg-note al-leg"><b>Qué dice cada carta.</b> Los seis datos salen del dossier: OBR (obras citadas), TEM (tema), SIG (siglo), VID (años de vida), DIS (disciplinas) y CIU (ciudades donde trabajó). La nota grande es solo de juego: depende de la rareza, de las obras citadas y de lo extensa que es la semblanza. Toca un cromo volteado para verlo en grande.</p>';
-  V.innerHTML = '<div class="vh"><h2 id="h-al">Álbum de artistas</h2><p class="lead">Los ' + tot + ' artistas del dossier, en cromos.</p></div>' +
+    '<details class="more"><summary>Cómo funcionan los sobres</summary><div class="more-b"><p>Cada sobre trae ' + PK_N + " cromos. Con " + PK_LOTE + " sobres puedes abrirlos de golpe: salen también " + PK_N + ", con al menos una legendaria y " + PK_MIN + ' raras o mejores. Un repetido se convierte en polvo, que se gasta en la Forja.</p><p>En cada carta: obras citadas (OBR), tema (TEM), siglo (SIG), años de vida (VID), disciplinas (DIS) y ciudades (CIU).</p></div></details>';
+  V.innerHTML = '<div class="vh"><h2 id="h-al">Álbum</h2></div>' +
     '<div class="jg-card al-sum"><div class="al1"><div class="big">' + k + "<small>/ " + tot + ' cromos</small></div><div class="jg-bar" role="progressbar" aria-valuemin="0" aria-valuemax="' + tot + '" aria-valuenow="' + k + '"><i style="width:' + (k / tot * 100).toFixed(1) + '%"></i></div>' +
     '<div class="rars"><span><b>' + c1[0] + "/" + c1[1] + '</b> ★ comunes</span><span><b>' + c2[0] + "/" + c2[1] + '</b> ★★ raras</span><span><b>' + c3[0] + "/" + c3[1] + "</b> ★★★ legendarias</span></div></div>" +
-    '<div class="al2"><h4>' + n + (n === 1 ? " sobre" : " sobres") + ' por abrir</h4><p>Uno cada ' + AL_XP + ' XP, más uno de regalo cada día.</p><div class="row"><button class="btn" id="alopen" type="button"' + (n ? "" : " disabled") + '>Abrir un sobre</button>' + (n >= PK_LOTE ? '<button class="btn ghost" id="alopen5" type="button">Abrir ' + PK_LOTE + " de golpe</button>" : "") + (canDaily ? '<button class="btn ghost" id="aldaily" type="button">Sobre del día</button>' : '<span class="jg-note">Hoy ya has cogido el de regalo.</span>') + "</div></div></div>" +
+    '<div class="al2"><h4>' + n + (n === 1 ? " sobre" : " sobres") + ' por abrir</h4><p>Uno cada ' + AL_XP + ' XP y otro de regalo al día.</p><div class="row"><button class="btn" id="alopen" type="button"' + (n ? "" : " disabled") + '>Abrir un sobre</button>' + (n >= PK_LOTE ? '<button class="btn ghost" id="alopen5" type="button">Abrir ' + PK_LOTE + " de golpe</button>" : "") + (canDaily ? '<button class="btn ghost" id="aldaily" type="button">Sobre del día</button>' : '<span class="jg-note">Hoy ya has cogido el de regalo.</span>') + "</div></div></div>" +
     '<div class="alseg" role="tablist" aria-label="Secciones del álbum"><span class="tabs"><button type="button" role="tab" data-at="col" aria-selected="' + (ALT === "col") + '">' + SVGI.col + 'Colección</button><button type="button" role="tab" data-at="pass" aria-selected="' + (ALT === "pass") + '">' + SVGI.pass + "Pase de batalla" + (pr ? '<i class="dot" aria-label="' + pr + ' por reclamar"></i>' : "") + '</button><button type="button" role="tab" data-at="forja" aria-selected="' + (ALT === "forja") + '">' + SVGI.forja + 'Forja</button></span><span class="alds"><b data-dust>' + dv + "</b> polvo</span></div>" + body;
   [].slice.call(V.querySelectorAll("[data-at]")).forEach(function (b) { b.onclick = function () { ALT = b.dataset.at; renderAlbum(); var tb = V.querySelector(".alseg"); if (tb && scrollY > tb.offsetTop) scrollTo(0, Math.max(0, tb.offsetTop - 60)); }; });
   if (ALT === "col") {
@@ -662,7 +630,6 @@ function renderAlbum() {
 
 /* ---------- compartir mi perfil como imagen (rango, racha, álbum y legendarias) ---------- */
 function loadImg(src) { return new Promise(function (res) { if (!src) return res(null); var i = new Image(); i.crossOrigin = "anonymous"; i.onload = function () { res(i); }; i.onerror = function () { res(null); }; i.src = src; }); }
-function rrect(x, a, b, w, h, r) { x.beginPath(); x.moveTo(a + r, b); x.arcTo(a + w, b, a + w, b + h, r); x.arcTo(a + w, b + h, a, b + h, r); x.arcTo(a, b + h, a, b, r); x.arcTo(a, b, a + w, b, r); x.closePath(); }
 function wrapTxt(x, t, maxW, maxL) { var ws = String(t).split(" "), L = [], l = ""; ws.forEach(function (w) { var q = l ? l + " " + w : w; if (x.measureText(q).width > maxW && l) { L.push(l); l = w; } else l = q; }); if (l) L.push(l); if (L.length > maxL) { L.length = maxL; L[maxL - 1] = L[maxL - 1].replace(/\s*\S*$/, "") + "…"; } return L; }
 async function perfilCanvas() {
   try{await Promise.all(["900 60px Archivo","700 30px Archivo","600 30px Archivo"].map(function(f){return document.fonts.load(f)}))}catch(e){}
@@ -733,18 +700,10 @@ function lbLoad() {
   });
 }
 function lbPush() { if (!G.lb.on) return Promise.resolve(null); return lbCall("POST", "", lbPayload()).then(function (j) { if (j.ok) { LBS.d = j; LBS.t = Date.now(); LBS.stale = 0; lbCacheSet(j); } return j; }); }
-function weekLabel(w) { return new Date((w * 7 - 3) * 864e5).toLocaleDateString("es-ES", { day: "numeric", month: "long", timeZone: "UTC" }); }
-function lbRow(r, i, tab, me, mx) {
-  var mine = !!(me && r.xp === me.xp && r.streak === me.streak && r.cards === me.cards && r.mins === me.mins && r.wxp === me.wxp);
-  var v = { xpT: r.xp, wk: r.wxp, streak: r.streak, cards: r.cards }[tab];
-  var main = { xpT: nf(r.xp) + " XP", wk: "+" + nf(r.wxp) + " esta semana", streak: r.streak + (r.streak === 1 ? " día" : " días"), cards: r.cards + " cromos" }[tab];
-  var sub = { xpT: "racha " + r.streak + ", " + r.cards + " cromos", wk: nf(r.xp) + " XP en total", streak: nf(r.xp) + " XP", cards: nf(r.xp) + " XP" }[tab];
-  return '<li class="lbr' + (mine ? " me" : "") + (i < 3 ? " top" : "") + '"><span class="lbn">' + (i + 1) + '</span><span class="lba"><span class="jg-bar" aria-hidden="true"><i style="width:' + (mx ? Math.max(3, Math.round(100 * v / mx)) : 3) + '%"></i></span><small>' + (mine ? "<b>Tú</b> " : "") + sub + '</small></span><span class="lbv">' + main + "</span></li>";
-}
-function lbPodium(list, tab, me) {
-  var val = function (r) { return { xpT: nf(r.xp) + " XP", wk: "+" + nf(r.wxp) + " XP", streak: r.streak + (r.streak === 1 ? " día" : " días"), cards: r.cards + " cromos" }[tab]; };
-  var mine = function (r) { return !!(me && r.xp === me.xp && r.streak === me.streak && r.cards === me.cards && r.mins === me.mins && r.wxp === me.wxp); };
-  return '<div class="podio" role="list" aria-label="Los tres primeros">' + [1, 0, 2].map(function (i) { var r = list[i], m = mine(r); return '<div class="pd p' + (i + 1) + (m ? " me" : "") + '" role="listitem"><span class="pdm" aria-hidden="true">' + ["🥇", "🥈", "🥉"][i] + "</span><b>" + val(r) + "</b><small>" + (m ? "Tú" : (i + 1) + ".º puesto") + '</small><span class="pdb"><i>' + (i + 1) + "</i></span></div>"; }).join("") + "</div>";
+function lbRow(r, i, tab, me) {
+  var mine = !!(me && r.xp === me.xp && r.streak === me.streak && r.cards === me.cards && r.mins === me.mins && r.wxp === me.wxp), d = r.streak + (r.streak === 1 ? " día" : " días");
+  var m = { xpT: nf(r.xp) + " XP", wk: nf(r.wxp) + " XP", streak: d, cards: r.cards + " cromos" }[tab], sub = { xpT: d + " seguidos, " + r.cards + " cromos", wk: nf(r.xp) + " en total", streak: nf(r.xp) + " XP", cards: nf(r.xp) + " XP" }[tab];
+  return "<li" + (mine ? ' class="me"' : "") + "><b>" + (i + 1) + "</b><span>" + m + (mine ? ", tú" : "") + "</span><small>" + sub + "</small></li>";
 }
 function renderClasif() {
   var V = $("v-clasif"); if (!V) return;
@@ -753,18 +712,15 @@ function renderClasif() {
   var rk = { xpT: me && me.rank, wk: me && me.rankW, streak: me && me.rankS, cards: me && me.rankC }[tab];
   var val = function (x) { return { xpT: x.xp, wk: x.wxp, streak: x.streak, cards: x.cards }[tab]; };
   var mx = Math.max.apply(null, [1].concat(list.map(val)));
-  V.innerHTML = '<div class="vh"><h2 id="h-cl">Clasificación</h2></div><div id="pulso"></div>' +
-    (on ? '<div class="jg-card cl-me"><div><small>Estás en el ranking</small><h3>' + (me ? "Puesto " + me.rank : "…") + "</h3><p>" + (me ? "De " + d.n + " participantes, " + nf(me.xp) + " XP, +" + nf(me.wxp) + " esta semana" : (LBS.busy ? "Sincronizando…" : "Aún sin sincronizar")) + '</p></div><div class="row"><button class="btn" id="lbup" type="button">Actualizar mis puntos</button><button class="btn ghost" id="lbout" type="button">Salir del ranking</button></div></div>'
-      : '<div class="jg-card cl-join"><h3>Ranking opcional</h3><p>El ranking con puestos es opcional: si entras, se publican tus puntos (XP), tu racha y tus cromos con un identificador aleatorio, sin nombre ni alias. Puedes salir cuando quieras y tu fila se borra.</p><div class="row"><button class="btn" id="lbjoin" type="button">Entrar en el ranking</button><span class="jg-note" id="lbmsg" role="alert"></span></div></div>') +
-    (LBS.err && (!d || LBS.stale) ? '<p class="jg-warn">' + esc(LBS.err) + (d ? " Se muestran los últimos datos guardados (hace " + lbAgo(LBS.stale) + ")." : "") + ' <button class="btn ghost jg-sm" id="lbretry" type="button">Reintentar</button></p>' : "") +
-    (d ? '<div class="jg-s4" style="margin-top:16px"><div><b>' + d.n + "</b><span>participantes</span></div><div><b>" + nf(d.xp) + "</b><span>XP entre todos</span></div><div><b>" + Math.round(d.mins / 60) + " h</b><span>de estudio sumadas</span></div><div><b>" + weekLabel(d.week) + "</b><span>inicio de la semana</span></div></div>" : "") +
-    '<div class="cl-f"><div class="jg-seg" role="tablist" aria-label="Clasificación">' + tabs.map(function (t) { return '<button type="button" role="tab" data-lt="' + t[0] + '" aria-current="' + (tab === t[0]) + '">' + t[1] + "</button>"; }).join("") + '</div><button class="btn ghost jg-sm" id="lbrf" type="button">' + (LBS.busy ? "Cargando…" : "↻ Refrescar") + "</button></div>" +
-    (me && rk ? '<p class="jg-note">Tu puesto en esta lista: <b>' + rk + "</b>.</p>" : "") +
-    (list.length ? (list.length >= 3 ? lbPodium(list, tab, me) : "") + (list.length !== 3 ? '<ol class="lbk"' + (list.length > 3 ? ' start="4"' : "") + ">" + list.slice(list.length >= 3 ? 3 : 0).map(function (r, i) { return lbRow(r, i + (list.length >= 3 ? 3 : 0), tab, me, mx); }).join("") + "</ol>" : "") : '<p class="jg-note" style="margin-top:18px">' + (LBS.busy ? "Cargando…" : (d ? "Todavía no hay nadie en esta lista." : "")) + "</p>") +
-    '<details class="cl-mod"><summary>Moderación (profesor)</summary><div class="row" style="align-items:flex-end"><label>Clave<input id="mdt" type="password" autocomplete="off"></label><button class="btn ghost jg-sm" id="mdgo" type="button">Cargar filas</button><button class="btn ghost jg-sm" id="mdall" type="button">Vaciar clasificación</button></div><div id="mdl"></div></details>';
+  V.innerHTML = '<div class="vh"><h2 id="h-cl">Clasificación</h2></div><section class="s"><h2>' + (on ? (me ? "Vas " + me.rank + ".º" : "Tu puesto") : "Ranking") + "</h2><div>" +
+    (on ? '<div class="line"><p>' + (me ? "De " + d.n + ", con " + nf(me.xp) + " XP. Esta semana, " + nf(me.wxp) + "." : (LBS.busy ? "Cargando…" : "Aún sin sincronizar.")) + '</p><div class="row"><button class="btn ghost" id="lbup" type="button">Actualizar</button><button class="btn ghost" id="lbout" type="button">Salir</button></div></div>'
+      : '<div class="line"><p>Se publican tus puntos, tu racha y tus cromos, sin nombre. Puedes salir cuando quieras y tu fila se borra.</p><button class="btn" id="lbjoin" type="button">Entrar</button></div><p class="stats" id="lbmsg" role="alert"></p>') +
+    (LBS.err && (!d || LBS.stale) ? '<p class="stats">' + esc(LBS.err) + (d ? " Datos de hace " + lbAgo(LBS.stale) + "." : "") + ' <button class="linkbtn" id="lbretry" type="button">Reintentar</button></p>' : "") +
+    (d || LBS.busy ? '<div class="jg-seg" role="tablist" aria-label="Ordenar por">' + tabs.map(function (t) { return '<button type="button" role="tab" data-lt="' + t[0] + '" aria-current="' + (tab === t[0]) + '">' + t[1] + "</button>"; }).join("") + "</div>" +
+      (list.length ? '<ol class="rk">' + list.map(function (r, i) { return lbRow(r, i, tab, me); }).join("") + "</ol>" : '<p class="stats">' + (LBS.busy ? "Cargando…" : "Todavía no hay nadie.") + "</p>") : "") +
+    '<details class="more cl-mod"><summary>Moderación, para el profesor</summary><div class="more-b"><div class="form"><div class="field"><label for="mdt">Clave</label><input id="mdt" type="password" autocomplete="off"></div><button class="btn ghost" id="mdgo" type="button">Cargar filas</button><button class="btn ghost" id="mdall" type="button">Vaciar clasificación</button></div><div id="mdl"></div></div></details></div></section><section class="s" id="pulso"></section>';
   if (window.PULSO) PULSO.render($("pulso"));
   [].slice.call(V.querySelectorAll("[data-lt]")).forEach(function (b) { b.onclick = function () { LBS.tab = b.dataset.lt; renderClasif(); }; });
-  $("lbrf").onclick = function () { lbLoad(); };
   var rt = $("lbretry"); if (rt) rt.onclick = function () { lbLoad(); };
   var up = $("lbup"); if (up) up.onclick = function () { up.disabled = true; lbPush().then(function (j) { toast(j && !j.ok ? (j.error || "No se pudo actualizar.") : "Puntos actualizados"); lbLoad(); }); };
   var out = $("lbout"); if (out) out.onclick = function () {

@@ -89,10 +89,10 @@ var MAKE = { detalle: qDetalle, quien: qQuien, orden: qOrden, estilo: qEstilo };
 /* ---------- pantallas ---------- */
 function menu() {
   var b = best();
-  $("jgBox").innerHTML = '<div class="jg-grid">' + ORDER.map(function (k) {
+  $("jgBox").innerHTML = '<ul class="gml">' + ORDER.map(function (k) {
     var g = GAMES[k], mx = (k === "orden" ? 3 : N) * 10;
-    return '<button class="jg-g" type="button" data-k="' + k + '"><span class="jg-ic" aria-hidden="true">' + g.ic + "</span><b>" + esc(g.n) + "</b><small>" + esc(g.d) + "</small><em>" + (b[k] != null ? "Mejor: " + b[k] + " / " + mx : "Sin jugar") + "</em></button>";
-  }).join("") + "</div>";
+    return '<li><button class="jg-g" type="button" data-k="' + k + '"><b>' + esc(g.n) + "</b><span>" + esc(g.d) + "</span><em>" + (b[k] != null ? b[k] + " de " + mx : "hasta " + mx) + "</em></button></li>";
+  }).join("") + "</ul>";
   Array.prototype.forEach.call(document.querySelectorAll(".jg-g"), function (x) { x.onclick = function () { start(x.dataset.k); }; });
 }
 function start(k) {
@@ -105,7 +105,7 @@ function start(k) {
 }
 function head() {
   var g = GAMES[ST.k];
-  return '<div class="jg-head"><button class="linkbtn" id="jgExit" type="button">← Juegos</button><span class="stats" role="status">' + esc(g.n) + ", " + Math.min(ST.i + 1, ST.qs.length) + " / " + ST.qs.length + ", " + ST.pts + " puntos</span></div>" +
+  return '<div class="jg-head"><button class="linkbtn" id="jgExit" type="button">Partidas</button><span class="stats" role="status">' + esc(g.n) + ", " + Math.min(ST.i + 1, ST.qs.length) + " / " + ST.qs.length + ", " + ST.pts + " puntos</span></div>" +
     '<div class="rp-prog" aria-hidden="true"><div style="width:' + Math.round(100 * ST.i / ST.qs.length) + '%"></div></div>';
 }
 function draw() {

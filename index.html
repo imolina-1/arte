@@ -13,10 +13,7 @@
 <meta property="og:description" content="Semblanzas, glosario y pruebas con imágenes, 2.º de Bachillerato, PAU">
 <meta property="og:image" content="icon-512.png">
 <link rel="preload" as="font" type="font/woff2" href="fonts/archivo-latin-wdth-normal.woff2" crossorigin>
-<link rel="stylesheet" href="css/style.css">
-<link rel="stylesheet" href="css/juego.css">
-<link rel="stylesheet" href="css/identidad.css">
-<link rel="stylesheet" href="css/obra.css">
+<link rel="stylesheet" href="css/estilo.css">
 <link rel="stylesheet" href="css/cartel.css">
 <script>try{var t=JSON.parse(localStorage.getItem("arte_theme")||"null");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 </head>
@@ -24,52 +21,17 @@
 <a class="skip" href="#main">Saltar al contenido</a>
 <header class="site">
   <div class="wrap hbar">
-    <a class="brand" href="#inicio">
-      
-      <span class="bn"><b>Historia del Arte</b></span>
-    </a>
+    <a class="brand" href="#inicio">Historia del Arte</a>
     <nav class="site-nav" id="siteNav" aria-label="Secciones">
-    <a class="nl" href="#inicio" data-view="inicio">Inicio</a>
-    <div class="dd dd-wide">
-      <button class="nl dd-b" type="button" aria-expanded="false" aria-controls="m-estudiar">Estudiar<svg class="chev" viewBox="0 0 12 12" width="10" height="10" aria-hidden="true"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-      <div class="dd-p" id="m-estudiar">
-        <a href="#glosario" data-view="glosario"><b>1. Términos</b><span>Glosario de 740, con imágenes</span></a>
-        <a href="#temas" data-view="temas"><b>2. Temas</b><span>Características de cada estilo</span></a>
-        <a href="#semblanzas" data-view="semblanzas"><b>3. Artistas</b><span>Las 139 semblanzas del dossier</span></a>
-        <a href="#comentario" data-view="comentario"><b>4. Obras</b><span>128 obras comentadas</span></a>
-        <a href="#esquema" data-view="esquema"><b>Hojas de repaso</b><span>Una hoja imprimible por tema</span></a>
-        <a href="#cronologia" data-view="cronologia"><b>Cronología</b><span>Las obras del dossier, año a año</span></a>
-        <a href="#mapa" data-view="mapa"><b>Mapa</b><span>Dónde vivieron y trabajaron</span></a>
-        <a href="#comparador" data-view="comparador"><b>Comparador</b><span>Dos artistas frente a frente</span></a>
-      </div>
-    </div>
-    <div class="dd dd-wide dd-r">
-      <button class="nl dd-b" type="button" aria-expanded="false" aria-controls="m-practicar">Practicar<svg class="chev" viewBox="0 0 12 12" width="10" height="10" aria-hidden="true"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-      <div class="dd-p" id="m-practicar">
-        <a class="full" href="#examen" data-view="examen"><b>Examen completo</b><span>Las cuatro preguntas, 90 minutos y nota sobre 10</span></a>
-        <a href="#terminos" data-view="terminos"><b>1. Términos</b><span>Cuatro imágenes, 18 minutos</span></a>
-        <a href="#temas?m=sim" data-view="temas"><b>2. Tema</b><span>Eliges uno de dos</span></a>
-        <a href="#simulacro" data-view="simulacro"><b>3. Artistas</b><span>Eliges tres de cinco</span></a>
-        <a href="#comentario?m=sim" data-view="comentario"><b>4. Obra</b><span>Eliges una de dos</span></a>
-        <a href="#test" data-view="test"><b>Test con imágenes</b><span>Imagen, término y definición</span></a>
-        <a href="#fichas" data-view="fichas"><b>Fichas de obras</b><span>Ves la obra y eliges el autor</span></a>
-        <a href="#artista" data-view="artista"><b>Una semblanza, una nota</b><span>Un artista, 1 punto y desglose</span></a>
-        <a href="#repaso" data-view="repaso"><b>Tarjetas de repaso</b><span>Repetición espaciada</span></a>
-      </div>
-    </div>
-    <div class="dd dd-r">
-      <button class="nl dd-b" type="button" aria-expanded="false" aria-controls="m-juegos">Juegos<svg class="chev" viewBox="0 0 12 12" width="10" height="10" aria-hidden="true"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-      <div class="dd-p" id="m-juegos">
-        <a href="#juegos" data-view="juegos"><b>Juegos</b><span>Partidas rápidas de cinco preguntas</span></a>
-        <a href="#album" data-view="album"><b>Álbum</b><span>Cromos y sobres que ganas estudiando</span></a>
-        <a class="full" href="#clasif" data-view="clasif"><b>Clasificación</b><span>Compite con tu clase, de forma anónima</span></a>
-      </div>
-    </div>
+    <div class="dd"><button class="nl dd-b" type="button" aria-expanded="false" aria-controls="m-estudiar">Estudiar<svg class="chev" viewBox="0 0 12 12" width="10" height="10" aria-hidden="true"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="dd-p" id="m-estudiar"><a href="#glosario" data-view="glosario">Términos</a><a href="#temas" data-view="temas">Temas</a><a href="#semblanzas" data-view="semblanzas">Artistas</a><a href="#comentario" data-view="comentario">Obras</a><a href="#cronologia" data-view="cronologia">Línea del tiempo</a><a href="#esquema" data-view="esquema">Hojas de repaso</a></div></div>
+    <div class="dd"><button class="nl dd-b" type="button" aria-expanded="false" aria-controls="m-practicar">Examen<svg class="chev" viewBox="0 0 12 12" width="10" height="10" aria-hidden="true"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="dd-p" id="m-practicar"><a href="#examen" data-view="examen">Examen completo</a><a href="#terminos" data-view="terminos">Términos, 2 puntos</a><a href="#temas?m=sim" data-view="temas">Tema, 2 puntos</a><a href="#simulacro" data-view="simulacro">Artistas, 3 puntos</a><a href="#comentario?m=sim" data-view="comentario">Obra, 3 puntos</a></div></div>
+    <div class="dd"><button class="nl dd-b" type="button" aria-expanded="false" aria-controls="m-repasar">Repasar<svg class="chev" viewBox="0 0 12 12" width="10" height="10" aria-hidden="true"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="dd-p" id="m-repasar"><a href="#repaso" data-view="repaso">Tarjetas</a><a href="#test" data-view="test">Test con imágenes</a><a href="#fichas" data-view="fichas">¿De quién es?</a></div></div>
+    <div class="dd"><button class="nl dd-b" type="button" aria-expanded="false" aria-controls="m-juegos">Juegos<svg class="chev" viewBox="0 0 12 12" width="10" height="10" aria-hidden="true"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="dd-p" id="m-juegos"><a href="#juegos" data-view="juegos">Partidas</a><a href="#album" data-view="album">Álbum</a><a href="#clasif" data-view="clasif">Clasificación</a></div></div>
     <a class="nl" href="#progreso" data-view="progreso">Mi progreso</a>
     </nav>
     <button class="srchpill" id="srchb" type="button" aria-label="Buscar (Ctrl+K)" title="Buscar (Ctrl+K)"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m20 20-4.9-4.9"/></svg><span>Buscar</span><kbd>Ctrl K</kbd></button>
     <button id="themeBtn" class="theme" type="button" aria-label="Cambiar entre tema claro y oscuro" title="Tema claro / oscuro"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 4a8 8 0 0 0 0 16z" fill="currentColor"/></svg></button>
-    <button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="siteNav" aria-label="Abrir el menú"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+    <button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="siteNav" aria-label="Abrir el menú"><svg class="m" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg><svg class="x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
   </div>
 </header>
 
@@ -82,9 +44,7 @@
     <div class="port">
       <div class="port-t">
         <h2 id="h-ini"><span>Historia</span><span>del Arte</span></h2>
-        <p>Para preparar la PAU de Madrid en 2.º de Bachillerato.</p>
-        <a class="port-n" id="heroGo" href="#comentario?m=azar"><small>La obra de la portada</small><b>¿Sabrías comentarla en diez líneas?</b></a>
-        <div class="port-l"><a href="#examen">Hacer un examen completo</a><a href="#comentario">Obras comentadas</a></div>
+                <a class="port-n" id="heroGo" href="#comentario?m=azar"><small>La obra de la portada</small><b>¿Sabrías comentarla?</b></a>
         <p class="port-d" id="homeExtra"></p>
       </div>
       <figure class="muro" id="heroArt">
@@ -92,47 +52,37 @@
         <figcaption class="cart"><span id="heroCap"></span><button type="button" id="heroNext">Otra obra</button></figcaption>
       </figure>
     </div>
-    <div class="sech"><h2>Los diez puntos del examen</h2></div>
+    <section class="ss"><h2>El examen vale diez puntos</h2>
     <ol class="exa ar" id="ptsBox">
-      <li><span class="n">2<small>puntos</small></span><h3>Términos</h3><p>Cuatro imágenes: un término y su definición por cada una.</p><p class="av pt-b"></p><div class="ac"><a class="btn small" href="#glosario">Estudiar</a><a class="btn ghost small" href="#terminos">Practicar</a></div></li>
-      <li><span class="n">2<small>puntos</small></span><h3>Tema</h3><p>Características, artistas y obras de un estilo. Eliges uno de dos.</p><p class="av pt-b"></p><div class="ac"><a class="btn small" href="#temas">Estudiar</a><a class="btn ghost small" href="#temas?m=sim">Practicar</a></div></li>
-      <li><span class="n">3<small>puntos</small></span><h3>Artistas</h3><p>Época, características y obras. Eliges tres de cinco.</p><p class="av pt-b"></p><div class="ac"><a class="btn small" href="#semblanzas">Estudiar</a><a class="btn ghost small" href="#simulacro">Practicar</a></div></li>
-      <li><span class="n">3<small>puntos</small></span><h3>Obra</h3><p>Identificación y comentario formal y estilístico. Eliges una de dos.</p><p class="av pt-b"></p><div class="ac"><a class="btn small" href="#comentario">Estudiar</a><a class="btn ghost small" href="#comentario?m=sim">Practicar</a></div></li>
-    </ol>
-    <section id="hoySec" aria-label="Para hoy"></section>
-    <section aria-label="Los artistas del dossier">
-      <div class="sech"><h2>Las caras del dossier</h2></div>
-      <div class="mosaic" id="mosaic"></div>
-    </section>
+      <li><span class="n">2</span><h3>Cuatro términos</h3><p>Uno por imagen, con su definición.</p><p class="av pt-b"></p><div class="ac"><a class="btn" href="#glosario">Estudiar</a><a class="btn ghost" href="#terminos">Practicar</a></div></li>
+      <li><span class="n">2</span><h3>Un tema</h3><p>Características, artistas y obras. Hay dos para elegir.</p><p class="av pt-b"></p><div class="ac"><a class="btn" href="#temas">Estudiar</a><a class="btn ghost" href="#temas?m=sim">Practicar</a></div></li>
+      <li><span class="n">3</span><h3>Tres artistas</h3><p>Época, características y obras. Hay cinco para elegir.</p><p class="av pt-b"></p><div class="ac"><a class="btn" href="#semblanzas">Estudiar</a><a class="btn ghost" href="#simulacro">Practicar</a></div></li>
+      <li><span class="n">3</span><h3>Una obra</h3><p>Identificación y comentario. Hay dos para elegir.</p><p class="av pt-b"></p><div class="ac"><a class="btn" href="#comentario">Estudiar</a><a class="btn ghost" href="#comentario?m=sim">Practicar</a></div></li>
+    </ol></section>
+    <section class="s" id="hoySec" aria-label="Para hoy"></section>
   </section>
 
   <!-- TEMAS -->
   <section id="v-temas" class="hidden" aria-labelledby="h-t2">
-    <div class="vh"><h2 id="h-t2">Temas: características generales</h2><p class="lead" id="t2Sub"></p></div>
+    <div class="vh"><h2 id="h-t2">Temas</h2><p id="t2Sub" hidden></p></div>
     <div class="t2-tabs" id="t2Tabs" role="group" aria-label="Modo"><button type="button" data-m="est" aria-pressed="true">Estudiar</button><button type="button" data-m="tar" aria-pressed="false">Tarjetas</button><button type="button" data-m="sim" aria-pressed="false">Simulacro</button></div>
     <div class="filters">
-      <label class="sr" for="t2Tema">Tema</label><select id="t2Tema"></select>
-      <label class="sr" for="t2Disc">Disciplina</label><select id="t2Disc"><option value="all">Todas las disciplinas</option><option value="A">Arquitectura</option><option value="E">Escultura</option><option value="P">Pintura</option><option value="G">General</option></select>
+      <div class="field grow"><label for="t2Tema">Tema</label><select id="t2Tema"></select></div>
+      <div class="field grow"><label for="t2Disc">Arte</label><select id="t2Disc"><option value="all">Todas</option><option value="A">Arquitectura</option><option value="E">Escultura</option><option value="P">Pintura</option><option value="G">General</option></select></div>
     </div>
     <div id="t2Box"></div>
   </section>
 
   <!-- JUEGOS -->
   <section id="v-juegos" class="hidden" aria-labelledby="h-jg">
-    <div class="vh"><h2 id="h-jg">Juegos</h2><p class="lead">Partidas rápidas. Cada acierto suma experiencia para tus sobres del <a href="#album">álbum</a>.</p></div>
+    <div class="vh"><h2 id="h-jg">Partidas</h2></div>
     <div id="jgBox"></div>
   </section>
 
   <!-- UN ARTISTA -->
   <section id="v-artista" class="hidden" aria-labelledby="h-art">
-    <div class="vh"><h2 id="h-art">Una semblanza, una nota</h2><p class="lead">Elige un artista, o uno al azar, y escribe su semblanza. Te doy la nota sobre <strong>1 punto</strong> con el desglose.</p></div>
-    <div class="panel">
-      <div class="row">
-        <label for="aTema">Temas</label><select id="aTema"></select>
-        <label for="aSel">Artista</label><select id="aSel"></select>
-        <button class="btn" id="aRand" type="button">Uno al azar</button>
-      </div>
-    </div>
+    <div class="vh"><h2 id="h-art">Un artista</h2><p>Época, características y obras, en unas diez líneas. Vale 1 punto.</p></div>
+    <div class="filters"><div class="field"><label for="aTema">Tema</label><select id="aTema"></select></div><div class="field grow"><label for="aSel">Artista</label><select id="aSel"></select></div><button class="btn ghost" id="aRand" type="button">Uno al azar</button></div>
     <div id="aWork" class="hidden">
       <form id="aForm" class="answer a-form">
         <h3 id="aName"></h3>
@@ -140,9 +90,9 @@
         <label for="aAns" class="sr">Tu semblanza</label>
         <textarea id="aAns" spellcheck="true" placeholder="Época… Características… Obras…"></textarea>
         <div class="meter" id="aMeter">0 palabras, ≈ 0 líneas manuscritas</div>
-        <div class="row" style="margin-top:10px">
+        <div class="row" style="margin-top:8px">
           <button class="btn" type="submit">Corregir</button>
-          <button type="button" class="scaffold" id="aScaf">Insertar guion: época, características, obras</button>
+          <button type="button" class="scaffold" id="aScaf" hidden></button>
         </div>
       </form>
       <div id="aResult"></div>
@@ -152,15 +102,8 @@
 
   <!-- SIMULACRO DE SEMBLANZAS -->
   <section id="v-simulacro" class="hidden" aria-labelledby="h-sim">
-    <div class="vh"><h2 id="h-sim">Simulacro de semblanzas</h2><p class="lead">Eliges los temas, salen cinco artistas y te quedas con tres. Escribes las tres y, al entregarlas, ves la semblanza modelo y una nota orientativa.</p></div>
-    <div class="panel">
-      <div id="temaChips"></div>
-      <div class="row" style="margin-top:16px">
-        <button class="btn" id="gen" type="button">Generar 5 artistas</button>
-        <button class="btn ghost" id="copyQ" type="button" disabled>Copiar enunciado</button>
-        <span id="copyMsg" class="stats" role="status"></span>
-      </div>
-    </div>
+    <div class="vh"><h2 id="h-sim">Tres artistas de cinco</h2><p>Época, características y obras más significativas. No más de diez líneas cada uno. Vale 3 puntos.</p></div>
+    <div class="filters"><div class="field grow" id="temaChips"></div><button class="btn ghost" id="gen" type="button">Otros cinco</button></div>
     <div id="stagePick" class="hidden">
       <div class="status"><strong id="pickMsg">Selecciona 3 de los 5 artistas</strong>
         <button class="btn" id="start" type="button" disabled>Empezar a escribir</button></div>
@@ -168,7 +111,7 @@
     </div>
     <div id="stageWrite" class="hidden">
       <div class="status">
-        <span>Tiempo orientativo para la pregunta: 27 minutos (3 de 10 puntos en 90 minutos).</span>
+        
         <span class="timer" id="timer" aria-live="off">27:00</span>
       </div>
       <form id="writeForm"></form>
@@ -179,18 +122,15 @@
 
   <!-- FICHAS -->
   <section id="v-fichas" class="hidden" aria-labelledby="h-fic">
-    <div class="vh"><h2 id="h-fic">Fichas de obras</h2></div>
-    <div class="row" style="margin-bottom:14px"><label for="ficTema">Temas:</label>
-      <select id="ficTema"></select>
-      <span class="stats" id="ficStats" role="status">0 aciertos de 0</span></div>
+    <div class="vh"><h2 id="h-fic">¿De quién es?</h2></div>
+    <div class="filters"><div class="field grow"><label for="ficTema">Tema</label><select id="ficTema"></select></div><span class="stats" id="ficStats" role="status"></span></div>
     <div id="ficEmpty"></div>
     <div class="card">
       <div class="frame"><img id="ficImg" alt=""></div>
       <div>
         <div class="opts" id="ficOpts"></div>
         <div id="ficInfo" class="hidden">
-          <p id="ficTxt" style="font-family:var(--display);font-size:1.05rem"></p>
-          <p class="rel" id="ficRel"></p>
+          <p id="ficTxt"></p><p id="ficRel" hidden></p>
           <div class="row"><button class="btn" id="ficNext" type="button">Siguiente</button>
           <a href="#semblanzas" id="ficLink">Leer la semblanza</a></div>
         </div>
@@ -200,14 +140,8 @@
 
   <!-- CONSULTA DE SEMBLANZAS -->
   <section id="v-semblanzas" class="hidden" aria-labelledby="h-con">
-    <div class="vh"><h2 id="h-con">Semblanzas</h2><p class="lead">Las 139 semblanzas del dossier (T1-T17). Las obras del currículo, destacadas.</p></div>
-    <div class="banner hidden" id="conBanner"><span>Mostrando una sola semblanza.</span><button class="btn ghost" id="conAll" type="button">Ver todas</button></div>
-    <div class="filters">
-      <label class="sr" for="q">Buscar</label>
-      <input id="q" type="search" placeholder="Buscar artista, obra o estilo">
-      <label class="sr" for="conTema">Tema</label>
-      <select id="conTema"></select>
-    </div>
+    <div class="vh"><h2 id="h-con">Artistas</h2></div>
+    <div class="filters"><div class="field grow"><label for="q">Artista, obra o estilo</label><input id="q" type="search"></div><div class="field grow"><label for="conTema">Tema</label><select id="conTema"></select></div></div>
     <div id="list"></div>
   </section>
 
@@ -219,91 +153,51 @@
 
   <!-- REPASO -->
   <section id="v-repaso" class="hidden" aria-labelledby="h-rp">
-    <div class="vh"><h2 id="h-rp">Repaso con tarjetas</h2><p class="lead">Responde, gira la tarjeta y marca si la sabías. Con teclado: espacio, 1 y 2.</p></div>
+    <div class="vh"><h2 id="h-rp">Tarjetas</h2></div>
     <div class="filters">
-      <label for="rpMode" class="sr">Modo</label><select id="rpMode"><option value="face">Retrato → nombre y época</option><option value="name">Nombre → época y obras</option><option value="term">Término → definición</option><option value="def">Definición → término</option></select>
-      <label for="rpTema" class="sr">Tema</label><select id="rpTema"></select>
-      <label class="tl-chk" id="rpComplLbl"><input type="checkbox" id="rpCompl"> Incluir complementarias</label>
+      <div class="field grow"><label for="rpMode">De qué</label><select id="rpMode"><option value="face">Del retrato, el artista</option><option value="name">Del artista, su época y sus obras</option><option value="term">Del término, la definición</option><option value="def">De la definición, el término</option></select></div>
+      <div class="field grow"><label for="rpTema">Tema</label><select id="rpTema"></select></div><span id="rpComplLbl" hidden><input type="checkbox" id="rpCompl"></span>
     </div>
     <div class="rp-prog" role="progressbar" aria-label="Tarjetas dominadas" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="rpBar"></div></div>
     <p class="stats" id="rpStat" role="status"></p>
     <div class="rp-card" id="rpCard" tabindex="-1"></div>
     <div class="row rp-act">
       <button class="btn" id="rpFlip" type="button">Girar la tarjeta</button>
-      <div id="rpRate" class="row hidden"><button class="btn ghost" id="rpNo" type="button">No la sabía (1)</button><button class="btn" id="rpYes" type="button">La sabía (2)</button></div>
-      <button class="linkbtn" id="rpReset" type="button">Borrar mi progreso</button>
+      <div id="rpRate" class="row hidden"><button class="btn ghost" id="rpNo" type="button">No la sabía</button><button class="btn" id="rpYes" type="button">La sabía</button></div>
+      <button id="rpReset" type="button" hidden></button>
     </div>
   </section>
 
   <!-- FICHA DE ARTISTA -->
   <section id="v-ficha" class="hidden" aria-label="Ficha de artista">
-    <p class="no-print"><a href="#semblanzas">← Todas las semblanzas</a> <button type="button" class="linkbtn" onclick="window.print()">Imprimir esta ficha</button></p>
+    <p class="no-print"><a href="#semblanzas">Artistas</a> <button type="button" class="linkbtn" onclick="window.print()">Imprimir</button></p>
     <div id="fiBox"></div>
   </section>
 
   <!-- PROGRESO -->
   <section id="v-progreso" class="hidden" aria-labelledby="h-pg">
-    <div class="vh"><h2 id="h-pg">Mi progreso</h2><p class="lead">Lo que llevas, tema a tema.</p></div>
+    <div class="vh"><h2 id="h-pg">Mi progreso</h2></div>
     <div id="pgBox"></div>
-    <section class="pg-copy" aria-labelledby="h-cp">
-      <h3 class="fi-s" id="h-cp">Copia de seguridad</h3>
-      <p class="lead">Tu progreso se guarda solo en este navegador. Para llevarlo a otro dispositivo, expórtalo aquí e impórtalo allí.</p>
-      <div class="row"><button class="btn" id="cpOut" type="button">Exportar copia</button><label class="btn ghost" for="cpIn">Importar copia</label><input type="file" id="cpIn" accept="application/json,.json" class="sr"></div>
-      <p class="stats" id="cpMsg" role="status"></p>
-    </section>
-  </section>
-
-  <!-- COMPARADOR -->
-  <section id="v-comparador" class="hidden" aria-labelledby="h-cmp">
-    <div class="vh"><h2 id="h-cmp">Comparador de artistas</h2><p class="lead">Dos artistas frente a frente: qué los separa, qué comparten.</p></div>
-    <div class="filters">
-      <label class="sr" for="cmpA">Primer artista</label><select id="cmpA"></select>
-      <button class="btn ghost" id="cmpSwap" type="button" aria-label="Intercambiar artistas">⇄</button>
-      <label class="sr" for="cmpB">Segundo artista</label><select id="cmpB"></select>
-    </div>
-    <div class="row" id="cmpPre" role="group" aria-label="Comparaciones clásicas"></div>
-    <div id="cmpBox"></div>
+    <section class="s"><h2 id="h-cp">Copia de seguridad</h2><div><p>Tu progreso solo está en este navegador. Descárgalo para llevarlo a otro.</p><div class="row"><button class="btn ghost" id="cpOut" type="button">Descargar copia</button><label class="btn ghost" for="cpIn">Cargar copia</label><input type="file" id="cpIn" accept="application/json,.json" class="sr"></div><p class="stats" id="cpMsg" role="status"></p></div></section>
   </section>
 
   <!-- ESQUEMA -->
   <section id="v-esquema" class="hidden" aria-labelledby="h-esq">
-    <div class="vh"><h2 id="h-esq">Hoja de repaso por tema</h2><p class="lead">Una hoja por tema con artistas, características, obras clave y términos. Imprímela o guárdala en PDF.</p></div>
+    <div class="vh"><h2 id="h-esq">Hojas de repaso</h2></div>
     <div class="filters">
-      <label class="sr" for="esqTema">Tema</label><select id="esqTema"></select>
-      <button class="btn ghost" id="esqPrev" type="button" aria-label="Tema anterior">←</button>
-      <button class="btn ghost" id="esqNext" type="button" aria-label="Tema siguiente">→</button>
-      <button class="btn" id="esqPrint" type="button">Imprimir / guardar PDF</button>
+      <div class="field grow"><label for="esqTema">Tema</label><select id="esqTema"></select></div><button class="btn" id="esqPrint" type="button">Imprimir</button>
     </div>
     <div id="esqBox"></div>
   </section>
 
-  <!-- MAPA -->
-  <section id="v-mapa" class="hidden" aria-labelledby="h-mp">
-    <div class="vh"><h2 id="h-mp">Mapa de artistas</h2><p class="lead">Dónde vivió y trabajó cada artista, según la cabecera de su semblanza.</p></div>
-    <div class="filters">
-      <button type="button" class="chip" id="mpEu" aria-pressed="true">Europa</button>
-      <button type="button" class="chip" id="mpMu" aria-pressed="false">Mundo</button>
-      <label class="sr" for="mpTema">Tema</label><select id="mpTema"></select>
-      <label class="tl-chk"><input type="checkbox" id="mpCompl"> Incluir complementarias</label>
-    </div>
-    <p class="stats" id="mpNote" role="status"></p>
-    <div class="mp-wrap"><div id="mpBox"></div><aside id="mpPanel" class="mp-panel" aria-live="polite"></aside></div>
-  </section>
-
   <!-- GLOSARIO -->
   <section id="v-glosario" class="hidden" aria-labelledby="h-glo">
-    <div class="vh"><h2 id="h-glo">Glosario de términos artísticos</h2><p class="lead">740 términos de los 18 temas, definidos como se piden en el examen. Si un término sale en varios temas es a propósito: cada arte lo ejemplifica a su manera.</p></div>
-    <div class="banner hidden" id="glBanner"><span>Mostrando un solo término.</span><button class="btn ghost" id="glAll" type="button">Ver todo el glosario</button></div>
+    <div class="vh"><h2 id="h-glo">Términos</h2></div>
+    <div class="banner hidden" id="glBanner"><button class="linkbtn" id="glAll" type="button">Todos los términos</button></div>
     <div id="glFilters">
-      <div class="filters">
-        <label class="sr" for="gq">Buscar</label>
-        <input id="gq" type="search" placeholder="Buscar un término, una definición o una obra">
-        <label class="sr" for="gTema">Tema</label>
-        <select id="gTema"></select>
-      </div>
+      <div class="filters"><div class="field grow"><label for="gq">Término, definición u obra</label><input id="gq" type="search"></div><div class="field grow"><label for="gTema">Tema</label><select id="gTema"></select></div></div>
       <div class="letters" id="glLetters" role="group" aria-label="Índice alfabético"></div>
-      <p class="stats" id="glCount" role="status"></p>
-      <button class="btn ghost" id="glPrint" type="button">Imprimir o guardar en PDF lo que ves</button>
+      <div class="line"><p class="stats" id="glCount" role="status"></p><button class="linkbtn" id="glPrint" type="button">Imprimir la lista</button></div>
     </div>
     <div id="glList"></div>
     <div class="row"><button class="btn ghost hidden" id="glMore" type="button">Mostrar más</button></div>
@@ -311,14 +205,11 @@
 
   <!-- SIMULACRO DE TÉRMINOS (PREGUNTA 1) -->
   <section id="v-terminos" class="hidden" aria-labelledby="h-p1">
-    <div class="vh"><h2 id="h-p1">Simulacro de términos</h2><p class="lead">«Atendiendo a las imágenes propuestas, identifica cuatro términos artísticos, uno por imagen, aportando una breve definición de los mismos» (2 puntos; 0,5 por término). Escribe el término y su definición para cada obra.</p></div>
-    <div class="panel">
-      <div id="p1Chips"></div>
-      <div class="row" style="margin-top:16px"><button class="btn" id="p1Gen" type="button">Generar 4 imágenes</button><span class="small" id="p1Hint"></span></div>
-      <p class="small" id="p1Note" hidden style="color:var(--ochre)"></p>
-    </div>
+    <div class="vh"><h2 id="h-p1">Cuatro términos</h2><p>Uno por imagen, con una breve definición. Vale 2 puntos.</p></div>
+    <div class="filters"><div class="field grow" id="p1Chips"></div><button class="btn" id="p1Gen" type="button">Empezar</button><span id="p1Hint" hidden></span></div>
+    <p class="small" id="p1Note" hidden></p>
     <div id="p1Stage" class="hidden">
-      <div class="status"><span>Tiempo orientativo: 18 minutos (2 de 10 puntos en 90 minutos).</span><span class="timer" id="p1Timer" aria-live="off">18:00</span></div>
+      <div class="status"><span class="timer" id="p1Timer" aria-live="off">18:00</span></div>
       <form id="p1Form"></form>
     </div>
     <div id="p1Result" class="hidden"></div>
@@ -327,15 +218,15 @@
 
   <!-- TEST CON IMÁGENES -->
   <section id="v-test" class="hidden" aria-labelledby="h-tes">
-    <div class="vh"><h2 id="h-tes">Test de términos con imágenes</h2></div>
+    <div class="vh"><h2 id="h-tes">Test con imágenes</h2></div>
     <div class="modes" id="tModes" role="group" aria-label="Tipo de pregunta"></div>
-    <div class="row" style="margin-bottom:14px"><label for="tTema">Temas:</label><select id="tTema"></select><span class="tscore" id="tStats" role="status" aria-live="polite"></span></div>
+    <div class="filters"><div class="field grow"><label for="tTema">Tema</label><select id="tTema"></select></div><span class="tscore" id="tStats" role="status" aria-live="polite"></span></div>
     <div id="tArea"></div>
   </section>
   <!-- CRÉDITOS Y DERECHOS -->
   <!-- COMENTARIO DE OBRA (PREGUNTA 4) -->
   <section id="v-comentario" class="hidden" aria-label="Comentario de obra">
-    <div id="obHead" class="vh"><h2>Obras comentadas</h2><p class="lead">Identificación (1 punto) y comentario formal y estilístico (2 puntos). Estudia el modelo y luego coméntala sin mirar.</p></div>
+    <div id="obHead" class="vh"><h2>Obras</h2></div>
     <div id="obBox"></div>
   </section>
 
@@ -387,7 +278,6 @@
 <script defer src="data/obras.js"></script>
 <script defer src="data/comentarios.js"></script>
 <script defer src="data/temas.js"></script>
-<script defer src="data/mapa.js"></script>
 <script defer src="data/tiempo.js"></script>
 <script defer src="js/core.js"></script>
 <script defer src="js/semblanzas.js"></script>
@@ -407,7 +297,7 @@ setTimeout(function () {
   if (window.ARTE && ARTE.ready) return;
   var m = document.getElementById("main"); if (!m) return;
   var d = document.createElement("div"); d.id = "fb";
-  d.innerHTML = '<section class="jg-card" style="margin:40px auto;max-width:560px"><h2>La web no ha terminado de cargar</h2><p>Suele deberse a una conexión lenta o a un bloqueo del operador. Prueba una de estas salidas.</p><div class="row" style="gap:10px;flex-wrap:wrap"><button class="btn" id="fbR" type="button">Recargar</button><a class="btn ghost" href="https://imolina-1.github.io/arte/">Abrir la copia alternativa</a><button class="btn ghost" id="fbC" type="button">Borrar copia guardada y reiniciar</button></div></section>';
+  d.innerHTML = '<section class="jg-card" style="margin:32px auto;max-width:560px"><h2>La web no ha terminado de cargar</h2><p>Suele deberse a una conexión lenta o a un bloqueo del operador. Prueba una de estas salidas.</p><div class="row" style="gap:8px;flex-wrap:wrap"><button class="btn" id="fbR" type="button">Recargar</button><a class="btn ghost" href="https://imolina-1.github.io/arte/">Abrir la copia alternativa</a><button class="btn ghost" id="fbC" type="button">Borrar copia guardada y reiniciar</button></div></section>';
   m.insertBefore(d, m.firstChild);
   document.getElementById("fbR").onclick = function () { location.reload(); };
   document.getElementById("fbC").onclick = function () {

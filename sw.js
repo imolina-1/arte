@@ -1,8 +1,8 @@
 /* Funciona sin conexión. Cambia VERSION cada vez que se publique una versión nueva de la web o de los datos. */
-const VERSION = "historia-arte-v43";
+const VERSION = "historia-arte-v44";
 /* Instalación ligera: solo la página. El resto se guarda a medida que se usa y, pasados unos segundos, la web pide "warm" para completar la copia sin competir con la primera carga. */
 const CORE = ["./", "index.html"];
-const LATE = ["css/style.css", "css/juego.css", "css/identidad.css", "css/obra.css", "css/cartel.css", "fonts/archivo-latin-wdth-normal.woff2", "fonts/ibarra-real-nova-latin-wght-normal.woff2", "fonts/ibarra-real-nova-latin-wght-italic.woff2", "js/core.js", "js/semblanzas.js", "js/glosario.js", "js/temas.js", "js/juegos.js", "js/extra.js", "js/tiempo.js", "js/mas.js", "js/juego.js", "js/buscar.js", "js/pulso.js", "js/obra.js", "js/start.js", "data/semblanzas.js", "data/temas.js", "data/glosario.js", "data/obras.js", "data/comentarios.js", "data/mapa.js", "data/tiempo.js", "manifest.webmanifest", "icon-192.png", "icon-512.png"];
+const LATE = ["css/estilo.css", "css/cartel.css", "fonts/archivo-latin-wdth-normal.woff2", "fonts/ibarra-real-nova-latin-wght-normal.woff2", "fonts/ibarra-real-nova-latin-wght-italic.woff2", "js/core.js", "js/semblanzas.js", "js/glosario.js", "js/temas.js", "js/juegos.js", "js/extra.js", "js/tiempo.js", "js/mas.js", "js/juego.js", "js/buscar.js", "js/pulso.js", "js/obra.js", "js/start.js", "data/semblanzas.js", "data/temas.js", "data/glosario.js", "data/obras.js", "data/comentarios.js", "data/tiempo.js", "manifest.webmanifest", "icon-192.png", "icon-512.png"];
 
 self.addEventListener("message", e => {
   if (e.data === "warm") e.waitUntil(caches.open(VERSION).then(c => Promise.all(LATE.map(u => c.match(u).then(h => h || c.add(u)).catch(() => {})))));

@@ -113,20 +113,20 @@ function lista() {
     var o = A.sById[c.id], s = b[c.id];
     h += '<a class="ob-c" href="#comentario?id=' + c.id + '"><span class="ob-i"><img src="' + esc(o.th || o.img) + '" alt="" loading="lazy" decoding="async"></span><b>' + esc(c.t) + "</b><small>" + esc(c.a ? c.a.split(";")[0] : c.f) + "</small>" + (s != null ? '<em class="' + (s >= 2.1 ? "ok" : "") + '">' + num(s) + " / 3</em>" : "") + "</a>";
   });
-  $("obBox").innerHTML = '<div class="ob-top"><a class="btn" href="#comentario?m=sim">Simulacro: elige una de dos</a><a class="btn ghost" href="#comentario?m=azar">Una al azar</a><label class="sr" for="obF">Temas</label><select id="obF">' + A.temaOptions(17) + "</select></div>" +
-    '<p class="stats">' + L.length + " obras con comentario modelo, " + dom + (dom === 1 ? " dominada" : " dominadas") + "</p>" + h + "</div>";
+  $("obBox").innerHTML = '<div class="ob-top"><div class="field grow"><label for="obF">Tema</label><select id="obF">' + A.temaOptions(17) + '</select></div><a class="btn ghost" href="#comentario?m=azar">Comentar una al azar</a></div>' +
+    (dom ? '<p class="stats">' + dom + " de " + L.length + " dominadas</p>" : "") + h + "</div>";
   $("obF").value = v; $("obF").onchange = function () { store("p4f", this.value); lista(); };
 }
 function around(c) { var L = COM.slice().sort(function (a, b) { return a.tema - b.tema; }), i = L.indexOf(c); return [L[i - 1], L[i + 1]]; }
-function nav(c) { var n = around(c); return '<p class="ob-nav"><a href="#comentario">← Todas las obras</a><span>' + (n[0] ? '<a href="#comentario?id=' + n[0].id + '" aria-label="Anterior: ' + esc(n[0].t) + '">← Anterior</a>' : "") + (n[1] ? '<a href="#comentario?id=' + n[1].id + '" aria-label="Siguiente: ' + esc(n[1].t) + '">Siguiente →</a>' : "") + "</span></p>"; }
+function nav(c) { var n = around(c); return '<p class="ob-nav"><a href="#comentario">Obras</a><span>' + (n[0] ? '<a href="#comentario?id=' + n[0].id + '" aria-label="Anterior: ' + esc(n[0].t) + '">Anterior</a>' : "") + (n[1] ? '<a href="#comentario?id=' + n[1].id + '" aria-label="Siguiente: ' + esc(n[1].t) + '">Siguiente</a>' : "") + "</span></p>"; }
 function estudiar(c) {
   var o = A.sById[c.id], ts = (A.termsOfImg[c.id] || []);
-  $("obBox").innerHTML = nav(c) + '<div class="ob-w"><figure>' + A.img(o) + "<figcaption>Toca la imagen para ampliarla</figcaption></figure><div><h3 class=\"ob-t\">" + esc(c.t) + "</h3>" + idTable(c) + model(c) +
+  $("obBox").innerHTML = nav(c) + '<div class="ob-w"><figure>' + A.img(o) + "</figure><div><h3 class=\"ob-t\">" + esc(c.t) + "</h3>" + idTable(c) + model(c) +
     '<p class="row"><a class="btn" href="#comentario?id=' + c.id + '&m=esc">Comentarla sin mirar</a></p>' + (ts.length ? "<h4>Términos que puedes usar</h4><p>" + A.termChips(ts, 12) + "</p>" : "") + "</div></div>";
 }
 function escribir(c) {
   var o = A.sById[c.id];
-  $("obBox").innerHTML = '<p class="ob-nav"><a href="#comentario">← Todas las obras</a><span><a href="#comentario?m=azar">Otra al azar</a></span></p><div class="ob-w"><figure>' + imgBlind(o) + '</figure><form id="obForm">' + fields("ob_") + '<div class="row"><button class="btn" type="submit">Corregir</button><a class="btn ghost" href="#comentario?id=' + c.id + '">Ver el modelo</a></div></form></div><div id="obRes"></div>';
+  $("obBox").innerHTML = '<p class="ob-nav"><a href="#comentario">Obras</a><span><a href="#comentario?m=azar">Otra al azar</a></span></p><div class="ob-w"><figure>' + imgBlind(o) + '</figure><form id="obForm">' + fields("ob_") + '<div class="row"><button class="btn" type="submit">Corregir</button><a class="btn ghost" href="#comentario?id=' + c.id + '">Ver el modelo</a></div></form></div><div id="obRes"></div>';
   bindForm(c);
 }
 /* sin título ni autor en la ampliación: es un examen */
@@ -147,7 +147,7 @@ function bindForm(c, cb) {
 function two(L) { L = L.length > 1 ? L : COM; var a = A.pick(L), r = L.filter(function (c) { return c.tema !== a.tema; }); if (!r.length) r = L.filter(function (c) { return c !== a; }); return [a, A.pick(r)]; }
 function sim() {
   if (!C.sim) C.sim = two(pool());
-  $("obBox").innerHTML = '<p class="ob-nav"><a href="#comentario">← Todas las obras</a><span><button class="linkbtn" type="button" id="obRedo">Otras dos ↻</button></span></p><p class="lead">Analice una de estas dos obras. Tienes 27 minutos desde que elijas.</p><div class="ob-two">' + C.sim.map(function (c, i) { return '<figure>' + imgBlind(A.sById[c.id]) + '<button class="btn" type="button" data-i="' + i + '">Comentar la imagen ' + (i + 1) + "</button></figure>"; }).join("") + "</div>";
+  $("obBox").innerHTML = '<p class="ob-nav"><a href="#comentario">Obras</a><span><button class="linkbtn" type="button" id="obRedo">Otras dos</button></span></p><p class="lead">Analice una de estas dos obras. Tienes 27 minutos desde que elijas.</p><div class="ob-two">' + C.sim.map(function (c, i) { return '<figure>' + imgBlind(A.sById[c.id]) + '<button class="btn" type="button" data-i="' + i + '">Comentar la imagen ' + (i + 1) + "</button></figure>"; }).join("") + "</div>";
   $("obRedo").onclick = function () { C.sim = null; sim(); };
   [].forEach.call(document.querySelectorAll(".ob-two .btn"), function (b) { b.onclick = function () {
     var c = C.sim[+b.dataset.i]; C.sim = null; escribir(c); window.scrollTo(0, 0);
@@ -248,5 +248,4 @@ A.hooks.inicio = function (p) {
   var d = [[Object.keys(tg).length, A.GLOS.length, "términos"], [cnt(function (k) { return k.indexOf("t2:") === 0; }), window.ARTE_TEMAS.length, "temas"], [cnt(function (k) { return k.indexOf("r:") === 0; }), A.SEMB.length, "artistas"], [COM.filter(function (c) { return b4[c.id] >= 2.1; }).length, COM.length, "obras"]];
   [].forEach.call(box.querySelectorAll(".pt-b"), function (el, i) { var x = d[i]; el.innerHTML = "<b>" + x[0] + "</b> de " + x[1] + " " + x[2] + (i === 3 ? " dominadas" : " dominados"); });
 };
-A.p4grade = grade;
 })();

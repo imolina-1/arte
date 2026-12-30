@@ -6,7 +6,7 @@ Práctica interactiva para la PAU de Historia del Arte (Comunidad de Madrid, mod
 
 ## Qué incluye
 
-El menú tiene cinco entradas: **Inicio · Estudiar · Practicar · Juegos · Mi progreso**.
+El menú tiene cinco entradas: **Estudiar · Examen · Repasar · Juegos · Mi progreso**.
 
 **Estudiar**
 
@@ -16,12 +16,10 @@ El menú tiene cinco entradas: **Inicio · Estudiar · Practicar · Juegos · Mi
 | Temas (`#temas`) | 75 fichas de estilo y disciplina (arquitectura, escultura, pintura y estilos generales) con características, artistas, obras y términos. Tres modos: estudio, tarjetas con repetición espaciada y simulacro |
 | Semblanzas | Las 139 semblanzas (T1-T17), con buscador, enlaces directos y términos del glosario relacionados |
 | Hojas de repaso (`#esquema`) | Hoja imprimible por tema: artistas, características, obras y términos |
-| Cronología | Vidas de los artistas sobre un eje cronológico, filtrable por tema; cada barra abre la ficha |
-| Mapa | Lugares de trabajo de los artistas (Europa y mundo), filtrables por tema |
-| Comparador | Dos artistas frente a frente, con comparaciones clásicas predefinidas |
-| Ficha de artista (`#a-<id>`) | Retrato, fechas, posición en la línea del tiempo, semblanza, obras, términos, contemporáneos y anterior/siguiente |
+| Línea del tiempo (`#cronologia`) | Obras y artistas año a año; cada obra abre su ficha |
+| Ficha de artista (`#a-<id>`) | Retrato, fechas, semblanza, obras, términos, contemporáneos y anterior/siguiente |
 
-**Practicar**
+**Examen y repaso**
 
 | Sección | Qué hace |
 |---|---|
@@ -41,7 +39,7 @@ El menú tiene cinco entradas: **Inicio · Estudiar · Practicar · Juegos · Mi
 |---|---|
 | Juegos (`#juegos`) | Cuatro partidas rápidas: detalle de obra, ¿Quién soy?, ordena la cronología y ¿de qué estilo es? Suman XP |
 | Álbum (`#album`) | 138 cromos coleccionables; un sobre de tres cada 30 XP y uno de regalo al día; rarezas ★ ★★ ★★★. Con 5 sobres o más se pueden abrir de golpe y mejoran las probabilidades. Cada cromo repetido da polvo (5/20/60 según rareza). Tres pestañas: Colección, Pase de batalla (25 niveles por temporada, uno cada 40 XP; premios de polvo, sobres y cromos a elegir; temporadas bimestrales hasta mayo) y Forja (gastar polvo en elegir un cromo, uno al azar o un sobre; también se puede forjar pulsando una casilla gris) |
-| Clasificación (`#clasif`) | Ranking anónimo (total, semana, racha, cromos) con podio; solo se publican cifras. Al subir de rango aparece un aviso y se puede compartir el perfil como imagen |
+| Clasificación (`#clasif`) | Ranking anónimo (total, semana, racha, cromos); solo se publican cifras. Al subir de rango aparece un aviso y se puede compartir el perfil como imagen |
 
 **Otros:** Mi progreso (resumen por tema y copia de seguridad: exportar e importar el progreso), Para hoy (sesión diaria de unos 10 minutos en la portada) y búsqueda (Ctrl+K).
 
@@ -54,17 +52,16 @@ Funciona sin conexión y se puede instalar en el móvil (aplicación web progres
 | Archivo | Para qué sirve |
 |---|---|
 | `index.html` | La página |
-| `css/style.css`, `js/*.js` | Diseño y programación (`core.js`: utilidades y rutas; `semblanzas.js`: semblanzas y simulacro; `temas.js`: fichas de temas y su simulacro; `juegos.js`: juegos rápidos; `glosario.js`: glosario, simulacro de términos y tests; `extra.js`: línea del tiempo, repaso y ficha de artista; `mas.js`: progreso, comparador, esquemas, mapa y portada) |
+| `css/estilo.css`, `css/cartel.css`, `js/*.js` | Diseño y programación (`core.js`: utilidades y rutas; `semblanzas.js`: semblanzas y simulacro; `temas.js`: fichas de temas y su simulacro; `juegos.js`: juegos rápidos; `glosario.js`: glosario, simulacro de términos y tests; `extra.js`: repaso y ficha de artista; `mas.js`: progreso, hojas de repaso y portada) |
 | `data/semblanzas.js` | Las semblanzas, con los términos del glosario enlazados a cada una |
-| `data/mapa.js` | Fondo cartográfico (Natural Earth, dominio público) y coordenadas de los lugares; se regenera con `geo/run.sh` |
 | `data/temas.js` | Las 75 fichas de «Temas»: puntos de características con palabras clave para la corrección, obras, artistas y términos del glosario |
 | `data/comentarios.js` | Las 128 obras comentadas. **No se edita a mano**: se cambian `herramientas/comentarios/1.txt` y `2.txt` y se ejecuta `python3 herramientas/comentarios/construir.py` |
-| `js/obra.js`, `css/obra.css` | Comentario de obra y examen completo |
+| `js/obra.js` | Comentario de obra y examen completo |
 | `data/glosario.js` | Los términos, con sus obras, semblanzas e imágenes enlazadas |
 | `img/ret/` | Retratos de 122 artistas, tomados de tus presentaciones (se ven en «Semblanzas» y en la corrección del simulacro; los tests siguen usando la obra) |
 | `data/obras.js` | 439 obras (T1-T16 de tus presentaciones; T17 con cuatro de ellas y ocho fotografías de Wikimedia Commons), con los términos que ilustra cada una |
 | `img/` | Imagen completa (hasta 1440 px, WebP) de cada artista; `img/t/` guarda las miniaturas. `img/obras/` y `img/obras/t/` hacen lo mismo con las obras de las presentaciones |
-| `js/juego.js`, `css/juego.css` | Capa de juego: XP y rangos, racha, Para hoy, álbum de cromos, clasificación y estadísticas de «Mi progreso» (se engancha a los módulos existentes sin modificarlos) |
+| `js/juego.js` | Capa de juego: XP y rangos, racha, Para hoy, álbum de cromos, clasificación y estadísticas de «Mi progreso» (se engancha a los módulos existentes sin modificarlos) |
 | `sw.js`, `manifest.webmanifest`, `icon-*.png` | Uso sin conexión e instalación en el móvil |
 
 ## Cómo actualizar
@@ -102,7 +99,10 @@ Cartel impreso a dos tintas sobre blanco. Las dos webs comparten sistema y cambi
 - Archivo (ancho 62-125 por ciento) para todo; Ibarra Real Nova solo para textos históricos, títulos de obra y cartelas. Ambas con licencia SIL OFL, en `fonts/`.
 - La portada dibuja el examen a escala: cada parte ocupa el ancho de sus puntos.
 - No se usan sombras duras, inclinaciones, rótulos en mayúsculas encima de los títulos, emojis de adorno ni tarjetas donde basta una lista. Los cromos y los sobres son la excepción.
-- `css/cartel.css` se carga la última y **no se edita a mano**: se cambia `herramientas/diseno/` (`comun.css`, `es.css`, `ar.css`, y los colores en `tok.py`) y se ejecuta `python3 tok.py` desde esa carpeta. La carpeta es idéntica en los dos repositorios: un cambio en `comun.css` hay que copiarlo al otro.
+- `css/estilo.css` es la hoja de cada web y **se edita a mano**. `css/cartel.css` se carga después, con lo común a las dos, y **no se edita a mano**: se cambia `herramientas/diseno/` (`comun.css`, `es.css`, `ar.css`, y los colores en `tok.py`) y se ejecuta `python3 tok.py` desde esa carpeta. La carpeta es idéntica en los dos repositorios: un cambio en `comun.css` hay que copiarlo al otro.
+- Siete tamaños de letra (`--t1` a `--t7`), tres pesos (400, 600, 800) y una altura de control (`--ctl`, 44 px). No se añaden tamaños sueltos.
+- Rejilla de doce columnas: en `section.s` el título ocupa las cuatro primeras y el contenido las ocho restantes. Las listas son `ul.rows`, las tablas `table.tt`, las cifras `dl.nums` y los filtros `.filters>.field`.
+- Antes de añadir una función o un texto de ayuda: ¿lo hace ya otra página?, ¿se entiende el control sin explicarlo?
 
 ## Buscador y línea del tiempo (v20)
 
@@ -118,4 +118,4 @@ Todas las imágenes están en WebP (obras y fichas a 1280 px como máximo, retra
 
 Un término se da por válido en una imagen si está enlazado en cualquiera de los dos sentidos (`img` del término o `terms` de la imagen; `core.js` los hace simétricos). Los distractores nunca incluyen un término ni una imagen que el glosario relacione con esa obra por nombre. Si hay varias respuestas válidas, todas se marcan en verde y la explicación es de la que eligió el alumno.
 
-En el móvil el menú es un desplegable por grupos (Estudiar, Practicar, Juegos); al abrirlo se despliega el grupo de la página actual. Las opciones de los tests y juegos evitan términos, obras y artistas que se confundan entre sí (`A.clash`, `A.sameWork`, `A.nameClash` en `core.js`).
+En el móvil el menú es un desplegable por grupos (Estudiar, Examen, Repasar, Juegos); al abrirlo se despliega el grupo de la página actual. Las opciones de los tests y juegos evitan términos, obras y artistas que se confundan entre sí (`A.clash`, `A.sameWork`, `A.nameClash` en `core.js`).
