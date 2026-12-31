@@ -20,11 +20,11 @@ function progreso() {
   var seenKeys = {}, uniq = fails.filter(function (f) { if (seenKeys[f.nom]) return false; seenKeys[f.nom] = 1; return true; }).slice(-10).reverse();
   function avg(key) { var h = store(key) || []; return h.length ? { n: h.length, m: h.reduce(function (a, x) { return a + x.s; }, 0) / h.length } : null; }
   var sims = [["Examen completo", "exhist", 10], ["Cuatro términos", "p1hist", 2], ["Un tema", "p2hist", 2], ["Tres artistas", "pau3hist", 3], ["Un artista", "pau1hist", 1], ["Una obra", "p4hist", 3]].map(function (r) { return [r[0], avg(r[1]), r[2]]; }).filter(function (r) { return r[1]; });
-  var rows = Object.keys(per).map(function (k) { n = +k; var p = per[n]; return '<tr><th scope="row"><a class="lk" href="#repaso?t=' + n + '&m=term"><i>' + n + "</i>" + esc(A.temaName[n] || "") + '</a></th><td class="' + (p.n ? "" : "z") + '">' + p.n + '</td><td class="' + (p.ok ? "" : "z") + '">' + p.ok + "</td></tr>"; }).join("");
+  var rows = Object.keys(per).map(function (k) { n = +k; var p = per[n]; return '<li style="' + A.tsty(n) + '"><a href="#repaso?t=' + n + '&m=term"><span class="mi">' + A.lam(n) + "</span><span><b>" + n + ". " + esc(A.temaName[n] || "") + "</b><small>" + (p.n ? (p.ok ? "Dominas " + p.ok + " de " + p.n + " practicados" : p.n + (p.n === 1 ? " practicado" : " practicados")) : "Sin empezar") + '</small><span class="pbar"><i style="width:' + (p.n ? Math.round(100 * p.ok / p.n) : 0) + '%"></i></span></span></a></li>'; }).join("");
   $("pgBox").innerHTML =
     (sims.length ? '<section class="s"><h2>Notas</h2><ul class="rows">' + sims.map(function (r) { return "<li><span>" + r[0] + "</span><small>" + r[1].n + (r[1].n === 1 ? " vez" : " veces") + "</small><b>" + A.num(r[1].m) + " de " + r[2] + "</b></li>"; }).join("") + "</ul></section>" : "") +
     (uniq.length ? '<section class="s"><h2>Lo último que has fallado</h2><p class="lks">' + uniq.map(function (f) { return '<a href="' + f.href + '">' + esc(f.nom) + "</a>"; }).join(", ") + "</p></section>" : "") +
-    '<section class="s"><h2>Temas</h2><table class="tt"><thead><tr><th scope="col">Tema</th><th scope="col">Practicado</th><th scope="col">Dominado</th></tr></thead><tbody>' + rows + "</tbody></table></section>";
+    '<section class="ss"><h2>Tus temas</h2><ul class="mit">' + rows + "</ul></section>";
 }
 A.hooks.progreso = progreso;
 
@@ -67,8 +67,13 @@ function homeExtra() {
   var box = $("homeExtra"); if (!box) return; var n = dayCount();
   box.innerHTML = n > 0 ? "Faltan unos " + n + " días para la PAU." : "";
 }
+function tira() {
+  var el = $("tira"); if (!el || el.firstChild) return; var on = new Date().getMonth() + 1, act = on >= 9 && on <= 11 ? 1 : on === 12 || on <= 3 ? 6 : 13;
+  el.innerHTML = A.TEMAS.map(function (t, i) { var n = i + 1; return '<li class="' + (n === act ? "on" : "") + '" style="' + A.tsty(n) + '"><a href="#temas?t=' + n + '">' + A.lam(n) + "<span><b>" + n + "</b><em>" + esc(t) + "</em></span></a></li>"; }).join("");
+  requestAnimationFrame(function () { requestAnimationFrame(function () { var o = el.querySelector(".on"); if (o && el.scrollWidth > el.clientWidth + 8) el.scrollLeft += o.getBoundingClientRect().left - 16; }); });
+}
 var oldInicio = A.hooks.inicio;
-A.hooks.inicio = function (p) { if (oldInicio) oldInicio(p); homeExtra(); };
+A.hooks.inicio = function (p) { if (oldInicio) oldInicio(p); homeExtra(); tira(); };
 
 /* ---------- Menú de la cabecera ---------- */
 function initNav() {

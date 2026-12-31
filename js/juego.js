@@ -48,7 +48,7 @@ function rankInfo() {
   for (var i = 0; i < RANKS.length; i++) if (G.xp >= RANKS[i][0]) { r = RANKS[i]; nx = RANKS[i + 1] || null; ix = i; }
   return { name: r[1], from: r[0], next: nx, i: ix };
 }
-var RK_IC = ["🎟️", "✏️", "🖌️", "📐", "🎨", "🗿", "🏛️", "👑"];
+
 /* efectos: cuenta animada y confeti (se omiten con «reducir movimiento») */
 function reduced() { return window.matchMedia && matchMedia("(prefers-reduced-motion:reduce)").matches; }
 function fxCount(el, to) {
@@ -76,7 +76,7 @@ function rankUp() {
 }
 function rkShow(r, prev) {
   var d = $("rku"); if (!d) { d = document.createElement("dialog"); d.id = "rku"; d.className = "rku"; d.setAttribute("aria-label", "Nuevo rango"); document.body.appendChild(d); }
-  d.innerHTML = '<div class="rkw"><div class="rkr" aria-hidden="true"><span>' + RK_IC[r.i] + '</span></div><p class="rke">Nuevo rango</p><h2>' + esc(r.name) + "</h2>" + (prev ? '<p class="rkf">' + esc(prev) + ' <span aria-hidden="true">→</span> <b>' + esc(r.name) + "</b></p>" : "") + '<p class="jg-note">' + nf(G.xp) + " XP" + (r.next ? ", faltan " + nf(r.next[0] - G.xp) + " para «" + esc(r.next[1]) + "»" : ", rango máximo") + '</p><div class="row" style="justify-content:center;gap:8px"><button class="btn" id="rkok" type="button">Seguir</button><button class="btn ghost" type="button" data-sharep>Compartir</button></div></div>';
+  d.innerHTML = '<div class="rkw"><p>Nuevo rango</p><h2>' + esc(r.name) + '</h2></div><div class="rkb"><p>' + nf(G.xp) + " puntos." + (r.next ? " Te faltan " + nf(r.next[0] - G.xp) + " para ser " + esc(r.next[1]) + "." : " Es el rango más alto.") + '</p><div class="row"><button class="btn" id="rkok" type="button">Seguir</button><button class="btn ghost" type="button" data-sharep>Compartir</button></div></div>';
   d.onclose = function () { if (A.route.last === "inicio") renderHoy(); };
   $("rkok").onclick = function () { close(d); };
   if (d.showModal) { if (!d.open) d.showModal(); } else d.setAttribute("open", "");
@@ -177,22 +177,28 @@ function hoyCheck() {
 }
 function renderHoy() {
   var el = $("hoySec"); if (!el) return;
-  var S = hoyState(), P = S.P, d = S.done, n = d.filter(Boolean).length;
-  var first = d.indexOf(false);
-  function row(i, t, sub, btn, href) {
-    return '<li class="hr' + (d[i] ? " ok" : "") + '"><div class="ht"><b>' + t + "</b><small>" + sub + '</small></div><a class="btn' + (i === first ? "" : " ghost") + '" href="' + href + '">' + (d[i] ? "Repetir" : btn) + "</a></li>";
-  }
-  function de(v, m) { return v ? Math.min(v, m) + " de " + m + " hechas" : ""; }
-  var f = P.face;
-  el.innerHTML = '<h2>Para hoy</h2><div><ul class="hol">' +
-    row(0, f ? esc(f.nombre) : "Un artista", f ? esc(f.yl) + ". " + esc(A.temaName[f.tema] || "") : "", "Leer", f ? "#a-" + f.id : "#semblanzas") +
-    row(1, "Cinco obras", de(S.fic, HOY_FIC) || "¿De quién son?", "Empezar", "#fichas") +
-    row(2, HOY_N + " tarjetas", de(S.rep, HOY_N) || "Artistas y términos", "Repasar", "#repaso") +
-    row(3, "El tema " + P.w, esc(A.temaName[P.w] || "") + (S.tm ? ". " + de(S.tm, HOY_TEMA) : ""), "Repasar", "#repaso?t=" + P.w + "&m=term") +
-    '</ul><p class="stats">' + (n === 4 ? "Hecho. Has ganado " + HOY_XP + " puntos y un sobre." : "Unos 10 minutos. Si haces las cuatro cosas, ganas " + HOY_XP + " puntos y un sobre.") + "</p></div>";
+  var S = hoyState(), P = S.P, d = S.done, n = d.filter(Boolean).length, f = P.face, o = obraHoy(), T = palabraHoy(P.w);
+  function li(i, t, sub, href, vis) { return '<li class="' + (d[i] ? "ok" : "") + '"><a href="' + href + '">' + vis + "<b>" + t + "</b><small>" + (d[i] ? "Hecho" : sub) + "</small></a></li>"; }
+  function de(v, m) { return v ? "Llevas " + Math.min(v, m) + " de " + m : ""; }
+  function im(src, k) { return '<span class="hv' + (k || "") + '"><img src="' + esc(src) + '" alt="" loading="lazy" decoding="async"></span>'; }
+  el.innerHTML = '<h2>Para hoy</h2><ul class="hoy">' +
+    li(0, f ? "Lee sobre " + esc(f.nombre.replace(/\s*\(.*?\)/g, "")) : "Lee sobre un artista", f ? esc(A.temaName[f.tema] || "") : "", f ? "#a-" + f.id : "#semblanzas", f ? im(f.ret || f.img, " rt") : "") +
+    li(1, "Adivina cinco obras", de(S.fic, HOY_FIC) || "¿De quién son?", "#fichas", o ? im(o.th || o.img, " zm") : "") +
+    li(2, "Repasa " + HOY_N + " tarjetas", de(S.rep, HOY_N) || "Artistas y términos", "#repaso", '<span class="hv tj"><i>' + esc(T) + "</i></span>") +
+    li(3, "Repasa el tema " + P.w, (S.tm ? de(S.tm, HOY_TEMA) : esc(A.temaName[P.w] || "")), "#repaso?t=" + P.w + "&m=term", '<span class="hv" style="' + A.tsty(P.w) + '">' + A.lam(P.w) + "</span>") +
+    '</ul><p class="stats">' + (n === 4 ? "Hecho. Has ganado " + HOY_XP + " puntos y un sobre." : "Unos 10 minutos. Si haces los cuatro, ganas " + HOY_XP + " puntos y un sobre.") + "</p>";
+}
+function obraHoy() { var L = A.OBRAS.filter(function (x) { return x.img; }); return L[dayNum() * 37 % L.length]; }
+function palabraHoy(t) { var L = (A.GLOS || []).filter(function (x) { return x.t && x.t.length < 14; }); return L.length ? L[dayNum() * 53 % L.length].t : "Cariátide"; }
+/* tres cromos (los últimos conseguidos o, si no hay, tres del día) y la clase en cifras */
+function renderAbn() {
+  var el = $("abnSec"); if (!el) return; var own = G.album.own, L = CARDS.filter(function (e) { return own[e.id]; }), k = L.length, n = alPacks(), s = dayNum();
+  if (k >= 3) L.sort(function (a, b) { return (own[b.id] || 0) - (own[a.id] || 0); }); else { L = CARDS.filter(function (e) { return e.ret && rar(e) > 1; }); L = [0, 1, 2].map(function (i) { return L[(s * 7 + i * 11) % L.length]; }); }
+  el.innerHTML = '<div class="abn"><div class="abano">' + L.slice(0, 3).map(function (e) { return cromo(e, { owned: true, tag: "span" }); }).join("") + "</div><div><h2>" + (k ? k + " de " + CARDS.length + " cromos" : "Un álbum de " + CARDS.length + " artistas") + "</h2><p>" + (n ? "Tienes " + n + (n === 1 ? " sobre" : " sobres") + " por abrir." : "Consigues un sobre cada " + AL_XP + " puntos.") + '</p><a class="btn" href="#album">' + (n ? "Abrir" : "Ver el álbum") + '</a></div></div><div class="cls" id="clsx"></div>';
+  if (window.PULSO && PULSO.mini) PULSO.mini($("clsx"));
 }
 var _inicio = A.hooks.inicio;
-A.hooks.inicio = function (p) { if (_inicio) _inicio(p); renderHoy(); };
+A.hooks.inicio = function (p) { if (_inicio) _inicio(p); renderHoy(); renderAbn(); };
 
 /* ============================================================
    ESTADÍSTICAS (dentro de «Mi progreso»)
@@ -200,22 +206,42 @@ A.hooks.inicio = function (p) { if (_inicio) _inicio(p); renderHoy(); };
 function statsHTML() {
   var today = dayNum(), wk = 0, i, r = rankInfo(), s = streak(), days = 0;
   for (i = 0; i < 7; i++) wk += (G.sec[dayKey(today - i)] || 0) / 60;
-  var mon = today - ((today + 3) % 7), W = 20, cells = "";
-  for (var c = 0; c < W; c++) for (var rr = 0; rr < 7; rr++) {
-    var d = mon - (W - 1 - c) * 7 + rr, k = dayKey(d);
-    if (d > today) { cells += '<i class="hz"></i>'; continue; }
-    var m = (G.sec[k] || 0) / 60, a = (G.act[k] || 0) > 0, l = 0;
-    if (m > 0 || a) l = m > 45 ? 4 : m > 25 ? 3 : m > 8 ? 2 : 1; if (l) days++;
-    cells += '<i class="hl' + l + '" title="' + esc(new Date(d * 864e5).toLocaleDateString("es-ES", { day: "numeric", month: "short", timeZone: "UTC" })) + ": " + (m >= 1 ? Math.round(m) + " min" : (a ? "actividad" : "sin actividad")) + '"></i>';
+  /* calendario: 26 semanas, de lunes a domingo, con el nombre de cada mes */
+  var mon = today - ((today + 3) % 7), W = 26, cells = "", mes = "", pm = -1, lastC = -9;
+  for (var c = 0; c < W; c++) {
+    var d0 = new Date((mon - (W - 1 - c) * 7) * 864e5), mm = d0.getUTCMonth();
+    if (mm !== pm) { if (c - lastC > 2) { mes += '<span style="grid-column:' + (c + 1) + '">' + d0.toLocaleDateString("es-ES", { month: "short", timeZone: "UTC" }) + "</span>"; lastC = c; } pm = mm; }
+    for (var rr = 0; rr < 7; rr++) {
+      var d = mon - (W - 1 - c) * 7 + rr, k = dayKey(d);
+      if (d > today) { cells += '<i class="hz"></i>'; continue; }
+      var m = (G.sec[k] || 0) / 60, a = (G.act[k] || 0) > 0, l = 0;
+      if (m > 0 || a) l = m > 45 ? 4 : m > 25 ? 3 : m > 8 ? 2 : 1; if (l) days++;
+      cells += '<i class="hl' + l + '" title="' + esc(new Date(d * 864e5).toLocaleDateString("es-ES", { day: "numeric", month: "short", timeZone: "UTC" })) + ": " + (m >= 1 ? Math.round(m) + " min" : (a ? "actividad" : "sin actividad")) + '"></i>';
+    }
   }
-  var ok = 0, tot = 0, rows = []; for (var n = 1; n <= 18; n++) { var b = G.bt[n] || [0, 0]; ok += b[0]; tot += b[1]; if (b[1] >= 5 && b[0] / b[1] < 0.8) rows.push({ n: n, p: b[0] / b[1] }); }
-  var weak = rows.sort(function (x, y) { return x.p - y.p; })[0], nx = r.next ? Math.min(100, Math.round(100 * (G.xp - r.from) / (r.next[0] - r.from))) : 100;
-  return '<section class="s"><h2>' + esc(r.name) + '</h2><div><div class="line"><p>' + nf(G.xp) + " XP" + (r.next ? ". Con " + nf(r.next[0]) + " serás " + esc(r.next[1]) + "." : ". Has llegado al último rango.") + '</p><button class="btn ghost" type="button" data-sharep>Compartir mi perfil</button></div><div class="pbar" role="progressbar" aria-label="Hasta el siguiente rango" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + nx + '"><i style="width:' + nx + '%"></i></div></div></section>' +
-    '<section class="s"><h2>Actividad</h2><div><dl class="nums"><div><dd>' + s + "</dd><dt>" + (s === 1 ? "día seguido" : "días seguidos") + "</dt></div><div><dd>" + fmtMin(wk) + "</dd><dt>esta semana</dt></div><div><dd>" + fmtMin(minTot()) + "</dd><dt>en total</dt></div><div><dd>" + (tot ? Math.round(100 * ok / tot) + " %" : "0") + "</dd><dt>" + (tot ? "de aciertos" : "preguntas") + '</dt></div></dl><div class="hm" role="img" aria-label="Veinte semanas: ' + days + ' días con estudio">' + cells + "</div>" +
-    (weak ? '<p>El tema en el que más fallas es <a class="lk" href="#repaso?t=' + weak.n + '&m=term">' + weak.n + ". " + esc(A.temaName[weak.n] || "") + "</a>: aciertas el " + Math.round(weak.p * 100) + " %.</p>" : "") + "</div></section>";
+  /* puntos de los últimos 30 días */
+  var keys = [], last = null, xp = ""; for (i = 29; i >= 0; i--) keys.push(dayKey(today - i));
+  var pr = Object.keys(G.snap).filter(function (k) { return k < keys[0]; }).sort().pop(); if (pr) last = G.snap[pr];
+  var pts = keys.map(function (k) { if (G.snap[k] != null) last = G.snap[k]; return last; }), con = pts.filter(function (v) { return v != null; });
+  if (con.length >= 2) {
+    var vs = pts.map(function (v) { return v == null ? con[0] : v; }), mn = Math.min.apply(null, vs), rg = Math.max(1, Math.max.apply(null, vs) - mn);
+    var ln = vs.map(function (v, i) { return (i ? "L" : "M") + (i * 600 / 29).toFixed(1) + " " + (150 - (v - mn) / rg * 130).toFixed(1); }).join("");
+    xp = '<div><h3>Tus puntos en un mes</h3><svg class="lin" viewBox="0 0 600 160" preserveAspectRatio="none" role="img" aria-label="Tus puntos en los últimos 30 días, de ' + vs[0] + " a " + vs[29] + '"><path class="a" d="' + ln + 'L600 160L0 160Z"/><path class="l" d="' + ln + '"/></svg><p class="ejes"><span>Hace 30 días, ' + nf(vs[0]) + "</span><span>Hoy, <b>" + nf(vs[29]) + "</b></span></p></div>";
+  }
+  var ok = 0, tot = 0, rows = [], w = []; for (var n = 1; n <= 18; n++) { var b = G.bt[n] || [0, 0]; ok += b[0]; tot += b[1]; rows.push({ n: n, o: b[0], m: b[1] }); if (b[1] >= 5 && b[0] / b[1] < 0.8) w.push({ n: n, p: b[0] / b[1] }); }
+  var weak = w.sort(function (x, y) { return x.p - y.p; })[0], nx = r.next ? Math.min(100, Math.round(100 * (G.xp - r.from) / (r.next[0] - r.from))) : 100, own = G.album.own;
+  function bar(l, o, m, st, tx) { return "<li" + (st ? ' style="' + st + '"' : "") + "><span>" + l + '</span><span class="br"><i style="width:' + (m ? Math.round(100 * o / m) : 0) + '%"></i></span><b>' + (tx || (m ? Math.round(100 * o / m) + " %" : "")) + "</b></li>"; }
+  function cb(l, L, st) { var h = L.filter(function (e) { return own[e.id]; }).length; return bar(l, h, L.length, st, h + " de " + L.length); }
+  var JN = { detalle: ["Detalle de obra", 50], quien: ["¿Quién soy?", 50], orden: ["Ordena la cronología", 30], estilo: ["¿De qué estilo es?", 50] }, jb = A.store("jg_best") || {}, jg = Object.keys(JN).filter(function (k) { return jb[k]; });
+  return '<div class="rgo"><div><p>Tu rango</p><h2>' + esc(r.name) + "</h2></div><div><p>" + (G.xp ? nf(G.xp) + " puntos. " : "") + (r.next ? "Con " + nf(r.next[0]) + " serás " + esc(r.next[1]) + "." : "Has llegado al último rango.") + '</p><div class="pbar" role="progressbar" aria-label="Hasta el siguiente rango" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + nx + '"><i style="width:' + nx + '%"></i></div></div><button class="btn ghost" type="button" data-sharep>Compartir mi perfil</button></div>' +
+    '<section class="ss est"><h2>Mis estadísticas</h2><dl class="nums"><div><dd>' + s + "</dd><dt>" + (s === 1 ? "día seguido" : "días seguidos") + "</dt></div><div><dd>" + fmtMin(wk) + "</dd><dt>de estudio esta semana</dt></div><div><dd>" + fmtMin(minTot()) + "</dd><dt>en total</dt></div><div><dd>" + (tot ? Math.round(100 * ok / tot) + " %" : nf(G.xp)) + "</dd><dt>" + (tot ? "de aciertos en " + nf(tot) + (tot === 1 ? " pregunta" : " preguntas") : "puntos") + "</dt></div></dl>" +
+    '<div class="est-g"><div class="ancho"><h3>' + (days === 1 ? "Un día" : days + " días") + ' de estudio en medio año</h3><div class="hmw"><div class="hmm">' + mes + '</div><div class="hm" role="img" aria-label="Veintiséis semanas: ' + days + ' días con estudio">' + cells + "</div></div></div>" + xp +
+    '<div><h3>Tus cromos</h3><ul class="brs">' + [1, 2, 3].map(function (q) { return cb(["", "Comunes", "Raras", "Legendarias"][q], CARDS.filter(function (e) { return rar(e) === q; })); }).join("") + '</ul><details class="more"><summary>Por temas</summary><div class="more-b"><ul class="brs">' + rows.map(function (x) { var L = CARDS.filter(function (e) { return e.tema === x.n; }); return L.length ? cb("<i>" + x.n + "</i>" + esc(A.temaName[x.n] || ""), L, A.tsty(x.n)) : ""; }).join("") + "</ul></div></details></div>" +
+    (jg.length ? '<div><h3>Tu mejor marca en cada juego</h3><ul class="brs">' + jg.map(function (k) { return bar(esc(JN[k][0]), jb[k], JN[k][1], "", jb[k] + " de " + JN[k][1]); }).join("") + "</ul></div>" : "") +
+    (tot ? '<div class="ancho"><h3>Aciertos por tema</h3>' + (weak ? '<p>El que más te cuesta es <a class="lk" href="#repaso?t=' + weak.n + '&m=term">' + esc(A.temaName[weak.n] || "") + "</a>.</p>" : "") + '<ul class="brs dosc">' + rows.map(function (x) { return bar("<i>" + x.n + "</i>" + esc(A.temaName[x.n] || ""), x.o, x.m, A.tsty(x.n)); }).join("") + "</ul></div>" : "") + "</div></section>";
 }
 var _prog = A.hooks.progreso;
-A.hooks.progreso = function (p) { if (_prog) _prog(p); var b = $("pgBox"); if (b) b.insertAdjacentHTML("afterbegin", statsHTML()); };
+A.hooks.progreso = function (p) { if (_prog) _prog(p); var b = $("pgBox"); if (b) { b.insertAdjacentHTML("afterbegin", statsHTML()); var h = b.querySelector(".hmw"); if (h) h.scrollLeft = h.scrollWidth; } };
 
 /* ============================================================
    ÁLBUM DE ARTISTAS
@@ -593,16 +619,15 @@ function renderAlbum() {
   var temas = {}; L.forEach(function (e) { (temas[e.tema] = temas[e.tema] || []).push(e); });
   var groups = Object.keys(temas).map(Number).sort(function (x, y) { return x - y; }).map(function (tn) {
     var all = CARDS.filter(function (e) { return e.tema === tn; }), got = all.filter(function (e) { return own[e.id]; }).length;
-    return '<div class="al-t' + (got === all.length ? " done" : "") + '"><h3>' + esc(A.temaLabel(tn)) + '</h3><span class="k' + (got === all.length ? " full" : "") + '">' + (got === all.length ? "✓ Completo, " + all.length : got + " / " + all.length) + '</span></div><div class="al-grid">' + temas[tn].sort(function (x, y) { return ALN[x.id] - ALN[y.id]; }).map(function (e) { return cromo(e, { owned: !!own[e.id] }); }).join("") + "</div>";
+    return '<div class="alt" style="' + A.tsty(tn) + '">' + A.lam(tn) + "<h3><span>Tema " + tn + "</span> " + esc(A.temaName[tn]) + "</h3><p>" + (got === all.length ? "Completo" : got + " de " + all.length) + '</p></div><div class="al-grid" style="' + A.tsty(tn) + '">' + temas[tn].sort(function (x, y) { return ALN[x.id] - ALN[y.id]; }).map(function (e) { return cromo(e, { owned: !!own[e.id] }); }).join("") + "</div>";
   }).join("");
   var body = ALT === "pass" ? passHTML() : ALT === "forja" ? forjaHTML() :
     '<div class="al-f"><label>Mostrar<select id="ale"><option value="">Todos</option><option value="si">Conseguidos</option><option value="no">Por descubrir</option></select></label><label>Rareza<select id="alr"><option value="">Todas</option><option value="1">★ Común</option><option value="2">★★ Rara</option><option value="3">★★★ Legendaria</option></select></label><span class="jg-note">' + L.length + " cromos a la vista</span></div>" +
     (groups || '<p class="lead">Ningún cromo con esos filtros.</p>') +
     '<details class="more"><summary>Cómo funcionan los sobres</summary><div class="more-b"><p>Cada sobre trae ' + PK_N + " cromos. Con " + PK_LOTE + " sobres puedes abrirlos de golpe: salen también " + PK_N + ", con al menos una legendaria y " + PK_MIN + ' raras o mejores. Un repetido se convierte en polvo, que se gasta en la Forja.</p><p>En cada carta: obras citadas (OBR), tema (TEM), siglo (SIG), años de vida (VID), disciplinas (DIS) y ciudades (CIU).</p></div></details>';
   V.innerHTML = '<div class="vh"><h2 id="h-al">Álbum</h2></div>' +
-    '<div class="jg-card al-sum"><div class="al1"><div class="big">' + k + "<small>/ " + tot + ' cromos</small></div><div class="jg-bar" role="progressbar" aria-valuemin="0" aria-valuemax="' + tot + '" aria-valuenow="' + k + '"><i style="width:' + (k / tot * 100).toFixed(1) + '%"></i></div>' +
-    '<div class="rars"><span><b>' + c1[0] + "/" + c1[1] + '</b> ★ comunes</span><span><b>' + c2[0] + "/" + c2[1] + '</b> ★★ raras</span><span><b>' + c3[0] + "/" + c3[1] + "</b> ★★★ legendarias</span></div></div>" +
-    '<div class="al2"><h4>' + n + (n === 1 ? " sobre" : " sobres") + ' por abrir</h4><p>Uno cada ' + AL_XP + ' XP y otro de regalo al día.</p><div class="row"><button class="btn" id="alopen" type="button"' + (n ? "" : " disabled") + '>Abrir un sobre</button>' + (n >= PK_LOTE ? '<button class="btn ghost" id="alopen5" type="button">Abrir ' + PK_LOTE + " de golpe</button>" : "") + (canDaily ? '<button class="btn ghost" id="aldaily" type="button">Sobre del día</button>' : '<span class="jg-note">Hoy ya has cogido el de regalo.</span>') + "</div></div></div>" +
+    '<div class="alsum al-sum"><div class="al1"><p class="gr"><b>' + k + "</b> de " + tot + ' cromos</p><ul class="brs">' + [["Comunes", c1], ["Raras", c2], ["Legendarias", c3]].map(function (x) { return "<li><span>" + x[0] + '</span><span class="br"><i style="width:' + (x[1][0] / x[1][1] * 100).toFixed(1) + '%"></i></span><b>' + x[1][0] + " de " + x[1][1] + "</b></li>"; }).join("") + "</ul></div>" +
+    '<div class="al2"><div class="mini"><span class="sb" aria-hidden="true"><i class="pz-sb"></i></span><div><h2><b>' + n + "</b> " + (n === 1 ? "sobre" : "sobres") + ' por abrir</h2><p>Uno cada ' + AL_XP + ' XP y otro de regalo al día.</p></div></div><div class="row"><button class="btn" id="alopen" type="button"' + (n ? "" : " disabled") + '>Abrir un sobre</button>' + (n >= PK_LOTE ? '<button class="btn ghost" id="alopen5" type="button">Abrir ' + PK_LOTE + " de golpe</button>" : "") + (canDaily ? '<button class="btn ghost" id="aldaily" type="button">Sobre del día</button>' : '<span class="jg-note">Hoy ya has cogido el de regalo.</span>') + "</div></div></div>" +
     '<div class="alseg" role="tablist" aria-label="Secciones del álbum"><span class="tabs"><button type="button" role="tab" data-at="col" aria-selected="' + (ALT === "col") + '">' + SVGI.col + 'Colección</button><button type="button" role="tab" data-at="pass" aria-selected="' + (ALT === "pass") + '">' + SVGI.pass + "Pase de batalla" + (pr ? '<i class="dot" aria-label="' + pr + ' por reclamar"></i>' : "") + '</button><button type="button" role="tab" data-at="forja" aria-selected="' + (ALT === "forja") + '">' + SVGI.forja + 'Forja</button></span><span class="alds"><b data-dust>' + dv + "</b> polvo</span></div>" + body;
   [].slice.call(V.querySelectorAll("[data-at]")).forEach(function (b) { b.onclick = function () { ALT = b.dataset.at; renderAlbum(); var tb = V.querySelector(".alseg"); if (tb && scrollY > tb.offsetTop) scrollTo(0, Math.max(0, tb.offsetTop - 60)); }; });
   if (ALT === "col") {
@@ -710,15 +735,16 @@ function renderClasif() {
   var on = !!G.lb.on, d = LBS.d, tab = LBS.tab, me = d && d.me, list = (d && d[tab]) || [];
   var tabs = [["xpT", "Total"], ["wk", "Esta semana"], ["streak", "Racha"], ["cards", "Cromos"]];
   var rk = { xpT: me && me.rank, wk: me && me.rankW, streak: me && me.rankS, cards: me && me.rankC }[tab];
-  var val = function (x) { return { xpT: x.xp, wk: x.wxp, streak: x.streak, cards: x.cards }[tab]; };
-  var mx = Math.max.apply(null, [1].concat(list.map(val)));
-  V.innerHTML = '<div class="vh"><h2 id="h-cl">Clasificación</h2></div><section class="s"><h2>' + (on ? (me ? "Vas " + me.rank + ".º" : "Tu puesto") : "Ranking") + "</h2><div>" +
-    (on ? '<div class="line"><p>' + (me ? "De " + d.n + ", con " + nf(me.xp) + " XP. Esta semana, " + nf(me.wxp) + "." : (LBS.busy ? "Cargando…" : "Aún sin sincronizar.")) + '</p><div class="row"><button class="btn ghost" id="lbup" type="button">Actualizar</button><button class="btn ghost" id="lbout" type="button">Salir</button></div></div>'
-      : '<div class="line"><p>Se publican tus puntos, tu racha y tus cromos, sin nombre. Puedes salir cuando quieras y tu fila se borra.</p><button class="btn" id="lbjoin" type="button">Entrar</button></div><p class="stats" id="lbmsg" role="alert"></p>') +
+  var vt = function (x) { return { xpT: nf(x.xp) + " XP", wk: nf(x.wxp) + " XP", streak: x.streak + (x.streak === 1 ? " día" : " días"), cards: x.cards + " cromos" }[tab]; };
+  var yo = function (r) { return !!(me && r.xp === me.xp && r.streak === me.streak && r.cards === me.cards && r.mins === me.mins && r.wxp === me.wxp); };
+  var pod = list.length >= 3 ? '<ol class="pod">' + [1, 0, 2].map(function (i) { var m = yo(list[i]); return '<li class="p' + (i + 1) + (m ? " me" : "") + '"><b>' + vt(list[i]) + "</b><span>" + (m ? "Tú" : (i + 1) + ".º") + "</span></li>"; }).join("") + "</ol>" : "";
+  V.innerHTML = '<div class="vh"><h2 id="h-cl">La clase</h2></div><section class="ss" id="pulso"></section><section class="ss"><h2>' + (on && me ? "Vas " + me.rank + ".º en el ranking" : "El ranking") + "</h2><div>" +
+    (on ? '<div class="line"><p>' + (me ? "De " + d.n + ", con " + nf(me.xp) + " puntos. Esta semana, " + nf(me.wxp) + "." : (LBS.busy ? "Cargando…" : "Aún sin sincronizar.")) + '</p><div class="row"><button class="btn ghost" id="lbup" type="button">Actualizar</button><button class="btn ghost" id="lbout" type="button">Salir</button></div></div>'
+      : '<div class="line"><p>Es voluntario y anónimo: se publican tus puntos, tu racha y tus cromos, sin nombre. Puedes salir cuando quieras.</p><button class="btn" id="lbjoin" type="button">Entrar en el ranking</button></div><p class="stats" id="lbmsg" role="alert"></p>') +
     (LBS.err && (!d || LBS.stale) ? '<p class="stats">' + esc(LBS.err) + (d ? " Datos de hace " + lbAgo(LBS.stale) + "." : "") + ' <button class="linkbtn" id="lbretry" type="button">Reintentar</button></p>' : "") +
     (d || LBS.busy ? '<div class="jg-seg" role="tablist" aria-label="Ordenar por">' + tabs.map(function (t) { return '<button type="button" role="tab" data-lt="' + t[0] + '" aria-current="' + (tab === t[0]) + '">' + t[1] + "</button>"; }).join("") + "</div>" +
-      (list.length ? '<ol class="rk">' + list.map(function (r, i) { return lbRow(r, i, tab, me); }).join("") + "</ol>" : '<p class="stats">' + (LBS.busy ? "Cargando…" : "Todavía no hay nadie.") + "</p>") : "") +
-    '<details class="more cl-mod"><summary>Moderación, para el profesor</summary><div class="more-b"><div class="form"><div class="field"><label for="mdt">Clave</label><input id="mdt" type="password" autocomplete="off"></div><button class="btn ghost" id="mdgo" type="button">Cargar filas</button><button class="btn ghost" id="mdall" type="button">Vaciar clasificación</button></div><div id="mdl"></div></div></details></div></section><section class="s" id="pulso"></section>';
+      (list.length ? '<div class="rkg">' + pod + '<ol class="rk"' + (pod ? ' start="4"' : "") + ">" + list.slice(pod ? 3 : 0).map(function (r, i) { return lbRow(r, i + (pod ? 3 : 0), tab, me); }).join("") + "</ol></div>" : '<p class="stats">' + (LBS.busy ? "Cargando…" : "Todavía no hay nadie.") + "</p>") : "") +
+    '<details class="more cl-mod"><summary>Moderación, para el profesor</summary><div class="more-b"><div class="form"><div class="field"><label for="mdt">Clave</label><input id="mdt" type="password" autocomplete="off"></div><button class="btn ghost" id="mdgo" type="button">Cargar filas</button><button class="btn ghost" id="mdall" type="button">Vaciar clasificación</button></div><div id="mdl"></div></div></details></div></section>';
   if (window.PULSO) PULSO.render($("pulso"));
   [].slice.call(V.querySelectorAll("[data-lt]")).forEach(function (b) { b.onclick = function () { LBS.tab = b.dataset.lt; renderClasif(); }; });
   var rt = $("lbretry"); if (rt) rt.onclick = function () { lbLoad(); };

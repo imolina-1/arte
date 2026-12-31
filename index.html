@@ -5,13 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Historia del Arte, PAU</title>
 <meta name="description" content="Práctica interactiva de Historia del Arte de 2.º de Bachillerato: 139 semblanzas, glosario de 740 términos y pruebas con imágenes para la PAU (Comunidad de Madrid).">
-<meta name="theme-color" content="#0c5a44">
+<meta name="theme-color" media="(prefers-color-scheme:light)" content="#ffffff"><meta name="theme-color" media="(prefers-color-scheme:dark)" content="#151515">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <meta property="og:title" content="Historia del Arte, PAU">
 <meta property="og:description" content="Semblanzas, glosario y pruebas con imágenes, 2.º de Bachillerato, PAU">
-<meta property="og:image" content="icon-512.png">
+<meta property="og:image" content="https://artepau.pages.dev/og.png"><meta name="twitter:card" content="summary_large_image">
 <link rel="preload" as="font" type="font/woff2" href="fonts/archivo-latin-wdth-normal.woff2" crossorigin>
 <link rel="stylesheet" href="css/estilo.css">
 <link rel="stylesheet" href="css/cartel.css">
@@ -26,7 +26,7 @@
     <div class="dd"><button class="nl dd-b" type="button" aria-expanded="false" aria-controls="m-estudiar">Estudiar<svg class="chev" viewBox="0 0 12 12" width="10" height="10" aria-hidden="true"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="dd-p" id="m-estudiar"><a href="#glosario" data-view="glosario">Términos</a><a href="#temas" data-view="temas">Temas</a><a href="#semblanzas" data-view="semblanzas">Artistas</a><a href="#comentario" data-view="comentario">Obras</a><a href="#cronologia" data-view="cronologia">Línea del tiempo</a><a href="#esquema" data-view="esquema">Hojas de repaso</a></div></div>
     <div class="dd"><button class="nl dd-b" type="button" aria-expanded="false" aria-controls="m-practicar">Examen<svg class="chev" viewBox="0 0 12 12" width="10" height="10" aria-hidden="true"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="dd-p" id="m-practicar"><a href="#examen" data-view="examen">Examen completo</a><a href="#terminos" data-view="terminos">Términos, 2 puntos</a><a href="#temas?m=sim" data-view="temas">Tema, 2 puntos</a><a href="#simulacro" data-view="simulacro">Artistas, 3 puntos</a><a href="#comentario?m=sim" data-view="comentario">Obra, 3 puntos</a></div></div>
     <div class="dd"><button class="nl dd-b" type="button" aria-expanded="false" aria-controls="m-repasar">Repasar<svg class="chev" viewBox="0 0 12 12" width="10" height="10" aria-hidden="true"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="dd-p" id="m-repasar"><a href="#repaso" data-view="repaso">Tarjetas</a><a href="#test" data-view="test">Test con imágenes</a><a href="#fichas" data-view="fichas">¿De quién es?</a></div></div>
-    <div class="dd"><button class="nl dd-b" type="button" aria-expanded="false" aria-controls="m-juegos">Juegos<svg class="chev" viewBox="0 0 12 12" width="10" height="10" aria-hidden="true"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="dd-p" id="m-juegos"><a href="#juegos" data-view="juegos">Partidas</a><a href="#album" data-view="album">Álbum</a><a href="#clasif" data-view="clasif">Clasificación</a></div></div>
+    <div class="dd"><button class="nl dd-b" type="button" aria-expanded="false" aria-controls="m-juegos">Juegos<svg class="chev" viewBox="0 0 12 12" width="10" height="10" aria-hidden="true"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="dd-p" id="m-juegos"><a href="#juegos" data-view="juegos">Partidas</a><a href="#album" data-view="album">Álbum</a><a href="#clasif" data-view="clasif">La clase</a></div></div>
     <a class="nl" href="#progreso" data-view="progreso">Mi progreso</a>
     </nav>
     <button class="srchpill" id="srchb" type="button" aria-label="Buscar (Ctrl+K)" title="Buscar (Ctrl+K)"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m20 20-4.9-4.9"/></svg><span>Buscar</span><kbd>Ctrl K</kbd></button>
@@ -43,15 +43,15 @@
   <section id="v-inicio" aria-labelledby="h-ini">
     <div class="port">
       <div class="port-t">
-        <h2 id="h-ini"><span>Historia</span><span>del Arte</span></h2>
-                <a class="port-n" id="heroGo" href="#comentario?m=azar"><small>La obra de la portada</small><b>¿Sabrías comentarla?</b></a>
+        <h2 id="h-ini" class="port-h">Historia del Arte para la PAU de Madrid</h2>
+        <div class="port-n"><p>¿Sabrías comentar esta obra?</p><h3 class="port-o" id="heroCap"></h3>
+          <div class="row"><a class="btn inv" id="heroGo" href="#comentario">Comentarla</a><a class="lk" id="heroVer" href="#comentario">Leer el comentario</a><button type="button" class="lk" id="heroNext">Otra obra</button></div></div>
         <p class="port-d" id="homeExtra"></p>
       </div>
-      <figure class="muro" id="heroArt">
-        <button type="button" class="muro-o" id="heroFrame" aria-label="Ampliar la obra"><img id="heroImg" alt="" decoding="async" fetchpriority="high"></button>
-        <figcaption class="cart"><span id="heroCap"></span><button type="button" id="heroNext">Otra obra</button></figcaption>
-      </figure>
+      <figure class="muro" id="heroArt"><button type="button" class="muro-o" id="heroFrame" aria-label="Ampliar la obra"><img id="heroImg" alt="" decoding="async" fetchpriority="high"></button></figure>
     </div>
+    <section class="ss"><h2>De la Acrópolis al Guggenheim</h2><ol class="tira" id="tira"></ol></section>
+    <section class="ss" id="hoySec" aria-label="Para hoy"></section>
     <section class="ss"><h2>El examen vale diez puntos</h2>
     <ol class="exa ar" id="ptsBox">
       <li><span class="n">2</span><h3>Cuatro términos</h3><p>Uno por imagen, con su definición.</p><p class="av pt-b"></p><div class="ac"><a class="btn" href="#glosario">Estudiar</a><a class="btn ghost" href="#terminos">Practicar</a></div></li>
@@ -59,7 +59,7 @@
       <li><span class="n">3</span><h3>Tres artistas</h3><p>Época, características y obras. Hay cinco para elegir.</p><p class="av pt-b"></p><div class="ac"><a class="btn" href="#semblanzas">Estudiar</a><a class="btn ghost" href="#simulacro">Practicar</a></div></li>
       <li><span class="n">3</span><h3>Una obra</h3><p>Identificación y comentario. Hay dos para elegir.</p><p class="av pt-b"></p><div class="ac"><a class="btn" href="#comentario">Estudiar</a><a class="btn ghost" href="#comentario?m=sim">Practicar</a></div></li>
     </ol></section>
-    <section class="s" id="hoySec" aria-label="Para hoy"></section>
+    <section class="ss dos" id="abnSec"></section>
   </section>
 
   <!-- TEMAS -->
@@ -255,7 +255,7 @@
         <p>Kandinsky, <i>Sobre blanco II</i>: dominio público.</p>
         <p>Retratos de artistas: de las presentaciones de clase. Los de Gil de Siloé y del Maestro Mateo son ilustraciones generadas con IA, porque no se conserva ningún retrato de época.</p></article>
       <article><h3>Derechos de uso</h3>
-        <p>© 2026 Iván Molina Rincón. Todos los derechos reservados. Puedes usar la web para estudiar y dar clase; no se permite su venta ni su redistribución comercial.</p></article>
+        <p>La hace Iván Molina Rincón, profesor de Historia del Arte. Todos los derechos reservados. Puedes usar la web para estudiar y dar clase; no se permite su venta ni su redistribución comercial.</p></article>
       <article><h3>Privacidad</h3>
         <p>Sin cookies ni datos personales. Tu progreso, tus puntos, tu racha y tu álbum se guardan solo en tu navegador. La única excepción es la clasificación, que es voluntaria: si entras, se publican solo tus cifras (puntos, racha, cromos) con un identificador aleatorio, sin nombre, alias ni grupo; puedes salir cuando quieras y tu fila se borra. Además, la web suma de forma anónima unos contadores (sobres abiertos, preguntas respondidas, minutos de estudio) para mostrar «La clase en cifras»; no llevan identificador y puedes desactivarlos con el botón «No contar mi actividad» de esa sección. Estadísticas de visitas anónimas (GoatCounter) y tipografías alojadas en esta misma web.</p></article>
     </div>
@@ -263,7 +263,7 @@
   </section>
 
 </main>
-<footer class="foot"><div class="wrap foot-in"><svg class="foot-mk" viewBox="0 0 24 24" width="11" height="11" aria-hidden="true"><path d="M12 1.5l2.6 7.9 7.9 2.6-7.9 2.6L12 22.5l-2.6-7.9L1.5 12l7.9-2.6z" fill="currentColor"/></svg><p>Historia del Arte, 2.º de Bachillerato <i aria-hidden="true">/</i> <a href="#acerca">Créditos y derechos</a> <i aria-hidden="true">/</i> © 2026 Iván Molina Rincón</p></div></footer>
+<footer class="foot"><div class="wrap foot-in"><svg class="foot-mk" viewBox="0 0 24 24" width="11" height="11" aria-hidden="true"><path d="M12 1.5l2.6 7.9 7.9 2.6-7.9 2.6L12 22.5l-2.6-7.9L1.5 12l7.9-2.6z" fill="currentColor"/></svg><p>Historia del Arte, 2.º de Bachillerato <i aria-hidden="true">/</i> <a href="#acerca">Créditos y derechos</a> <i aria-hidden="true">/</i> La hace Iván Molina Rincón, profesor de Historia del Arte</p></div></footer>
 <button id="toTop" type="button" aria-label="Volver arriba" title="Volver arriba"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6 14l6-6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
 <dialog id="lb" class="lb" aria-label="Imagen ampliada">
   <figure><img id="lbImg" alt=""><figcaption id="lbCap"></figcaption></figure>
@@ -272,7 +272,7 @@
 
 <dialog id="gs" aria-label="Buscar"><div class="gs-w"><input id="gsq" type="search" placeholder="Busca un artista, una obra o un término" aria-label="Buscar" autocomplete="off"><div id="gsl" role="listbox"></div><div class="gs-h"><kbd>↑</kbd><kbd>↓</kbd> moverte, <kbd>Enter</kbd> abrir, <kbd>Esc</kbd> cerrar</div></div></dialog>
 
-<script>window.PULSO_CFG={b:"arte",api:"https://historiapau.pages.dev/api/lb?b=arte",link:"#clasif",xp:function(){try{var g=JSON.parse(localStorage.getItem("arte_g")||"null");return g&&g.xp||0}catch(e){return 0}},temas:function(){var o=[],t=window.ARTE&&ARTE.temaName||{};for(var n=1;n<=17;n++)if(t[n])o.push({n:n,name:t[n]});return o}}</script><script src="js/pulso.js"></script>
+<script>window.PULSO_CFG={b:"arte",api:"https://historiapau.pages.dev/api/lb?b=arte",link:"#clasif",xp:function(){try{var g=JSON.parse(localStorage.getItem("arte_g")||"null");return g&&g.xp||0}catch(e){return 0}},temas:function(){var o=[],t=window.ARTE&&ARTE.temaName||{};for(var n=1;n<=18;n++)if(t[n])o.push({n:n,name:t[n]});return o},color:function(n){return window.ARTE&&ARTE.TCOL[n]}}</script><script src="js/pulso.js"></script>
 <script defer src="data/semblanzas.js"></script>
 <script defer src="data/glosario.js"></script>
 <script defer src="data/obras.js"></script>

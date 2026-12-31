@@ -94,15 +94,14 @@ Comparte servidor con la web de Historia de España: la función `/api/lb?b=arte
 
 ## Diseño
 
-Cartel impreso a dos tintas sobre blanco. Las dos webs comparten sistema y cambian la tinta: almagre `#a1241c` en Historia de España, verde de sala de museo `#0c5a44` en Historia del Arte.
+Cada tema tiene el color de una sala de museo y una **lámina** (`img/lam/t1.webp` a `t17.webp`; el 18 va solo con color). La obra de la portada y la de cada ficha de artista se cuelgan enteras, sin recortar, sobre la pared de su tema. Cada sección tiene también su imagen (`img/lam/s-*.webp`).
 
-- Archivo (ancho 62-125 por ciento) para todo; Ibarra Real Nova solo para textos históricos, títulos de obra y cartelas. Ambas con licencia SIL OFL, en `fonts/`.
-- La portada dibuja el examen a escala: cada parte ocupa el ancho de sus puntos.
-- No se usan sombras duras, inclinaciones, rótulos en mayúsculas encima de los títulos, emojis de adorno ni tarjetas donde basta una lista. Los cromos y los sobres son la excepción.
-- `css/estilo.css` es la hoja de cada web y **se edita a mano**. `css/cartel.css` se carga después, con lo común a las dos, y **no se edita a mano**: se cambia `herramientas/diseno/` (`comun.css`, `es.css`, `ar.css`, y los colores en `tok.py`) y se ejecuta `python3 tok.py` desde esa carpeta. La carpeta es idéntica en los dos repositorios: un cambio en `comun.css` hay que copiarlo al otro.
-- Siete tamaños de letra (`--t1` a `--t7`), tres pesos (400, 600, 800) y una altura de control (`--ctl`, 44 px). No se añaden tamaños sueltos.
-- Rejilla de doce columnas: en `section.s` el título ocupa las cuatro primeras y el contenido las ocho restantes. Las listas son `ul.rows`, las tablas `table.tt`, las cifras `dl.nums` y los filtros `.filters>.field`.
-- Antes de añadir una función o un texto de ayuda: ¿lo hace ya otra página?, ¿se entiende el control sin explicarlo?
+- Cambiar una lámina: se edita `herramientas/diseno/lam_ar.py` (obra, encuadre) y se ejecuta. El color y la obra de cada tema están en `A.TCOL` y `A.TPIE`, en `js/core.js`; los colores de las secciones, en `ar.css`.
+- `A.esDe(obra, artista)` (en `js/core.js`) decide de quién es una obra. Si el pie lleva un nombre distinto del de la semblanza («Miguel Ángel», «J. M. W. Turner»), se añade a `NOMB`.
+- Archivo para la interfaz; Ibarra Real Nova solo para títulos de obra, cartelas y textos históricos. Ambas con licencia SIL OFL, en `fonts/`.
+- `css/estilo.css` **se edita a mano**. `css/cartel.css` se carga después y **no**: se cambia `herramientas/diseno/` (`comun.css` y `lam.css`, compartidas; `es.css` y `ar.css`, de cada web; colores en `tok.py`) y se ejecuta `python3 tok.py` desde esa carpeta, que es idéntica en los dos repositorios.
+- Siete tamaños de letra (`--t1` a `--t7`), tres pesos y una altura de control (`--ctl`, 44 px).
+- Antes de añadir una función o un texto de ayuda: ¿lo hace ya otra página?, ¿se entiende sin explicarlo?
 
 ## Buscador y línea del tiempo (v20)
 

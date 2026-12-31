@@ -217,7 +217,7 @@ function drawList() {
   var items = one ? [one] : DATA.filter(function (e) { return A.inFilter(e.tema, t) && (!q || norm(e.nombre + " " + e.cab + " " + e.obras + " " + e.texto).indexOf(q) >= 0); });
   var last = 0; $("list").innerHTML = items.length ? '<ul class="dir">' + items.map(function (e) {
     var sg = A.dot(e.cab).split(", "), ob = e.obras.replace(/\.$/, "").split(/;|, (?=[A-ZÁÉÍÓÚÑ])| y (?=[A-ZÁÉÍÓÚÑ])/).map(function (o) { return o.trim(); });
-    var h = e.tema !== last ? '<li class="dir-t"><h3>' + esc(A.temaLabel(e.tema)) + "</h3></li>" : ""; last = e.tema;
+    var h = e.tema !== last ? '<li class="dir-t" style="' + A.tsty(e.tema) + '"><div class="alt">' + A.lam(e.tema) + "<h3><span>Tema " + e.tema + "</span> " + esc(A.temaName[e.tema]) + "</h3></div></li>" : ""; last = e.tema;
     return h + '<li><a href="#a-' + e.id + '">' + (e.rth || e.ret || e.th || e.img ? '<img src="' + esc(e.rth || e.ret || e.th || e.img) + '" alt="" loading="lazy" decoding="async">' : "<i></i>") + "<span><b>" + esc(e.nombre) + "</b><small>" + esc(e.yl || sg[0]) + (e.compl ? ", no entra en el examen" : "") + "</small><em>" + esc(ob.slice(0, 3).join(", ")) + "</em></span></a></li>";
   }).join("") + "</ul>" : '<p>Ningún artista con esa búsqueda.</p>';
 }

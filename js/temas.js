@@ -25,7 +25,7 @@ function estudio() {
   var list = filtered(), id = A.params.id, out = "", last = 0;
   if (!list.length) { $("t2Box").innerHTML = '<p class="lead">No hay fichas para ese filtro.</p>'; return; }
   list.forEach(function (e) {
-    if (e.tema !== last) { last = e.tema; out += '<h3 class="t2-th">' + esc(A.temaLabel(e.tema)) + "</h3>"; }
+    if (e.tema !== last) { out += (last ? "</div></section>" : "") + '<section class="tmt" id="tema' + e.tema + '" style="' + A.tsty(e.tema) + '"><div class="tmi">' + (A.lam(e.tema) ? "<figure><a href=\"#esquema?t=" + e.tema + '" tabindex="-1" aria-hidden="true">' + A.lam(e.tema) + "</a><figcaption>" + A.pie(e.tema) + "</figcaption></figure>" : "") + "<h2><span>Tema " + e.tema + "</span> " + esc(A.temaName[e.tema]) + '</h2><a class="lk" href="#esquema?t=' + e.tema + '">Hoja de repaso</a></div><div class="t2-l">'; last = e.tema; }
     var st = A.boxOf("t2:" + e.id), opn = id === e.id ? " open" : "";
     out += '<details class="t2-d" id="t2-' + e.id + '"' + opn + "><summary><span class=\"t2-dn\">" + esc(DISC[e.d]) + "</span><b>" + esc(e.t) + "</b><small>" + esc(e.cr) + "</small>" + badges(e) +
       (st >= 3 ? '<em class="t2-ok" title="La dominas">✓</em>' : "") + "</summary><div class=\"t2-body\">" +
@@ -35,7 +35,8 @@ function estudio() {
       (e.k.length ? "<h4>Términos</h4>" + termChips(e) : "") +
       '<p class="t2-act"><a class="btn ghost" href="#temas?m=tar&id=' + e.id + '">Repasar con tarjeta</a> <a class="btn ghost" href="#temas?m=sim&id=' + e.id + '">Escribirlo (simulacro)</a></p></div></details>';
   });
-  $("t2Box").innerHTML = out;
+  $("t2Box").innerHTML = out + "</div></section>"; $("v-temas").style.cssText = A.tsty(list[0].tema);
+  var tq = A.params.t; if (tq && !id) { var ts = document.getElementById("tema" + tq); if (ts) setTimeout(function () { ts.scrollIntoView({ block: "start" }); }, 60); }
   if (id) { var el = document.getElementById("t2-" + id); if (el) setTimeout(function () { el.scrollIntoView({ block: "start" }); }, 30); }
 }
 

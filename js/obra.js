@@ -109,7 +109,7 @@ function pool() { var v = (store("p4f") || "all"); return COM.filter(function (c
 function lista() {
   var v = store("p4f") || "all", L = pool(), b = store("p4best") || {}, dom = L.filter(function (c) { return b[c.id] >= 2.1; }).length, last = 0, h = "";
   L.slice().sort(function (x, y) { return x.tema - y.tema; }).forEach(function (c) {
-    if (c.tema !== last) { h += (last ? "</div>" : "") + '<h3 class="ob-th">' + esc(A.temaLabel(c.tema)) + '</h3><div class="ob-g4">'; last = c.tema; }
+    if (c.tema !== last) { h += (last ? "</div>" : "") + '<div class="alt" style="' + A.tsty(c.tema) + '">' + A.lam(c.tema) + "<h3><span>Tema " + c.tema + "</span> " + esc(A.temaName[c.tema]) + '</h3></div><div class="ob-g4">'; last = c.tema; }
     var o = A.sById[c.id], s = b[c.id];
     h += '<a class="ob-c" href="#comentario?id=' + c.id + '"><span class="ob-i"><img src="' + esc(o.th || o.img) + '" alt="" loading="lazy" decoding="async"></span><b>' + esc(c.t) + "</b><small>" + esc(c.a ? c.a.split(";")[0] : c.f) + "</small>" + (s != null ? '<em class="' + (s >= 2.1 ? "ok" : "") + '">' + num(s) + " / 3</em>" : "") + "</a>";
   });

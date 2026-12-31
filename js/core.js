@@ -46,7 +46,19 @@ A.num = function (x) { return x.toFixed(2).replace(".", ","); };
 A.temaName = {};
 A.TEMAS = ["El arte griego", "El arte romano", "El arte paleocristiano", "El arte bizantino", "El arte prerrománico español", "El arte islámico e hispanomusulmán", "El arte románico", "El arte gótico", "El Renacimiento italiano", "El Renacimiento español", "El Barroco europeo", "El Barroco español", "El Neoclasicismo, el romanticismo y el realismo", "La Revolución Industrial: arquitectura, urbanismo y escultura", "Impresionismo, neoimpresionismo y postimpresionismo", "Las vanguardias en las artes plásticas", "La arquitectura y el urbanismo en el siglo XX", "Las artes plásticas en la segunda mitad del siglo XX"];
 A.TEMAS.forEach(function (n, i) { A.temaName[i + 1] = n; });
-A.temaLabel = function (n) { return "T" + n + ". " + (A.temaName[n] || ""); };
+/* cada tema tiene una lámina (img/lam/) y el color de pared que le va, como las salas de un museo */
+A.TCOL = { 1: "#3d5a74", 2: "#6b5c44", 3: "#8f3f28", 4: "#23508a", 5: "#855a20", 6: "#a33a22", 7: "#47602f", 8: "#54348a", 9: "#3f6b5e", 10: "#7d5a14", 11: "#6a4a32", 12: "#3a3028", 13: "#5a6638", 14: "#2a68a0", 15: "#38703a", 16: "#b0451c", 17: "#48637a", 18: "#7a3560" };
+A.TPIE = { 1: "o-cariatides", 2: "o-panteon-cupula", 3: "o-catacumba-cubiculo", 4: "o-pantocrator-cefalu", 5: "o-escalada-arcos", 6: "o-mezquita-interior", 7: "o-silos-capitel", 8: "o-sainte-chapelle-roseton", 9: "o-nacimiento-venus", 10: "o-santo-entierro", 11: "o-baldaquino", 12: "o-bodegon-zurbaran", 13: "o-quitasol", 14: "o-sagrada-familia", 15: "o-grande-jatte", 16: "o-alegria-vivir", 17: "o-guggenheim-bilbao" };
+A.tsty = function (n) { return "--tc:" + (A.TCOL[n] || "#0c5a44"); };
+A.lam = function (n) { return A.TPIE[n] ? '<img src="img/lam/t' + n + '.webp" alt="" loading="lazy" decoding="async">' : ""; };
+A.pie = function (n) { var e = A.sById[A.TPIE[n]]; return e ? '<a class="pie" href="#' + (A.comById && A.comById[e.id] ? "comentario?id=" + e.id : "temas") + '">' + A.esc(e.pie) + "</a>" : ""; };
+/* artistas de una obra: el nombre del pie no siempre es el de la semblanza («Miguel Ángel», «Rembrandt», «J. M. W. Turner») */
+var NOMB = { "miguel-angel-buonarroti": "miguel angel", "tiziano-vecellio": "tiziano", "rembrandt-van-rijn": "rembrandt", "william-turner": "turner", "filippo-brunelleschi": "brunelleschi", "louis-le-vau": "le vau", "jules-hardouin-mansart": "mansart", "andre-le-notre": "le notre", "filippo-juvarra-y-giovanni-battista-sacchetti": "sacchetti", "dankmar-adler-y-louis-sullivan": "sullivan", "ludwig-mies-van-der-rohe": "mies van der rohe", "vasili-kandinsky": "kandinski", "georgia-okeeffe": "keeffe", "giotto-di-bondone": "giotto" };
+A.esDe = function (o, s) {
+  var n = A.norm(o.nombre || ""), f = A.norm(s.nombre.replace(/\([^)]*\)/g, "")).trim(), k = NOMB[s.id];
+  return !!n && (n.indexOf(f) >= 0 || !!k && (" " + n.replace(/[^a-z0-9 ]+/g, " ") + " ").indexOf(" " + k + " ") >= 0);
+};
+A.temaLabel = function (n) { return "Tema " + n + ". " + (A.temaName[n] || ""); };
 A.EVAL = { e1: [1, 5], e2: [6, 12], e3: [13, 18] };
 A.EVAL_LABEL = { e1: "1.ª evaluación (T1-T5)", e2: "2.ª evaluación (T6-T12)", e3: "3.ª evaluación (T13-T18)" };
 A.inFilter = function (tema, v) {
@@ -267,7 +279,7 @@ document.addEventListener("keydown", function (ev) { if (ev.key === "Escape") { 
     b.onclick = function () {
       var cur = document.documentElement.dataset.theme || (window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
       var nxt = cur === "dark" ? "light" : "dark"; document.documentElement.dataset.theme = nxt; A.store("arte_theme", nxt);
-      var m = document.querySelector('meta[name="theme-color"]'); if (m) m.content = "#17120f";
+      [].forEach.call(document.querySelectorAll('meta[name="theme-color"]'), function (m) { m.content = nxt === "dark" ? "#151515" : "#ffffff"; });
     };
   });
 })();
@@ -279,8 +291,9 @@ A.heroInit = function () {
   function show() {
     var c = A.pick(pool); if (c === last && pool.length > 1) c = A.pick(pool); last = c;
     var e = A.sById[c.id], im = A.$("heroImg"); im.src = e.img; im.alt = c.t; im.dataset.full = e.img; im.dataset.cap = A.capOf(e); im.dataset.cr = A.crOf(e); im.dataset.zoom = "";
-    A.$("heroCap").innerHTML = "<i>" + A.esc(c.t) + "</i>" + (c.a ? A.esc(c.a) + "<br>" : "") + A.esc(c.f);
-    A.$("heroGo").href = "#comentario?id=" + c.id + "&m=esc";
+    A.$("heroCap").innerHTML = "<i>" + A.esc(c.t) + "</i><small>" + A.esc((c.a ? c.a + ", " : "") + c.f) + "</small>";
+    A.$("heroGo").href = "#comentario?id=" + c.id + "&m=esc"; A.$("heroVer").href = "#comentario?id=" + c.id;
+    A.$("v-inicio").style.cssText = A.tsty(e.tema);
   }
   A.$("heroNext").onclick = show; show();
   A.$("heroFrame").addEventListener("click", function (ev) { if (ev.target.id !== "heroImg") A.zoom(A.$("heroImg").src, A.$("heroImg").dataset.cap, A.$("heroImg").dataset.cr); });

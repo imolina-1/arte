@@ -80,9 +80,11 @@ function corto(t) { return norm(String(t).replace(/\([^)]*\)/g, "").split(/[,;.]
 function worksGallery(e) {
   var full = norm(e.nombre.replace(/\([^)]*\)/g, "")), sn = surname(e), out = [];
   if (e.img) out.push({ src: e.th || e.img, full: e.img, cap: e.pie || e.nombre, cr: A.crOf(e) });
+  var dup = false; /* la obra de cabecera suele estar también en OBRAS con el lugar entre paréntesis: se queda una */
   A.OBRAS.forEach(function (o) {
-    var n = norm(o.nombre); if (out.some(function (g) { return g.full === o.img || (norm(g.cap) === norm(o.pie || "") || corto(g.cap) === corto(o.nombre)); })) return;
-    if ((n.indexOf(full) >= 0 || (sn.length >= 5 && new RegExp("\\b" + sn + "\\b").test(n))) && o.img) out.push({ src: o.th || o.img, full: o.img, cap: o.pie || o.nombre, cr: A.crOf(o) });
+    var n = norm(o.nombre);
+    if (!dup && out.length && A.esDe(o, e) && o.pie !== out[0].cap && corto(o.pie || "") === corto(out[0].cap)) { dup = true; out[0].cap = o.pie; return; } if (out.some(function (g) { return g.full === o.img || (norm(g.cap) === norm(o.pie || "") || corto(g.cap) === corto(o.nombre)); })) return;
+    if ((A.esDe(o, e) || (sn.length >= 5 && new RegExp("\\b" + sn + "\\b").test(n))) && o.img) out.push({ src: o.th || o.img, full: o.img, cap: o.pie || o.nombre, cr: A.crOf(o) });
   });
   return out.slice(0, 12);
 }
@@ -94,9 +96,9 @@ function fichaArt(id) {
   var cont = ART.filter(function (o) { return o !== e && Math.min(y1of(o), y1of(e)) - Math.max(o.y0, e.y0) >= 15; })
     .sort(function (a, b) { return (a.tema === e.tema ? 0 : 1) - (b.tema === e.tema ? 0 : 1) || Math.abs(a.y0 - e.y0) - Math.abs(b.y0 - e.y0); }).slice(0, 8);
   var gal = worksGallery(e);
-  var head = e.ret ? A.face(e, false) : (e.img ? A.img(e, false) : "");
+  var head = e.ret ? A.face(e, false) : "", g0 = gal[0]; $("v-ficha").style.cssText = A.tsty(e.tema);
   $("fiBox").innerHTML =
-    '<article class="fi"><header class="fi-h">' + head + '<div><p class="eyebrow">' + esc(A.temaLabel(e.tema)) + (e.compl ? ", complementaria" : "") + "</p><h2>" + esc(e.nombre) + '</h2><p class="stats">' + esc(A.dot(e.cab)) + "</p></div></header>" +
+    '<article class="fi"><header class="fi-h"><div>' + head + "<p>Tema " + e.tema + ". " + esc(A.temaName[e.tema]) + (e.compl ? ", complementaria" : "") + "</p><h2>" + esc(e.nombre) + "</h2><p>" + esc(A.dot(e.cab)) + "</p></div>" + (g0 ? '<div class="fi-i"><img src="' + esc(g0.full) + '" data-zoom data-full="' + esc(g0.full) + '" data-cap="' + esc(g0.cap) + '" data-cr="' + esc(g0.cr || "") + '" alt="' + esc(g0.cap) + '" decoding="async"></div>' : "") + "</header>" +
     '<div class="body">' + A.sections(e.texto) + "</div>" +
     (gal.length ? '<h3 class="fi-s">Obras</h3><div class="fi-gal">' + gal.map(function (g) { return '<figure><img src="' + esc(g.src) + '" data-zoom data-full="' + esc(g.full) + '" data-cap="' + esc(g.cap) + '" data-cr="' + esc(g.cr || "") + '" alt="' + esc(g.cap) + '" loading="lazy" decoding="async"><figcaption>' + esc(g.cap) + "</figcaption></figure>"; }).join("") + "</div>" : "") +
     (e.terms && e.terms.length ? '<h3 class="fi-s">Términos del glosario</h3><p class="rel">' + A.termChips(e.terms, 24) + "</p>" : "") +

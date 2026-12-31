@@ -89,9 +89,14 @@ var MAKE = { detalle: qDetalle, quien: qQuien, orden: qOrden, estilo: qEstilo };
 /* ---------- pantallas ---------- */
 function menu() {
   var b = best();
-  $("jgBox").innerHTML = '<ul class="gml">' + ORDER.map(function (k) {
+  /* cada juego enseña una muestra de sí mismo, distinta cada vez */
+  var o = pick(A.OBRAS.filter(function (x) { return x.img; })), q = pick(A.SEMB.filter(function (e) { return !e.compl && e.ret; })), T = pick(pick(window.ARTE_TEMAS || []).c)[0].split(" @@ ")[0];
+  var y = sample(A.SEMB.filter(function (e) { return !e.compl && typeof e.y0 === "number" && e.nombre.length < 26; }), 4);
+  function im(s) { return '<img src="' + esc(s) + '" alt="" loading="lazy" decoding="async">'; }
+  var MU = { detalle: '<span class="jv zm" style="--z:' + Math.round(25 + Math.random() * 50) + "% " + Math.round(25 + Math.random() * 45) + '%">' + im(o.img) + "</span>", quien: '<span class="jv bl">' + im(q.ret) + "<u>?</u></span>", orden: '<span class="jv od">' + y.map(function (e) { return "<i>" + esc(e.nombre) + "</i>"; }).join("") + "</span>", estilo: '<span class="jv tx"><i>' + esc(T.slice(0, 220)) + "</i></span>" };
+  $("jgBox").innerHTML = '<ul class="jgs dos2">' + ORDER.map(function (k) {
     var g = GAMES[k], mx = (k === "orden" ? 3 : N) * 10;
-    return '<li><button class="jg-g" type="button" data-k="' + k + '"><b>' + esc(g.n) + "</b><span>" + esc(g.d) + "</span><em>" + (b[k] != null ? b[k] + " de " + mx : "hasta " + mx) + "</em></button></li>";
+    return '<li><button class="jg-g" type="button" data-k="' + k + '">' + MU[k] + "<b>" + esc(g.n) + "</b><span>" + esc(g.d) + "</span>" + (b[k] ? "<em>Tu mejor marca, " + b[k] + " de " + mx + "</em>" : "") + "</button></li>";
   }).join("") + "</ul>";
   Array.prototype.forEach.call(document.querySelectorAll(".jg-g"), function (x) { x.onclick = function () { start(x.dataset.k); }; });
 }

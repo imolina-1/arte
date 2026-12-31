@@ -11,8 +11,7 @@ function hueOf(t) { return Math.round((t - 1) * 330 / 17 + 270) % 360; }     // 
 function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
 function artistOf(o) {
   if (o._a !== undefined) return o._a;
-  var n = A.norm(o.nombre || ""), r = null;
-  if (n) A.SEMB.some(function (s) { if (!s.obra && n.indexOf(A.norm(s.nombre)) >= 0) { r = s; return true; } return false; });
+  var r = null; A.SEMB.some(function (s) { if (!s.obra && A.esDe(o, s)) { r = s; return true; } return false; });
   return (o._a = r);
 }
 function build() {
@@ -85,7 +84,7 @@ function focus() {
   var i = clamp(Math.round(pos), 0, N - 1); if (i === shown) return;
   if (shown >= 0) els[shown].classList.remove("f");
   shown = i; els[i].classList.add("f");
-  var g = G[i]; htarget = hueOf(g.tema); eraEl.textContent = A.temaName[g.tema] || "";
+  var g = G[i]; htarget = hueOf(g.tema); root.style.cssText += ";" + A.tsty(g.tema); eraEl.textContent = A.temaName[g.tema] || "";
   if (pn.classList.contains("on") && !g.ev.some(function (e) { return e.i === openI; })) closePn();
 }
 function fit() { if (!cv) return; dirty = true; DPR = .6; CW = cv.clientWidth; CH = cv.clientHeight; cv.width = CW * DPR; cv.height = CH * DPR; cx.setTransform(DPR, 0, 0, DPR, 0, 0); }
