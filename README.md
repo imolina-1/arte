@@ -101,6 +101,9 @@ Cada tema tiene el color de una sala de museo y una **lámina** (`img/lam/t1.web
 - Archivo para la interfaz; Ibarra Real Nova solo para títulos de obra, cartelas y textos históricos. Ambas con licencia SIL OFL, en `fonts/`.
 - `css/estilo.css` **se edita a mano**. `css/cartel.css` se carga después y **no**: se cambia `herramientas/diseno/` (`comun.css` y `lam.css`, compartidas; `es.css` y `ar.css`, de cada web; colores en `tok.py`) y se ejecuta `python3 tok.py` desde esa carpeta, que es idéntica en los dos repositorios.
 - Siete tamaños de letra (`--t1` a `--t7`), tres pesos y una altura de control (`--ctl`, 44 px).
+- En móvil y tableta (hasta 960 px) la navegación es una barra fija abajo con las mismas secciones que en el ordenador; `--bb` es su altura y la usan la barra de sesión, los avisos y la línea del tiempo.
+- La portada propone «Los pasos de hoy»: cuatro tareas cortas del tema en curso. La barra `#ses` (`sesGo`, `sesDraw`) lleva de una a otra.
+- El estudio va delante; el rango, las insignias y los cromos que faltan, detrás o plegados.
 - Antes de añadir una función o un texto de ayuda: ¿lo hace ya otra página?, ¿se entiende sin explicarlo?
 
 ## Buscador y línea del tiempo (v20)

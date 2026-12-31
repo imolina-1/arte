@@ -21,6 +21,8 @@ function progreso() {
   function avg(key) { var h = store(key) || []; return h.length ? { n: h.length, m: h.reduce(function (a, x) { return a + x.s; }, 0) / h.length } : null; }
   var sims = [["Examen completo", "exhist", 10], ["Cuatro términos", "p1hist", 2], ["Un tema", "p2hist", 2], ["Tres artistas", "pau3hist", 3], ["Un artista", "pau1hist", 1], ["Una obra", "p4hist", 3]].map(function (r) { return [r[0], avg(r[1]), r[2]]; }).filter(function (r) { return r[1]; });
   var rows = Object.keys(per).map(function (k) { n = +k; var p = per[n]; return '<li style="' + A.tsty(n) + '"><a href="#repaso?t=' + n + '&m=term"><span class="mi">' + A.lam(n) + "</span><span><b>" + n + ". " + esc(A.temaName[n] || "") + "</b><small>" + (p.n ? (p.ok ? "Dominas " + p.ok + " de " + p.n + " practicados" : p.n + (p.n === 1 ? " practicado" : " practicados")) : "Sin empezar") + '</small><span class="pbar"><i style="width:' + (p.n ? Math.round(100 * p.ok / p.n) : 0) + '%"></i></span></span></a></li>'; }).join("");
+  var ft = null, bt = (store("arte_g") || {}).bt || {}; Object.keys(bt).forEach(function (k) { var b = bt[k]; if (b[1] >= 5 && b[0] / b[1] < 0.8 && (!ft || b[0] / b[1] < ft.p)) ft = { n: +k, p: b[0] / b[1] }; });
+  $("pgTop").innerHTML = ft ? '<section class="s"><h2>Repaso</h2><ul class="rows do"><li><span>Lo que más te cuesta: ' + esc(A.temaName[ft.n]) + ". Aciertas el " + Math.round(100 * ft.p) + ' %.</span><a class="btn" href="#repaso?t=' + ft.n + '&m=term">Repasar el tema ' + ft.n + "</a></li></ul></section>" : "";
   $("pgBox").innerHTML =
     (sims.length ? '<section class="s"><h2>Notas</h2><ul class="rows">' + sims.map(function (r) { return "<li><span>" + r[0] + "</span><small>" + r[1].n + (r[1].n === 1 ? " vez" : " veces") + "</small><b>" + A.num(r[1].m) + " de " + r[2] + "</b></li>"; }).join("") + "</ul></section>" : "") +
     (uniq.length ? '<section class="s"><h2>Lo último que has fallado</h2><p class="lks">' + uniq.map(function (f) { return '<a href="' + f.href + '">' + esc(f.nom) + "</a>"; }).join(", ") + "</p></section>" : "") +
@@ -67,17 +69,18 @@ function homeExtra() {
   var box = $("homeExtra"); if (!box) return; var n = dayCount();
   box.innerHTML = n > 0 ? "Faltan unos " + n + " días para la PAU." : "";
 }
+/* el temario entero, por épocas */
+var EPOCAS = [["Antigüedad", 1, 3], ["Edad Media", 4, 8], ["Edad Moderna", 9, 12], ["Siglos XIX y XX", 13, 18]];
 function tira() {
-  var el = $("tira"); if (!el || el.firstChild) return; var on = new Date().getMonth() + 1, act = on >= 9 && on <= 11 ? 1 : on === 12 || on <= 3 ? 6 : 13;
-  el.innerHTML = A.TEMAS.map(function (t, i) { var n = i + 1; return '<li class="' + (n === act ? "on" : "") + '" style="' + A.tsty(n) + '"><a href="#temas?t=' + n + '">' + A.lam(n) + "<span><b>" + n + "</b><em>" + esc(t) + "</em></span></a></li>"; }).join("");
-  requestAnimationFrame(function () { requestAnimationFrame(function () { var o = el.querySelector(".on"); if (o && el.scrollWidth > el.clientWidth + 8) el.scrollLeft += o.getBoundingClientRect().left - 16; }); });
+  var el = $("tira"); if (!el || el.firstChild) return;
+  el.innerHTML = EPOCAS.map(function (e) { var h = ""; for (var n = e[1]; n <= e[2]; n++) h += '<li style="' + A.tsty(n) + '"><a href="#temas?t=' + n + '"><i>' + A.lam(n) + "</i><span><b>" + n + ". " + esc(A.temaName[n]) + "</b></span></a></li>"; return "<div><h3>" + e[0] + "</h3><ul>" + h + "</ul></div>"; }).join("");
 }
 var oldInicio = A.hooks.inicio;
 A.hooks.inicio = function (p) { if (oldInicio) oldInicio(p); homeExtra(); tira(); };
 
 /* ---------- Menú de la cabecera ---------- */
 function initNav() {
-  var nav = $("siteNav"), tg = $("navToggle"); if (!nav || !tg) return;
+  var nav = $("siteNav"); if (!nav) return;
   var dds = [].slice.call(nav.querySelectorAll(".dd"));
   function hover() { return window.matchMedia && matchMedia("(hover:hover) and (min-width:961px)").matches; }
   function set(d, o) { d.classList.toggle("open", o); d.querySelector(".dd-b").setAttribute("aria-expanded", o ? "true" : "false"); }
@@ -85,16 +88,15 @@ function initNav() {
   dds.forEach(function (d) {
     var b = d.querySelector(".dd-b"), t;
     b.addEventListener("click", function () { var o = hover() || !d.classList.contains("open"); closeAll(d); set(d, o); });
+    d.addEventListener("click", function (ev) { if (ev.target === d) set(d, false); });   // el velo del móvil
     d.addEventListener("mouseenter", function () { if (!hover()) return; clearTimeout(t); closeAll(d); set(d, true); });
     d.addEventListener("mouseleave", function () { if (!hover()) return; t = setTimeout(function () { set(d, false); }, 180); });
     d.addEventListener("focusout", function (ev) { if (ev.relatedTarget && !d.contains(ev.relatedTarget)) set(d, false); });
     d.addEventListener("keydown", function (ev) { if (ev.key === "Escape") { set(d, false); b.focus(); } });
   });
-  document.addEventListener("click", function (ev) { if (!nav.contains(ev.target) && !tg.contains(ev.target)) closeAll(); });
-  function shut() { document.body.classList.remove("nav-open"); tg.setAttribute("aria-expanded", "false"); tg.setAttribute("aria-label", "Abrir el menú"); }
-  tg.addEventListener("click", function () { var o = !document.body.classList.contains("nav-open"); document.body.classList.toggle("nav-open", o); if (o) { closeAll(); var hc = nav.querySelector(".dd.has-cur"); if (hc) set(hc, true); } tg.setAttribute("aria-expanded", o ? "true" : "false"); tg.setAttribute("aria-label", o ? "Cerrar el menú" : "Abrir el menú"); });
-  nav.addEventListener("click", function (ev) { if (ev.target.closest("a")) { closeAll(); shut(); } });
-  document.addEventListener("keydown", function (ev) { if (ev.key === "Escape") shut(); });
+  document.addEventListener("click", function (ev) { if (!nav.contains(ev.target)) closeAll(); });
+  nav.addEventListener("click", function (ev) { if (ev.target.closest("a")) closeAll(); });
+  document.addEventListener("keydown", function (ev) { if (ev.key === "Escape") closeAll(); });
 }
 
 /* ---------- Copia de seguridad del progreso ---------- */

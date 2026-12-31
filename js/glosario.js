@@ -184,7 +184,7 @@ function p1result(ev) {
 }
 function p1hist() {
   var h = store("p1hist") || [], el = $("p1Hist");
-  el.innerHTML = h.length ? "<h3>Hechos</h3><ul>" + h.map(function (x) { return "<li>" + esc(x.d) + ", " + num(x.s) + " / 2</li>"; }).join("") + "</ul>" : "";
+  el.innerHTML = h.length ? "<h3>Tus notas</h3><ul>" + h.map(function (x) { return "<li>" + esc(x.d) + ", " + num(x.s) + " / 2</li>"; }).join("") + "</ul>" : "";
 }
 function initP1() {
   p1.picker = A.temaPicker($("p1Chips"), 17, function () { $("p1Gen").disabled = !p1pool().length; $("p1Note").hidden = !!p1pool().length; }, A.temasImg);

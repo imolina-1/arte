@@ -115,7 +115,7 @@ A.p3grade = grade; A.p3card = resultCard;
 function drawHist() {
   var h = store("pau3hist") || [], el = $("hist");
   if (!h.length) { el.innerHTML = ""; return; }
-  el.innerHTML = "<h3>Hechos</h3><ul>" + h.map(function (x) { return "<li>" + esc(x.d) + ", " + num(x.s) + " / 3, " + esc(x.a.join(", ")) + "</li>"; }).join("") + "</ul>";
+  el.innerHTML = "<h3>Tus notas</h3><ul>" + h.map(function (x) { return "<li>" + esc(x.d) + ", " + num(x.s) + " / 3, " + esc(x.a.join(", ")) + "</li>"; }).join("") + "</ul>";
 }
 function initSim() {
   picker = A.temaPicker($("temaChips"), 17, function () { $("gen").disabled = !pool().length; });
